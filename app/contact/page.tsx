@@ -1,4 +1,5 @@
 import { ArrowUpRight } from "lucide-react";
+import { BigText } from "@/components/motion/BigText";
 import { CopyEmailButton } from "@/components/ui/CopyEmailButton";
 import { PROFILE } from "@/data/profile";
 import { buildPageMetadata } from "@/lib/metadata";
@@ -17,22 +18,27 @@ export default function ContactPage() {
         <p className="font-mono text-xs uppercase tracking-[0.14em] text-[var(--muted)]">
           Contact · {PROFILE.location}
         </p>
-        <h1 className="mt-4 text-[clamp(2.5rem,6vw,5rem)] font-medium uppercase leading-[0.95] tracking-[-0.04em] text-[var(--ink)]">
-          Get in Touch.
-        </h1>
-        <p className="mt-5 max-w-2xl text-lg leading-relaxed text-[var(--ink-soft)]">
+        <BigText
+          as="h1"
+          lines={["GET IN", "TOUCH."]}
+          trigger="mount"
+          staggerMs={20}
+          className="mt-4 text-[clamp(2.85rem,7.2vw,6.25rem)] font-medium uppercase leading-[0.88] tracking-[-0.035em] text-[var(--ink)]"
+        />
+        <p className="mt-6 max-w-2xl text-lg leading-relaxed text-[var(--ink-soft)]">
           Available for full-stack and frontend software engineering roles, as
           well as focused web and AI-enabled product collaborations.
         </p>
       </div>
 
-      <div className="grid grid-cols-1 gap-12 py-12 md:grid-cols-12">
+      <div className="grid grid-cols-1 gap-12 py-14 md:grid-cols-12">
         <div className="md:col-span-7">
           <p className="font-mono text-xs uppercase tracking-[0.14em] text-[var(--muted)]">
             Direct Email
           </p>
           <a
             href={`mailto:${PROFILE.email}`}
+            data-cursor="EMAIL"
             className="mt-4 inline-block max-w-full break-all text-[clamp(1.5rem,3.6vw,2.75rem)] font-medium leading-tight tracking-[-0.02em] text-[var(--ink)] underline decoration-2 underline-offset-[0.14em] hover:opacity-75"
           >
             {PROFILE.email}

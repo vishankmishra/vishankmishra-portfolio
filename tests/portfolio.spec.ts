@@ -22,9 +22,9 @@ const VIEWPORTS = [
 ];
 
 const SCREENSHOT_DIR =
-  "/home/vishank/.gemini/antigravity/brain/03c9a0c7-81e5-4a46-8b47-7ec1f919bb22/scratch/qa-screenshots";
+  "/home/vishank/.gemini/antigravity/brain/03c9a0c7-81e5-4a46-8b47-7ec1f919bb22/scratch/qa-v2";
 
-test.describe("Portfolio routes, accessibility, and responsive QA", () => {
+test.describe("Portfolio routes, accessibility, motion, and responsive QA", () => {
   for (const route of ROUTES) {
     test(`route ${route} renders cleanly with valid landmarks, images, and metadata`, async ({
       page,
@@ -43,17 +43,14 @@ test.describe("Portfolio routes, accessibility, and responsive QA", () => {
       const response = await page.goto(route, { waitUntil: "networkidle" });
       expect(response?.status()).toBe(200);
 
-      // Single H1 and main landmark
       await expect(page.locator("main#main-content")).toBeVisible();
       await expect(page.locator("h1")).toHaveCount(1);
 
-      // Title and canonical link
       const title = await page.title();
       expect(title.length).toBeGreaterThan(5);
       const canonical = page.locator('link[rel="canonical"]');
       await expect(canonical).toHaveCount(1);
 
-      // Images loaded cleanly (scroll into view for lazy-loaded images)
       const images = page.locator("img");
       const imgCount = await images.count();
       for (let i = 0; i < imgCount; i++) {
@@ -66,7 +63,6 @@ test.describe("Portfolio routes, accessibility, and responsive QA", () => {
           .toBeGreaterThan(0);
       }
 
-      // No prohibited claims
       const bodyText = await page.locator("body").innerText();
       expect(bodyText.toLowerCase()).not.toContain("lexicon");
       expect(bodyText).not.toContain("AIR 8");
@@ -96,7 +92,7 @@ test.describe("Portfolio routes, accessibility, and responsive QA", () => {
           false
         );
 
-        if (vp.name === "desktop-1440" || vp.name === "mobile-390") {
+        if (vp.name === "desktop-1440" || vp.name === "mobile-390" || vp.name === "tablet-768") {
           const slug = route === "/" ? "home" : route.replaceAll("/", "_");
           await page.screenshot({
             path: `${SCREENSHOT_DIR}/${vp.name}_${slug}.png`,
@@ -106,6 +102,82 @@ test.describe("Portfolio routes, accessibility, and responsive QA", () => {
       }
     });
   }
+
+  test("intro curtain plays on fresh load, completes cleanly, and does not replay on SPA link navigation", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto("/", { waitUntil: "domcontentloaded" });
+
+    const intro = page.locator(".intro-curtain");
+    await expect(intro).toBeVisible({ timeout: 3000 });
+    await page.screenshot({ path: `${SCREENSHOT_DIR}/v2_intro_curtain.png` });
+
+    // Wait for counter + wipe to complete
+    await expect(intro).toBeHidden({ timeout: 5000 });
+    await expect(page.locator("h1")).toBeVisible();
+    await page.waitForTimeout(800);
+    await page.screenshot({ path: `${SCREENSHOT_DIR}/v2_desktop_hero.png` });
+
+    // Capture scroll sections & verify every curtain-media reveals cleanly
+    const mediaCurtains = page.locator(".curtain-media");
+    const curtainCount = await mediaCurtains.count();
+    for (let i = 0; i < curtainCount; i++) {
+      await mediaCurtains.nth(i).scrollIntoViewIfNeeded();
+      await page.waitForTimeout(350);
+      await expect(mediaCurtains.nth(i)).toHaveAttribute(
+        "data-revealed",
+        "true"
+      );
+    }
+
+    const totalH = await page.evaluate(() => document.body.scrollHeight);
+    await page.evaluate((y) => window.scrollTo(0, y), Math.round(totalH * 0.17));
+    await page.waitForTimeout(700);
+    await page.screenshot({ path: `${SCREENSHOT_DIR}/v2_desktop_intro_sec.png` });
+
+    await page.evaluate((y) => window.scrollTo(0, y), Math.round(totalH * 0.30));
+    await page.waitForTimeout(700);
+    await page.screenshot({ path: `${SCREENSHOT_DIR}/v2_desktop_work_magiq.png` });
+
+    await page.evaluate((y) => window.scrollTo(0, y), Math.round(totalH * 0.45));
+    await page.waitForTimeout(700);
+    await page.screenshot({ path: `${SCREENSHOT_DIR}/v2_desktop_work_scryptsync.png` });
+
+    await page.evaluate((y) => window.scrollTo(0, y), Math.round(totalH * 0.60));
+    await page.waitForTimeout(700);
+    await page.screenshot({ path: `${SCREENSHOT_DIR}/v2_desktop_work_sih.png` });
+
+    await page.evaluate((y) => window.scrollTo(0, y), Math.round(totalH * 0.78));
+    await page.waitForTimeout(700);
+    await page.screenshot({ path: `${SCREENSHOT_DIR}/v2_desktop_beyond.png` });
+
+    await page.evaluate((y) => window.scrollTo(0, y), totalH);
+    await page.waitForTimeout(700);
+    await page.screenshot({ path: `${SCREENSHOT_DIR}/v2_desktop_footer.png` });
+
+    // Navigate via SPA link to /work and back to / -> intro must not replay
+    await page.locator("header").getByRole("link", { name: "Work" }).click();
+    await expect(page).toHaveURL(/\/work/);
+    await page.locator("header").getByRole("link", { name: "Vishank Mishra" }).click();
+    await expect(page).toHaveURL(/\/$/);
+    await expect(intro).toBeHidden();
+  });
+
+  test("Beyond Engineering perspective switcher works via click and keyboard", async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/", { waitUntil: "networkidle" });
+
+    const philosophyBtn = page.getByRole("button", { name: /philosophy/i });
+    await philosophyBtn.scrollIntoViewIfNeeded();
+    await philosophyBtn.click();
+    await expect(philosophyBtn).toHaveAttribute("aria-pressed", "true");
+    await expect(
+      page.getByRole("heading", { name: /philosophy\./i })
+    ).toBeVisible();
+  });
 
   test("mobile menu opens, navigates, and closes with Escape", async ({
     page,

@@ -1,9 +1,10 @@
+import type { Metadata } from "next";
 import { GeistMono } from "geist/font/mono";
 import { GeistSans } from "geist/font/sans";
-import type { Metadata } from "next";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
-import { IntroPreloader } from "@/components/motion/IntroPreloader";
+import { EditorialCursor } from "@/components/motion/EditorialCursor";
+import { IntroCurtain } from "@/components/motion/IntroCurtain";
 import { PROFILE } from "@/data/profile";
 import { getPersonJsonLd, getWebsiteJsonLd } from "@/lib/metadata";
 import { getPublishedPosts } from "@/lib/writing";
@@ -54,7 +55,8 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
         />
-        <IntroPreloader />
+        <IntroCurtain />
+        <EditorialCursor />
         <SiteHeader showWriting={showWriting} />
         <main id="main-content" className="min-w-0 flex-1">
           {children}
