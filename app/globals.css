@@ -1257,6 +1257,75 @@ html[data-intro="pending"][data-intro-mounted="true"] body::before {
   }
 }
 
+/* ==========================================================================
+   Stage 5 About Page: ServicesAccordion & InterestsCarousel Ticker
+   ========================================================================== */
+
+.services-accordion-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    grid-template-rows 0.4s var(--primary-curve),
+    opacity 0.4s var(--primary-curve),
+    visibility 0s linear 0.4s;
+}
+
+.services-accordion-panel[data-open="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  visibility: visible;
+  transition:
+    grid-template-rows 0.4s var(--primary-curve),
+    opacity 0.4s var(--primary-curve),
+    visibility 0s linear 0s;
+}
+
+/* Edge-to-edge obsidian canvas on /contact behind two-layer SiteHeader */
+body:has([data-page-surface="black"]) {
+  background-color: var(--black);
+}
+
+.services-accordion-inner {
+  overflow: hidden;
+}
+
+.interests-ticker-word {
+  border: 0;
+  background: transparent;
+  padding: 2px 0;
+  font-size: clamp(34px, 5vw, 68px);
+  font-weight: 500;
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  color: var(--ink);
+  transition:
+    opacity 0.7s var(--primary-curve),
+    transform 0.7s var(--primary-curve);
+}
+
+.interests-ticker-word[data-tier="high"] {
+  opacity: 1;
+}
+
+.interests-ticker-word[data-tier="mid"] {
+  opacity: 0.24;
+}
+
+.interests-ticker-word[data-tier="low"] {
+  opacity: 0.17;
+}
+
+.interests-ticker-word:hover,
+.interests-ticker-word:focus-visible {
+  opacity: 0.88;
+}
+
+.interests-stage {
+  transition: background-color 0.7s var(--primary-curve);
+}
+
 @keyframes slowMarquee {
   0% {
     transform: translate3d(0, 0, 0);
@@ -1354,5 +1423,11 @@ html[data-intro="pending"][data-intro-mounted="true"] body::before {
 
   .project-modal-mobile-list {
     display: flex !important;
+  }
+
+  .services-accordion-panel,
+  .interests-ticker-word,
+  .interests-stage {
+    transition: none !important;
   }
 }
