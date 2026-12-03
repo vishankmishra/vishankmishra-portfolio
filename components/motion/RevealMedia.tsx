@@ -63,12 +63,12 @@ export function RevealMedia({
         clipEl.setAttribute("data-revealed", "false");
         listeningForIntro = true;
         window.addEventListener("vm:intro-done", triggerReveal, { once: true });
-        introFallback = window.setTimeout(triggerReveal, 3200);
+        introFallback = window.setTimeout(triggerReveal, 5200);
       }
     } else {
       const initialRect = container.getBoundingClientRect();
       if (
-        initialRect.top < window.innerHeight * 0.92 &&
+        initialRect.top < window.innerHeight * 0.96 &&
         initialRect.bottom > 0
       ) {
         revealed = true;
@@ -85,7 +85,7 @@ export function RevealMedia({
               }
             }
           },
-          { threshold: 0.12 }
+          { threshold: 0.02, rootMargin: "0px 0px -12px 0px" }
         );
         observer.observe(container);
       }

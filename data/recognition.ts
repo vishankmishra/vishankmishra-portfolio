@@ -1,11 +1,11 @@
-export type RecognitionItem = {
+export type CredentialItem = {
   id: string;
   title: string;
   distinction: string;
   issuer: string;
   year: string;
   context: string;
-  evidenceImage?: {
+  evidenceImage: {
     src: string;
     alt: string;
     width: number;
@@ -13,25 +13,18 @@ export type RecognitionItem = {
   };
 };
 
-export type CourseCompletionItem = {
+export type AwardTableItem = {
   id: string;
-  title: string;
-  issuer: string;
-  date: string;
-  category: string;
-  note: string;
+  projectOrHonor: string;
+  platformOrIssuer: string;
+  year: string;
+  detail: string;
 };
 
-export const RECOGNITION: RecognitionItem[] = [
-  {
-    id: "sih-2024",
-    title: "Smart India Hackathon 2024",
-    distinction: "Grand Finale / National Finalist",
-    issuer: "Ministry of Education's Innovation Cell & AICTE",
-    year: "2024",
-    context:
-      "Team Lead of six-member Team Byte_Benders for Problem Statement SIH1699 (Ministry of Law & Justice), Grand Finale held 11–12 December 2024.",
-  },
+/**
+ * Verified competition certificates (Credentials section — excludes Award duplicate rows & Coursework).
+ */
+export const CREDENTIALS: CredentialItem[] = [
   {
     id: "nec-2022",
     title: "National Entrepreneurship Challenge (NEC) 2022",
@@ -39,7 +32,7 @@ export const RECOGNITION: RecognitionItem[] = [
     issuer: "E-Cell, IIT Bombay",
     year: "2022",
     context:
-      "Certificate of Appreciation for securing a position in Top 15 in the Basic Track of the six-month national competition.",
+      "Certificate of Appreciation awarded for leading team milestones to a Top 15 position in the Basic Track of the six-month national competition.",
     evidenceImage: {
       src: "/assets/credentials/CREDENTIAL_NEC_TOP15_BASIC_TRACK_2022.jpg",
       alt: "Certificate of Appreciation from E-Cell IIT Bombay awarded to Vishank Mishra for securing Top 15 in the Basic Track of NEC 2022.",
@@ -54,7 +47,7 @@ export const RECOGNITION: RecognitionItem[] = [
     issuer: "E-Cell, IIT Bombay",
     year: "2022",
     context:
-      "Certificate of Appreciation awarded to Team Connecting Signs for reaching the Zonalists stage.",
+      "Certificate of Appreciation awarded to Team Connecting Signs for advancing to the Zonalists stage of Asia's largest B-Model competition.",
     evidenceImage: {
       src: "/assets/credentials/CREDENTIAL_EUREKA_ZONALISTS_2022.jpg",
       alt: "Certificate of Appreciation from E-Cell IIT Bombay awarded to Team Connecting Signs as Zonalists in Eureka! 2022.",
@@ -64,21 +57,27 @@ export const RECOGNITION: RecognitionItem[] = [
   },
 ];
 
-export const COURSE_COMPLETIONS: CourseCompletionItem[] = [
+/**
+ * Distinct Awards & Recognition table rows (separated cleanly from Credentials per owner §4.8).
+ */
+export const AWARDS_RECOGNITION: AwardTableItem[] = [
   {
-    id: "gcp-career-readiness",
-    title: "Google Cloud Career Readiness — Associate Cloud Engineer Track",
-    issuer: "Google Cloud",
-    date: "3 May 2024",
-    category: "Learning Track Completion",
-    note: "Structured cloud engineering learning track (not an externally examined professional certification).",
+    id: "sih-2024",
+    projectOrHonor: "Sansthaein & Samvidhan — SIH 2024 National Finalist",
+    platformOrIssuer: "Ministry of Law & Justice · Smart India Hackathon Grand Finale",
+    year: "2024",
+    detail:
+      "Team Lead of six-member Team Byte_Benders for Problem Statement SIH1699 (Grand Finale, 11–12 December 2024).",
   },
   {
-    id: "aws-academy-cloud-sem1",
-    title: "AWS Academy Graduate — AWS Academy Introduction to Cloud Semester 1",
-    issuer: "AWS Academy",
-    date: "3 May 2024",
-    category: "Course Completion (60 hours)",
-    note: "60-hour foundational cloud curriculum.",
+    id: "jetir-2025",
+    projectOrHonor: "ScryptSync — Co-Authored Peer-Reviewed Paper (JETIR2504985)",
+    platformOrIssuer: "Journal of Emerging Technologies & Innovative Research",
+    year: "2025",
+    detail:
+      "Published Vol. 12, Issue 4 (April 2025) documenting real-time collaborative coding interviews and Piston sandbox execution.",
   },
 ];
+
+// Preserved alias if older imports reference RECOGNITION
+export const RECOGNITION = AWARDS_RECOGNITION;

@@ -2,111 +2,298 @@ type MagiQDiagramProps = {
   variant: "overview" | "product-engineering" | "billing" | "research-scraper";
 };
 
-const DIAGRAM_COPY: Record<
+type DiagramLane = {
+  stage: string;
+  heading: string;
+  ownership: "Primary" | "Shared" | "Team Engine" | "Spec-Sourced";
+  nodes: Array<{ label: string; detail: string }>;
+};
+
+const DIAGRAM_DATA: Record<
   MagiQDiagramProps["variant"],
-  { title: string; summary: string; nodes: Array<{ code: string; title: string; detail: string }> }
+  {
+    title: string;
+    subtitle: string;
+    lanes: DiagramLane[];
+    footnote: string;
+  }
 > = {
   overview: {
-    title: "Sanitized B2B Sales-Intelligence Workflow",
-    summary:
-      "High-level product pipeline from ICP definition through account prioritisation, company research, buying-committee discovery, and personalised engagement.",
-    nodes: [
-      { code: "01", title: "ICP Definition", detail: "Target criteria & segments" },
-      { code: "02", title: "Account Discovery", detail: "Multi-filter prospecting" },
-      { code: "03", title: "Company Research", detail: "Async enrichment & scraper" },
-      { code: "04", title: "Buying Committee", detail: "Decision-maker mapping" },
-      { code: "05", title: "Engagement", detail: "Credit-governed outreach" },
+    title: "Sanitized MagiQ AI Multi-Surface & GTM Platform Topology",
+    subtitle:
+      "How Vishank's primary Next.js/React surfaces connect into Elasticsearch discovery, async enrichment, and team-owned backend services.",
+    lanes: [
+      {
+        stage: "Surface 01 · Acquisition & Ops",
+        heading: "Web & Internal Tooling",
+        ownership: "Primary",
+        nodes: [
+          {
+            label: "Landing + Sanity CMS",
+            detail: "Country-slug SEO pages, LiveWorkflowCanvas & pricing UI",
+          },
+          {
+            label: "Next.js 16 Admin Dashboard",
+            detail: "Credit support, PropelAuth/PostHog & GA4 Growth Funnel",
+          },
+        ],
+      },
+      {
+        stage: "Surface 02 · Customer App",
+        heading: "Onboarding & Discovery UX",
+        ownership: "Primary",
+        nodes: [
+          {
+            label: "FirstSession & GuidedTour",
+            detail: "driver.js mock state + 5-stage MagiqJourney shell",
+          },
+          {
+            label: "Email Verification BFF",
+            detail: "Single & bulk CSV verification UI + proxy routes",
+          },
+        ],
+      },
+      {
+        stage: "Surface 03 · Data & Enrich",
+        heading: "Search & Async State",
+        ownership: "Shared",
+        nodes: [
+          {
+            label: "Contacts API (ES9)",
+            detail: "Domain/slug contacts matching + async enrichment polling",
+          },
+          {
+            label: "Pre-Action Usage Limits",
+            detail: "402/403 UsageLimitModal + WPS circular SVG gauges",
+          },
+        ],
+      },
     ],
+    footnote:
+      "Core multi-service orchestration, billing-engine webhooks/pools, and backend enrichment workers are maintained by the CTO and backend team.",
   },
   "product-engineering": {
-    title: "Customer-Facing Prospecting & Async Enrichment Flow",
-    summary:
-      "UI state machine connecting multi-filter prospecting, credit-cost confirmation, background enrichment polling, and guided onboarding states.",
-    nodes: [
-      { code: "UI", title: "Prospecting Filters", detail: "Multi-criteria query state" },
-      { code: "UX", title: "Credit Check", detail: "Pre-action cost & limit prompt" },
-      { code: "API", title: "Async Job Trigger", detail: "Queued enrichment request" },
-      { code: "POLL", title: "Status Polling", detail: "Queued → Processing → Ready" },
-      { code: "VIEW", title: "Company Intelligence", detail: "Structured profile & contacts" },
+    title: "Prospecting, Async Enrichment & Guided Tour State Machine",
+    subtitle:
+      "Verified frontend-service and company-search-service flow from query filters to 10-second polling and 402/403 quota handling.",
+    lanes: [
+      {
+        stage: "01 · Search & Tour",
+        heading: "Workspace Entry",
+        ownership: "Primary",
+        nodes: [
+          {
+            label: "GuidedTour (driver.js)",
+            detail: "Injects temporary dummy records on /today; purges on exit",
+          },
+          {
+            label: "Prospector + Contacts API",
+            detail: "Facet filters + Elasticsearch contacts & company lookup",
+          },
+        ],
+      },
+      {
+        stage: "02 · Job Branching",
+        heading: "POST /enrich-company",
+        ownership: "Shared",
+        nodes: [
+          {
+            label: "Fast 10s Timeout Gate",
+            detail: "Branches: immediate_data | cached_data | existing | new_job",
+          },
+          {
+            label: "10s Decision-Makers Poll",
+            detail: "useDecisionMakersPoll tracks batch status until completed",
+          },
+        ],
+      },
+      {
+        stage: "03 · Credit Guard",
+        heading: "Monotonic Usage Feedback",
+        ownership: "Primary",
+        nodes: [
+          {
+            label: "UsageMenu + usageVersion",
+            detail: "Translates raw credits into live per-feature remaining counts",
+          },
+          {
+            label: "402 / 403 Modal Interceptor",
+            detail: "Surfaces required credits, reset window & upgrade CTA before waste",
+          },
+        ],
+      },
     ],
+    footnote:
+      "Companion standalone Next.js apps: admin-dashboard (user/credit support & GA4 funnel) and email-verification-frontend.",
   },
   billing: {
-    title: "Subscription, Webhook Idempotency & Dual Credit-Pool Flow",
-    summary:
-      "Stripe checkout triggers signed webhooks verified server-side and deduplicated before updating recurring subscription or persistent add-on credit pools.",
-    nodes: [
-      { code: "01", title: "Stripe Checkout", detail: "Plan or top-up session" },
-      { code: "02", title: "Signed Webhook", detail: "Signature verification" },
-      { code: "03", title: "Idempotency Guard", detail: "Event ID deduplication" },
-      { code: "04", title: "Credit Pools", detail: "Subscription vs. Add-on" },
-      { code: "05", title: "Ledger Deduction", detail: "Expiring pool consumed first" },
+    title: "Subscription Checkout, Webhook Idempotency & Credit Waterfall",
+    subtitle:
+      "Architecture inspected read-only in billing-engine (built by CTO Nilesh; Vishank contributed billing UI alignment, admin support endpoints & pricing PRD).",
+    lanes: [
+      {
+        stage: "01 · Checkout & Raw Body",
+        heading: "Signed Stripe Ingress",
+        ownership: "Team Engine",
+        nodes: [
+          {
+            label: "Subscription Checkout",
+            detail: "Attaches accountUserId, tier, interval & creditsPerPeriod metadata",
+          },
+          {
+            label: "express.raw + Timing-Safe",
+            detail: "Preserves req.rawBody for constructEvent & HMAC verification",
+          },
+        ],
+      },
+      {
+        stage: "02 · Replay Protection",
+        heading: "4-Layer Idempotency Guard",
+        ownership: "Team Engine",
+        nodes: [
+          {
+            label: "Processed Event + Atomic Upsert",
+            detail: "Webhook lookup + $setOnInsert dedup + deterministic boost:<id> keys",
+          },
+          {
+            label: "CreditHold 11000 Guard",
+            detail: "Unique CreditHold.idempotencyKey prevents double-charge holds",
+          },
+        ],
+      },
+      {
+        stage: "03 · Ledger & UI",
+        heading: "Dual Pool Waterfall",
+        ownership: "Shared",
+        nodes: [
+          {
+            label: "$expr Atomic Deduction",
+            detail: "Consumes expiring creditBalance FIRST, addonCreditBalance SECOND",
+          },
+          {
+            label: "Billing UI + Admin Endpoints",
+            detail: "Vishank: billing history/subscription UI, adminController.ts & v3 PRD",
+          },
+        ],
+      },
     ],
+    footnote:
+      "Core billing-engine commits are team/CTO-owned; shown strictly to document verified system boundaries.",
   },
   "research-scraper": {
-    title: "Python AI Research Scraper Pipeline",
-    summary:
-      "Domain probe routes targets between lightweight HTTP extraction and Playwright rendering before HTML cleaning and LLM-assisted schema normalisation.",
-    nodes: [
-      { code: "01", title: "Domain Probe", detail: "HTTP signal & framework check" },
-      { code: "02", title: "Static / Dynamic", detail: "HTTPX/Scrapy or Playwright" },
-      { code: "03", title: "HTML Distillation", detail: "High-signal section cleanup" },
-      { code: "04", title: "LLM Extraction", detail: "Structured JSON normalisation" },
-      { code: "05", title: "Batch Resilience", detail: "Timeouts & error classification" },
+    title: "Python AI Research Scraper Pipeline (Spec-Sourced)",
+    subtitle:
+      "Hybrid static HTTP and Playwright rendering architecture per internal system specifications (external repo absent from local workspace).",
+    lanes: [
+      {
+        stage: "01 · Domain Triage",
+        heading: "Lightweight Signal Probe",
+        ownership: "Spec-Sourced",
+        nodes: [
+          {
+            label: "HTTPX / Status Check",
+            detail: "Probes reachability, response headers & framework hydration markers",
+          },
+          {
+            label: "Static vs. Dynamic Router",
+            detail: "Routes static HTML via Scrapy; escalates SPAs to Playwright only when needed",
+          },
+        ],
+      },
+      {
+        stage: "02 · Cleaning",
+        heading: "HTML Signal Distillation",
+        ownership: "Spec-Sourced",
+        nodes: [
+          {
+            label: "BeautifulSoup Reduction",
+            detail: "Strips nav/footer chrome; extracts product, pricing & leadership routes",
+          },
+          {
+            label: "Payload Normalization",
+            detail: "Compresses unstructured DOM slices into token-bounded inputs",
+          },
+        ],
+      },
+      {
+        stage: "03 · Extraction & Faults",
+        heading: "Schema JSON & Pools",
+        ownership: "Spec-Sourced",
+        nodes: [
+          {
+            label: "Structured LLM Extraction",
+            detail: "Validates typed company profiles with retry on schema mismatch",
+          },
+          {
+            label: "Bounded Worker Concurrency",
+            detail: "Isolates DNS/TLS timeouts & anti-bot walls per domain without batch stall",
+          },
+        ],
+      },
     ],
+    footnote:
+      "Repo company-info-scraper is outside this workspace; flow strictly reflects available owner-authored specifications.",
   },
 };
 
 export function MagiQDiagram({ variant }: MagiQDiagramProps) {
-  const data = DIAGRAM_COPY[variant];
+  const data = DIAGRAM_DATA[variant];
 
   return (
-    <figure className="w-full min-w-0 border border-[var(--rule)] bg-[var(--paper-soft)] p-5 md:p-6">
-      <figcaption className="mb-5 flex flex-wrap items-baseline justify-between gap-2 border-b border-[var(--rule)]/60 pb-3">
-        <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--muted)]">
-          Architecture Diagram (Sanitized)
-        </span>
-        <span className="text-sm font-medium text-[var(--ink)]">
-          {data.title}
-        </span>
+    <figure className="w-full min-w-0 border border-white/20 bg-black/30 p-4 text-white sm:p-5">
+      <figcaption className="border-b border-white/15 pb-3">
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-white/60">
+            Architecture Schematic (Sanitized)
+          </span>
+          <span className="text-[14px] text-white">{data.title}</span>
+        </div>
+        <p className="mt-1 text-[12px] leading-snug text-white/70">
+          {data.subtitle}
+        </p>
       </figcaption>
 
       <div
         role="img"
-        aria-label={`${data.title}: ${data.summary}`}
-        className="grid min-w-0 grid-cols-1 gap-2.5 md:grid-cols-5"
+        aria-label={`${data.title}: ${data.subtitle}`}
+        className="mt-4 grid min-w-0 grid-cols-1 gap-3 md:grid-cols-3"
       >
-        {data.nodes.map((node, idx) => (
+        {data.lanes.map((lane) => (
           <div
-            key={node.code + node.title}
-            className="relative flex min-w-0 flex-col justify-between border border-[var(--ink)]/20 bg-[var(--paper)] p-3"
+            key={lane.stage}
+            className="flex min-w-0 flex-col justify-between border border-white/15 bg-white/[0.03] p-3"
           >
-            <div className="flex items-center justify-between">
-              <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--muted)]">
-                {node.code}
-              </span>
-              {idx < data.nodes.length - 1 && (
-                <span
-                  aria-hidden="true"
-                  className="hidden font-mono text-xs text-[var(--muted)] md:inline"
-                >
-                  →
+            <div>
+              <div className="flex items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-[0.12em] text-white/55">
+                <span className="truncate">{lane.stage}</span>
+                <span className="shrink-0 border border-white/25 px-1.5 py-0.5 text-[9px] text-white/80">
+                  {lane.ownership}
                 </span>
-              )}
+              </div>
+              <p className="mt-1.5 text-[14px] text-white">{lane.heading}</p>
             </div>
-            <div className="mt-3 min-w-0">
-              <p className="text-[13px] font-medium leading-snug text-[var(--ink)] break-words">
-                {node.title}
-              </p>
-              <p className="mt-1 text-[11px] leading-relaxed text-[var(--muted)] break-words">
-                {node.detail}
-              </p>
+
+            <div className="mt-3 space-y-2">
+              {lane.nodes.map((node) => (
+                <div
+                  key={node.label}
+                  className="border-l-2 border-white/35 bg-black/30 px-2.5 py-2"
+                >
+                  <p className="text-[12px] leading-snug text-white">
+                    {node.label}
+                  </p>
+                  <p className="mt-0.5 text-[11px] leading-snug text-white/70">
+                    {node.detail}
+                  </p>
+                </div>
+              ))}
             </div>
           </div>
         ))}
       </div>
 
-      <p className="mt-4 text-[11px] leading-relaxed text-[var(--muted)]">
-        {data.summary}
+      <p className="mt-3 border-t border-white/15 pt-2.5 font-mono text-[10px] leading-relaxed text-white/60">
+        {data.footnote}
       </p>
     </figure>
   );

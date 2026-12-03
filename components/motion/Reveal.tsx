@@ -15,7 +15,7 @@ export function Reveal({
   children,
   className = "",
   delayMs = 0,
-  threshold = 0.15,
+  threshold = 0.02,
   waitForIntro = false,
 }: RevealProps) {
   const ref = useRef<HTMLDivElement>(null);
@@ -44,7 +44,7 @@ export function Reveal({
         el.setAttribute("data-state", "visible");
       };
       window.addEventListener("vm:intro-done", release, { once: true });
-      const fallback = window.setTimeout(release, 3200);
+      const fallback = window.setTimeout(release, 5200);
       return () => {
         window.removeEventListener("vm:intro-done", release);
         window.clearTimeout(fallback);
@@ -52,7 +52,7 @@ export function Reveal({
     }
 
     const rect = el.getBoundingClientRect();
-    const inViewport = rect.top < window.innerHeight * 0.92 && rect.bottom > 0;
+    const inViewport = rect.top < window.innerHeight * 0.96 && rect.bottom > 0;
     if (inViewport) {
       el.setAttribute("data-state", "visible");
       return;
@@ -70,7 +70,7 @@ export function Reveal({
           }
         }
       },
-      { threshold }
+      { threshold, rootMargin: "0px 0px -12px 0px" }
     );
 
     observer.observe(el);

@@ -7,49 +7,51 @@ export const PROJECTS: ProjectContent[] = [
     title: "MagiQ AI",
     subtitle: "B2B AI Sales-Intelligence SaaS Platform",
     summary:
-      "End-to-end product engineering, Python research scraping, and subscription/credit architecture for a lean B2B sales-intelligence platform.",
+      "Founding-stage engineering across customer-facing React workflows, internal admin and growth dashboards, email verification tooling, and Elasticsearch contacts discovery.",
     category: "professional",
-    categoryLabel: "Professional · Associate Software Engineer",
+    categoryLabel: "Professional · Founding-Stage Team",
     period: "July 2025 – Present",
-    role: "Associate Software Engineer — Primary & shared contributions across frontend, Python scraping, billing, and product UX",
+    role: "Associate Software Engineer (Founding-Stage Engineering Team · Remote, Singapore)",
     surfaceColor: "#1e2226",
     teamContext:
-      "Early-stage startup engineering team at MagiQ AI Pte. Ltd. Worked alongside founders and fellow engineers across frontend, backend services, and AI pipelines.",
+      "Joined the early-stage engineering team at MagiQ AI days after core service initialization, working alongside the CTO and fellow engineers across web surfaces, product UX, search APIs, and billing workflows.",
     stack: [
       "React",
+      "Next.js",
       "TypeScript",
-      "Vite",
       "Tailwind CSS",
       "Redux Toolkit",
       "Node.js",
-      "Express",
+      "Elasticsearch",
       "MongoDB",
       "Python",
       "Playwright",
-      "Scrapy",
+      "Sanity CMS",
       "Stripe SDK",
     ],
     attribution: [
       {
-        label: "Primary Ownership Areas",
+        label: "Primary Ownership",
         items: [
-          "Python-based AI research scraper for domain detection, static/dynamic extraction, and LLM-assisted structuring.",
-          "Onboarding and product UX improvements (guided tours, usage-cost clarity, insufficient-credit handling, responsive fixes).",
-          "End-to-end product QA investigations, journey testing, and bug reproduction.",
+          "Internal Next.js + Radix admin dashboard (`admin-dashboard`): user/credit operations, PropelAuth/PostHog migration, and GA4 growth funnel analytics.",
+          "Standalone Next.js email-verification frontend & BFF proxy (`email-verification-frontend`) paired with Python worker stabilization.",
+          "Progressive onboarding (`FirstSessionModal`), interactive `driver.js` walkthroughs (`GuidedTour` with isolated mock state), and 5-stage `MagiqJourney` bar.",
+          "Public marketing platform (`magiqai-landing_page` + Sanity `cms-studio`) and Elasticsearch Contacts Intelligence endpoints (`company-search-service`).",
+          "Python AI research scraper architecture (`01C`) documented in owner-authored system specifications (external/confidential repo not present in this workspace).",
         ],
       },
       {
         label: "Substantial Shared Contributions",
         items: [
-          "Customer-facing React/TypeScript application (prospecting filters, company detail views, async enrichment polling).",
-          "Billing and credit architecture (Stripe checkout, webhook verification, idempotent processing, credit pools).",
-          "UI/UX design-system specification and documentation.",
+          "Customer-facing React/TypeScript prospecting workspace, Finder enrichment column drawer UI, My Pipeline, PDF export, and pre-action credit-limit UX (`UsageLimitModal`).",
+          "Company intelligence BFF proxy routes (`company-intel-service`: HubSpot proxy, async ICP onboarding, tour persistence) and multi-service Jest unit-test suites.",
+          "Customer billing/subscription UI alignment, admin support credit endpoints (`billing-engine`), and `PRD-Pricing-and-Billing-Plan_v3.md`.",
         ],
       },
       {
-        label: "Team-Owned / Adjacent Systems",
+        label: "Team-Owned Infrastructure",
         items: [
-          "Core multi-service backend infrastructure, company intelligence aggregation, and production cloud orchestration.",
+          "Core Stripe webhook/idempotency/dual-pool `billing-engine` backend, multi-provider enrichment waterfall, FastAPI SMTP engine, and FastMCP server architected and maintained by the CTO and backend teammates.",
         ],
       },
     ],
@@ -58,46 +60,17 @@ export const PROJECTS: ProjectContent[] = [
         id: "problem-context",
         heading: "Product Problem & Workflow",
         body: [
-          "Lean B2B revenue teams spend significant manual effort identifying right-fit accounts, researching company context, finding decision-makers, and tailoring outreach.",
-          "MagiQ AI structures this into a single guided workflow: Ideal Customer Profile (ICP) definition → account prioritisation → company research → buying-committee discovery → personalised engagement, governed by subscription plans and credit usage.",
+          "Lean B2B revenue teams spend substantial manual effort identifying target accounts, researching company context, finding decision-makers, and orchestrating personalized outreach.",
+          "MagiQ AI connects these stages in a guided workspace—Ideal Customer Profile (ICP) setup, Elasticsearch account & contact filtering, async enrichment polling, guided first-session onboarding, and subscription credit controls.",
         ],
       },
       {
         id: "sanitized-scope",
-        heading: "Public-Safe Case Study Scope",
+        heading: "Public-Safe Scope & Architecture",
         body: [
-          "To respect company confidentiality, this case study uses freshly drawn high-level architecture diagrams and sanitized descriptions of system patterns rather than internal screenshots, proprietary code, or customer data.",
-          "Three technical deep dives below examine the customer-facing product engineering, the billing and credit architecture, and the Python AI research scraper.",
+          "To respect customer privacy and confidentiality, this case study presents sanitized architectural diagrams and verified contribution boundaries rather than internal production credentials, customer records, or private Cloud Run endpoints.",
+          "Explore the three deep dives below: Customer-Facing Product & UX (01A), Billing & Credit Architecture (01B), and AI Research Scraper (01C).",
         ],
-      },
-    ],
-    deepDives: [
-      {
-        slug: "product-engineering",
-        code: "01A",
-        title: "Customer-Facing Application & Product Engineering",
-        summary:
-          "Multi-filter prospecting, company intelligence views, async enrichment polling, and guided onboarding UX.",
-        role: "Substantial shared frontend contribution + primary ownership of onboarding & UX refinements",
-        stack: ["React", "TypeScript", "Vite", "Tailwind CSS", "Redux Toolkit"],
-      },
-      {
-        slug: "billing",
-        code: "01B",
-        title: "Billing, Subscriptions & Credit Architecture",
-        summary:
-          "Stripe checkout lifecycle, verified webhook processing, idempotent event handling, and subscription vs. add-on credit pools.",
-        role: "Substantial shared contribution alongside backend team",
-        stack: ["Node.js", "TypeScript", "Express", "MongoDB", "Stripe SDK"],
-      },
-      {
-        slug: "research-scraper",
-        code: "01C",
-        title: "Python-Based AI Research Scraper",
-        summary:
-          "Domain detection, static vs. dynamic browser scraping, concurrent batching, and LLM-assisted structured extraction.",
-        role: "Primary ownership",
-        stack: ["Python", "Playwright", "Scrapy", "BeautifulSoup", "HTTPX"],
       },
     ],
     links: [
@@ -107,24 +80,60 @@ export const PROJECTS: ProjectContent[] = [
         external: true,
       },
     ],
+    deepDives: [
+      {
+        slug: "product-engineering",
+        code: "01A",
+        title: "Product & UX",
+        summary:
+          "Progressive onboarding, driver.js guided tours, 5-stage journey navigation, async enrichment polling, and usage-limit transparency.",
+        role: "Primary ownership of onboarding, tours, admin/growth apps, and shared prospecting frontend",
+        stack: [
+          "React",
+          "Next.js",
+          "TypeScript",
+          "Redux Toolkit",
+          "Tailwind CSS",
+          "Elasticsearch",
+        ],
+      },
+      {
+        slug: "billing",
+        code: "01B",
+        title: "Billing & Credits",
+        summary:
+          "Frontend billing alignment, admin support endpoints, and architectural documentation alongside the team-owned Stripe & dual-pool credit engine.",
+        role: "Shared UI/admin/pricing-PRD contribution alongside CTO-owned core billing-engine",
+        stack: ["Node.js", "TypeScript", "Express", "MongoDB", "Stripe SDK"],
+      },
+      {
+        slug: "research-scraper",
+        code: "01C",
+        title: "AI Research Scraper",
+        summary:
+          "Domain probing, static HTTP vs. Playwright rendering escalation, HTML distillation, and structured LLM normalization per system specifications.",
+        role: "Primary ownership per owner-authored system specs (source repo outside local workspace)",
+        stack: ["Python", "Playwright", "Scrapy", "BeautifulSoup", "HTTPX"],
+      },
+    ],
     disclosure: "sanitized",
     verification: "verified",
   },
   {
     slug: "live-code-interviewer",
     number: "02",
-    title: "ScryptSync: Live Code Interviewer",
-    shortTitle: "ScryptSync / Live Code Interviewer",
+    title: "ScryptSync",
+    shortTitle: "ScryptSync",
     subtitle: "Real-Time Collaborative Technical Interview Platform",
     summary:
-      "A collaborative academic platform combining a synchronized code editor, multi-language execution, session persistence, and post-interview reporting.",
+      "Academic final-year collaborative platform pairing synchronized browser editing, sandboxed multi-language execution, and session persistence.",
     category: "academic",
     categoryLabel: "Academic · Final-Year Project & JETIR Publication",
     period: "2024 – 2025",
-    role: "Co-Creator & Lead Contributor (with Neel Doshi, Deep Jethwa, and Vedant Vankhede; guided by Dr. Jitendra Saturwar)",
+    role: "Co-Creator & Contributor (with Neel Doshi, Deep Jethwa, and Vedant Vankhede; guided by Dr. Jitendra Saturwar)",
     surfaceColor: "#535e5a",
     teamContext:
-      "Final-year Computer Engineering project at Universal College of Engineering, published as a co-authored paper in JETIR (Vol. 12, Issue 4, April 2025). The GitHub repository uses the name pct-live-code-interviewer while the academic poster and paper title the system ScryptSync.",
+      "Final-year Computer Engineering project at Universal College of Engineering, published as a co-authored paper in JETIR (Vol. 12, Issue 4, April 2025). The GitHub repository uses the name pct-live-code-interviewer while the presentation poster and publication title the platform ScryptSync.",
     stack: [
       "React",
       "TypeScript",
@@ -143,19 +152,18 @@ export const PROJECTS: ProjectContent[] = [
     },
     attribution: [
       {
-        label: "Project Naming & Context",
+        label: "Project Naming & Verification",
         items: [
-          "Academic paper and presentation poster refer to the platform as ScryptSync (JETIR Vol. 12, Issue 4, April 2025).",
-          "The public source repository is hosted at github.com/vishankmishra/pct-live-code-interviewer.",
+          "Published academic paper (JETIR Vol. 12, Issue 4, April 2025) and presentation poster use the name ScryptSync.",
+          "Source repository hosted at github.com/vishankmishra/pct-live-code-interviewer (only poster- and JETIR-verified stack items are listed).",
         ],
       },
       {
-        label: "Observed Architecture & Features (Poster & Approved Dossier)",
+        label: "Documented Architecture & Features",
         items: [
-          "Synchronized collaborative code editor built around Monaco Editor and CRDT state sync (Yjs).",
-          "Sandboxed multi-language code execution supporting JavaScript, Python, Java, C#, and PHP via Piston API.",
-          "Session-based private rooms, live code saving / Firestore persistence, and admin room controls.",
-          "Integrated virtual communication / video & screen sharing shown on the presentation poster.",
+          "Shared collaborative coding workspace anchored around Monaco Editor and Yjs CRDT state synchronization.",
+          "Sandboxed multi-language code execution (JavaScript, Python, Java, C#, PHP) via Piston API.",
+          "Private room links, saved interview snapshots, and session persistence backed by Firebase / Firestore.",
         ],
       },
     ],
@@ -164,29 +172,29 @@ export const PROJECTS: ProjectContent[] = [
         id: "problem",
         heading: "Problem & Motivation",
         body: [
-          "Standard coding assessment tools often separate the code editor from live execution, session persistence, and interviewer-candidate communication.",
-          "ScryptSync was designed to bring real-time collaborative editing, multi-language execution, and structured session capture into a single browser-based interview room.",
+          "Conventional coding interviews often fragment the editor, execution environment, and interviewer notes across disconnected browser tabs.",
+          "ScryptSync brings collaborative editing, multi-language code evaluation, and saved session records into one browser workflow.",
         ],
       },
       {
         id: "implementation",
-        heading: "Architecture & Key Capabilities",
+        heading: "Documented Architecture & Capabilities",
         body: [
-          "The frontend pairs Monaco Editor with Yjs CRDT synchronization so multiple participants can edit concurrently without manual locking.",
-          "Code execution requests are dispatched to the Piston API sandbox to run user code safely across multiple languages, while Firestore handles session snapshots and room state.",
+          "The browser workspace combines Monaco Editor with Yjs CRDT synchronization so candidates and reviewers can inspect edits concurrently.",
+          "Code submissions execute through the Piston API sandbox across five supported languages while Firebase Firestore maintains room snapshots.",
         ],
         bullets: [
-          "Synchronized multi-cursor editing in Monaco Editor.",
-          "Multi-language execution (JavaScript, Python, Java, C#, PHP).",
-          "Live code saving and session-based private room links.",
-          "Co-authored research publication in JETIR (JETIR2504985).",
+          "Synchronized collaborative editing powered by Monaco Editor + Yjs.",
+          "Sandboxed multi-language execution (JavaScript, Python, Java, C#, PHP) via Piston API.",
+          "Session-based room links and persisted interview state in Firestore.",
+          "Published co-authored paper in JETIR (JETIR2504985).",
         ],
       },
       {
         id: "attribution-note",
-        heading: "Collaborative Authorship & Verification Note",
+        heading: "Collaborative Authorship",
         body: [
-          "ScryptSync was built by a four-student team (Neel Doshi, Deep Jethwa, Vedant Vankhede, and Vishank Mishra) under Dr. Jitendra Saturwar. The stack and feature summary above reflects the verified presentation poster, published JETIR record, and approved dossier.",
+          "ScryptSync was built collaboratively by Neel Doshi, Deep Jethwa, Vedant Vankhede, and Vishank Mishra under Dr. Jitendra Saturwar. Only features verifiable from the presentation poster, published JETIR record, and approved project dossier are presented here.",
         ],
       },
     ],
@@ -216,11 +224,11 @@ export const PROJECTS: ProjectContent[] = [
     title: "Sansthaein & Samvidhan",
     subtitle: "Educational RPG for Constitutional Literacy — SIH 2024 Grand Finale",
     summary:
-      "An educational role-playing game built for Smart India Hackathon 2024 (SIH1699, Ministry of Law & Justice) to make constitutional concepts approachable for young learners.",
+      "Educational role-playing game built as Team Lead of Team Byte_Benders for Smart India Hackathon 2024 (SIH1699, Ministry of Law & Justice).",
     category: "academic",
-    categoryLabel: "Competition · Smart India Hackathon 2024 National Finalist",
-    period: "December 2024 (Grand Finale: 11–12 Dec 2024)",
-    role: "Team Lead — Six-member Team Byte_Benders",
+    categoryLabel: "Hackathon · SIH 2024 National Finalist",
+    period: "December 2024",
+    role: "Team Lead — Six-member Team Byte_Benders (11–12 Dec 2024 Grand Finale)",
     surfaceColor: "#5c5151",
     teamContext:
       "Led Team Byte_Benders (Vishank Mishra, Lee Henriques, Yash Ganar, Priti Singh, Sudheesh Shetty, Harish Nadar) representing Universal College of Engineering at the Smart India Hackathon 2024 Software Edition Grand Finale.",
@@ -230,8 +238,7 @@ export const PROJECTS: ProjectContent[] = [
       alt: "Six members of Team Byte_Benders seated at their workstation during the Smart India Hackathon 2024 Grand Finale.",
       width: 1080,
       height: 1080,
-      caption:
-        "Team Byte_Benders at the Smart India Hackathon 2024 Grand Finale.",
+      caption: "Team Byte_Benders during the Smart India Hackathon 2024 Grand Finale.",
     },
     secondaryAsset: {
       src: "/assets/sansthaein-samvidhan/SIH2024_TEAM_BANNER_GRANDFINALE_2024-12.jpg",
@@ -239,23 +246,22 @@ export const PROJECTS: ProjectContent[] = [
       width: 1536,
       height: 2048,
       caption:
-        "Official Grand Finale event banner confirming PS ID SIH1699, Ministry of Law and Justice, and Team Byte_Benders.",
+        "Official Grand Finale event banner confirming Problem Statement SIH1699, Ministry of Law & Justice, and Team Byte_Benders.",
     },
     attribution: [
       {
-        label: "Verified Event & Team Details",
+        label: "Verified Competition Details",
         items: [
-          "Competition: Smart India Hackathon 2024 — Software Edition Grand Finale (11–12 December 2024).",
-          "Problem Statement: SIH1699 — Ministry of Law & Justice.",
-          "Team: Byte_Benders (6 members), Universal College of Engineering; Vishank Mishra as Team Lead.",
+          "Smart India Hackathon 2024 — Software Edition Grand Finale (11–12 December 2024).",
+          "Problem Statement SIH1699 — Ministry of Law & Justice.",
+          "Team Byte_Benders (6 members), Universal College of Engineering; Vishank Mishra as Team Lead.",
         ],
       },
       {
-        label: "Leadership & Technical Contributions",
+        label: "Leadership & System Stack",
         items: [
-          "Game design and product framing to translate constitutional articles into interactive RPG scenarios.",
-          "Technical implementation including backend/database integration alongside teammates.",
-          "Team coordination, milestone planning, pitching, and Grand Finale presentation delivery.",
+          "Interactive RPG mechanics built with Godot and GDScript paired with a Python / Flask + MongoDB persistence layer.",
+          "Led game scenario structure, backend integration alongside teammates, and jury pitch delivery.",
         ],
       },
     ],
@@ -264,16 +270,16 @@ export const PROJECTS: ProjectContent[] = [
         id: "problem",
         heading: "Problem Statement (SIH1699)",
         body: [
-          "Constitutional literacy is often presented through dense legal text that fails to engage school and college learners.",
-          "Under Problem Statement SIH1699 for the Ministry of Law & Justice, Team Byte_Benders designed Sansthaein & Samvidhan—an interactive role-playing game where players navigate civic dilemmas and institutional mechanics.",
+          "Constitutional principles are frequently introduced through dense statutory prose that fails to engage school and college learners.",
+          "Under Problem Statement SIH1699 for the Ministry of Law & Justice, Team Byte_Benders designed an RPG where learners navigate constitutional duties and institutional trade-offs.",
         ],
       },
       {
         id: "approach",
-        heading: "Approach & Execution",
+        heading: "Game Architecture & Execution",
         body: [
-          "As Team Lead of a six-person multidisciplinary team, I coordinated game design, backend persistence, and competition readiness from initial selection through the 36-hour Grand Finale.",
-          "Rather than building a static quiz app, we structured narrative quests backed by a lightweight Flask/MongoDB API to track learner progression and scenario outcomes.",
+          "Built around Godot + GDScript story quests connected to a Python Flask and MongoDB progression API so learner milestones persist across modules.",
+          "Coordinated the six-person build split across narrative design, Godot scenes, Flask persistence, and live finale evaluation.",
         ],
       },
     ],
@@ -287,68 +293,61 @@ export const MAGIQ_DEEP_DIVES: MagiQDeepDiveContent[] = [
   {
     slug: "product-engineering",
     code: "01A",
-    title: "Customer-Facing Application & Product Engineering",
+    title: "Product & UX",
     subtitle:
-      "Multi-filter B2B prospecting, company intelligence views, asynchronous enrichment UX, and guided onboarding.",
-    period: "2025 – 2026",
-    role: "Substantial shared frontend contribution; primary ownership of onboarding & product UX improvements",
+      "Customer-facing SaaS workflows, progressive onboarding, interactive guided tours, admin/verification tooling, and async enrichment UX.",
+    period: "July 2025 – Present",
+    role: "Primary ownership of onboarding, tours, admin-dashboard, email-verification-frontend, landing/CMS & Contacts API + substantial shared frontend-service work",
     surfaceColor: "#2e3538",
     stack: [
       "React",
+      "Next.js",
       "TypeScript",
       "Vite",
       "Tailwind CSS",
       "Redux Toolkit",
-      "React Router",
+      "Elasticsearch",
     ],
     diagramId: "product-engineering",
     attribution: [
       {
-        label: "Implemented / Owned by Vishank",
+        label: "Primary Ownership",
         items: [
-          "Guided onboarding flows, contextual product tours, and navigation clarity improvements.",
-          "Usage-cost messaging and insufficient-credit UX states so users understand credit impact before triggering actions.",
-          "Responsive layout fixes and end-to-end QA reproduction of edge-case UI bugs.",
+          "First-session progressive onboarding (`FirstSessionModal` + `OnboardingChecklistWidget`), `driver.js` `GuidedTour` injecting isolated mock data via `tourSlice`, and 5-stage `MagiqJourney` bar.",
+          "Internal Next.js 16 + Radix `admin-dashboard` (credit admin, PropelAuth/PostHog, GA4 funnel) and `email-verification-frontend` Next.js BFF.",
+          "Public `magiqai-landing_page` + Sanity `cms-studio` growth stack and `company-search-service` Elasticsearch Contacts endpoints.",
         ],
       },
       {
-        label: "Collaboratively Built",
+        label: "Shared Frontend & UX Collaboration",
         items: [
-          "Multi-filter company prospecting and discovery views.",
-          "Company detail and intelligence dashboards with asynchronous enrichment status polling.",
-          "Subscription and payment UI connected to backend checkout flows.",
-        ],
-      },
-      {
-        label: "Team-Owned Adjacent Systems",
-        items: [
-          "Authentication provider configuration, backend enrichment workers, and analytics pipeline.",
+          "ProspectorFinder multi-filter UI, dynamic Finder enrichment drawer (`EnrichmentDrawer`), `ResearchPreviewPage` design-system overhaul, pre-action credit cost copy, WPS circular gauges, and PDF export.",
+          "Pre-action `402/403` `UsageLimitModal` interceptor wired to monotonic `usageVersion` state.",
         ],
       },
     ],
     sections: [
       {
-        id: "ux-challenge",
-        heading: "The Product & UX Challenge",
+        id: "onboarding-tours",
+        heading: "Eliminating Cold-Start Drop-Off on Complex B2B Data",
         body: [
-          "B2B sales-intelligence tools combine dense data tables, multi-criteria filtering, and asynchronous background jobs (company enrichment and contact discovery). Without clear state feedback, users easily lose context or trigger costly actions unexpectedly.",
-          "The frontend needed to make complex data workflows feel predictable—especially for first-time users moving through ICP setup, account discovery, and credit-gated enrichment.",
+          "First-time users opening a B2B intelligence platform encounter dense filters, empty tables, and unclear credit costs. I built progressive onboarding (`FirstSessionModal` routing criteria into async ICP generation) alongside a `driver.js` `GuidedTour` backed by a temporary Redux mock-state slice that cleans up automatically on exit.",
+          "To orient ongoing sessions across the full GTM funnel, `MagiqJourney` maps routes prefix-first across five workflow stages and auto-collapses secondary sidebar navigation.",
         ],
       },
       {
         id: "async-polling",
-        heading: "Asynchronous Enrichment & State Clarity",
+        heading: "Elasticsearch Search & Asynchronous Enrichment Polling",
         body: [
-          "Enriching company records and buying committees is inherently asynchronous. In the UI, records transition through queued, processing, and completed states.",
-          "We surfaced explicit per-record status indicators, non-blocking polling updates, and clear fallback messaging when upstream enrichment returned partial data—preventing users from repeatedly re-triggering jobs.",
+          "`ProspectorFinder` combines multi-select facets synced to Elasticsearch 9 (`FinderService` + my `ContactsService` decision-maker APIs). Enriching an account calls `POST /enrich-company`, branching cleanly across immediate, cached, existing, or newly queued backend jobs.",
+          "Frontend polling hooks (`useDecisionMakersPoll`) track 10-second job updates until decision-makers resolve—surfacing explicit status states and `UsageLimitModal` credit feedback prior to costly triggers.",
         ],
       },
       {
-        id: "onboarding-credits",
-        heading: "Guided Onboarding & Credit-Usage Transparency",
+        id: "adjacent-apps",
+        heading: "Adjacent Next.js Product Surfaces",
         body: [
-          "Early QA and user-journey reviews showed friction around understanding how credits map to enrichment actions and where to start after sign-up.",
-          "I designed and implemented contextual onboarding steps, clearer navigation signposts, and explicit pre-action credit-cost and insufficient-credit prompts so users could upgrade or top up without losing their current filter state.",
+          "Beyond the main SPA, I initialized and built the Next.js 16 `admin-dashboard` (users/credits admin & GA4 growth funnel analytics), the `email-verification-frontend` BFF for single and bulk CSV verification, and co-led SEO/conversion architecture in `magiqai-landing_page` with Sanity CMS.",
         ],
       },
     ],
@@ -358,53 +357,50 @@ export const MAGIQ_DEEP_DIVES: MagiQDeepDiveContent[] = [
   {
     slug: "billing",
     code: "01B",
-    title: "Billing, Subscriptions & Credit Architecture",
+    title: "Billing & Credits",
     subtitle:
-      "Stripe checkout lifecycle, verified webhook processing, idempotency, and dual credit-pool accounting.",
-    period: "2025 – 2026",
-    role: "Substantial shared contribution alongside the backend engineering team",
+      "Frontend subscription & credit UX, admin support endpoints, and architecture study of Stripe webhooks, idempotency guards & dual pools.",
+    period: "July 2025 – Present",
+    role: "Shared UI/admin/pricing-PRD contribution alongside CTO-owned core billing-engine infrastructure",
     surfaceColor: "#3b3734",
-    stack: ["Node.js", "TypeScript", "Express", "MongoDB", "Mongoose", "Stripe SDK"],
+    stack: ["Node.js", "TypeScript", "Express", "MongoDB", "Stripe SDK", "React"],
     diagramId: "billing",
     attribution: [
       {
-        label: "Shared Engineering Scope",
+        label: "Vishank's Contributions",
         items: [
-          "Stripe Checkout session creation and subscription lifecycle state handling.",
-          "Webhook signature verification and idempotent event deduplication to prevent double-crediting.",
-          "Credit pool separation between recurring subscription allowances and one-time add-on credits.",
+          "Frontend subscription, plan comparison, billing history, and `UsageLimitModal` / pre-action credit cost clarity UI updates (`frontend-service`).",
+          "Admin support credit endpoints commit (`billing-engine` `adminController.ts`, `creditsController.ts`) and authoring `PRD-Pricing-and-Billing-Plan_v3.md`.",
         ],
       },
       {
-        label: "Important Boundary",
+        label: "Team-Owned Core Engine (Nilesh Kanawade)",
         items: [
-          "The billing system was built collaboratively within the backend team; this case study documents architectural patterns and trade-offs without claiming sole authorship of the entire billing engine.",
+          "Core `billing-engine` architecture—Stripe Checkout session orchestration, raw-body webhook signature verification, multi-layer idempotency guards, atomic `$expr` dual-pool ledgering, and v3 feature quotas—was built by the CTO; documented here from read-only repository inspection without overclaiming authorship.",
         ],
       },
     ],
     sections: [
       {
         id: "why-credits",
-        heading: "Why Subscriptions + Credits",
+        heading: "Subscription Allowances Paired With Persistent Add-On Credits",
         body: [
-          "AI-assisted research and external data enrichment carry variable per-action compute and API costs. A pure flat-rate subscription risks unbounded usage, while pure pay-as-you-go creates friction for recurring teams.",
-          "The platform pairs tiered recurring subscriptions (monthly/annual credit allowances) with optional add-on credit top-ups.",
+          "AI company research and enrichment carry variable per-call compute costs. MagiQ AI separates expiring monthly/annual subscription credits (`creditBalance`) from purchased top-up packs (`addonCreditBalance`), while tracking reserved credits on active in-flight holds (`reservedCredits`).",
         ],
       },
       {
         id: "webhooks-idempotency",
-        heading: "Webhook Verification & Idempotency",
+        heading: "Webhook Verification & Multi-Layer Idempotency Guard",
         body: [
-          "Stripe webhooks can arrive out of order, be retried on transient network timeouts, or race with client redirect callbacks. Relying on the frontend success URL to grant access or credits is unsafe.",
-          "All entitlement updates are anchored to server-side webhook verification using Stripe's signing secret, paired with an idempotency / processed-event record in MongoDB so duplicate deliveries are safely ignored.",
+          "To prevent duplicate credit grants during webhook retries, `/webhooks/stripe` mounts raw JSON buffering before body parsing for byte-exact `stripe.webhooks.constructEvent` validation, while payment webhooks verify HMAC-SHA256 signatures with `crypto.timingSafeEqual`.",
+          "Processed webhook records, deterministic `boost:<sessionId>` keys, atomic `$setOnInsert` upserts, and unique `CreditHold.idempotencyKey` constraints enforce safe replay handling across retries.",
         ],
       },
       {
         id: "credit-pools",
-        heading: "Credit Pool & Ledger Trade-Offs",
+        heading: "Waterfall Deduction Order & Pre-Action UX Clarity",
         body: [
-          "Separating subscription credits (which reset or expire at billing-cycle boundaries) from purchased add-on credits (which persist until consumed) avoids accidental wipeouts during plan renewals.",
-          "Deductions consume expiring subscription credits before persistent add-on credits, recorded as auditable ledger entries rather than opaque counter mutations.",
+          "Inside MongoDB transactions guarded by an `$expr` available-credit constraint (`reservedCredits + credits <= creditBalance + addonCreditBalance`), deductions consume expiring subscription `creditBalance` first and persistent `addonCreditBalance` second—backed on the frontend by pre-action credit labels and contextual HTTP `402/403` limit modals.",
         ],
       },
     ],
@@ -414,46 +410,44 @@ export const MAGIQ_DEEP_DIVES: MagiQDeepDiveContent[] = [
   {
     slug: "research-scraper",
     code: "01C",
-    title: "Python-Based AI Research Scraper",
+    title: "AI Research Scraper",
     subtitle:
-      "Domain detection, static vs. dynamic scraping fallback, concurrent batching, and structured LLM extraction.",
-    period: "2025 – 2026",
-    role: "Primary ownership of the Python AI research scraper",
+      "Hybrid static-HTTP and Playwright web extraction pipeline normalizing messy B2B company sites into structured JSON.",
+    period: "July 2025 – Present",
+    role: "Primary ownership per owner-authored system specifications (external/confidential repo not present in this local workspace)",
     surfaceColor: "#283630",
     stack: ["Python", "Playwright", "Scrapy", "BeautifulSoup", "HTTPX"],
     diagramId: "research-scraper",
     attribution: [
       {
-        label: "Primary Ownership",
+        label: "Specification-Sourced Scope (01C)",
         items: [
-          "Designed and implemented the Python scraping pipeline for company website intelligence.",
-          "Built domain/site-type detection to route targets between lightweight HTTP extraction and headless browser rendering.",
-          "Implemented structured LLM extraction prompts, output normalisation, and retry/failure handling.",
+          "Designed and owned the standalone Python AI research scraper (`company-info-scraper`) documented in internal system specs: domain signal checks, lightweight `HTTPX`/`Scrapy` extraction with `Playwright` escalation for JS-heavy SPAs, HTML distillation, and structured LLM schema normalization.",
+          "Boundary Note: Because `company-info-scraper` resides outside this local workspace, module-level details below follow owner-authored architectural specs rather than local line-by-line inspection (separately from `company-intel-service`'s team-owned Node research services).",
         ],
       },
     ],
     sections: [
       {
         id: "problem",
-        heading: "Problem: Messy B2B Websites at Scale",
+        heading: "Handling Heterogeneous B2B Websites Efficiently",
         body: [
-          "Company websites vary wildly—from static marketing pages to client-rendered SPAs, heavy script bundles, and inconsistent navigation structures.",
-          "Running a headless browser for every single URL is slow and memory-intensive, while plain HTTP requests miss JavaScript-rendered content.",
+          "Prospected company domains span lightweight static HTML sites and script-heavy client-rendered SPAs. Booting a headless browser unconditionally wastes memory and latency, while HTTP-only requests miss hydrated product copy.",
         ],
       },
       {
         id: "routing",
-        heading: "Static vs. Dynamic Routing & Extraction",
+        heading: "Static vs. Dynamic Routing & HTML Distillation",
         body: [
-          "The pipeline first probes target domains with lightweight HTTP requests and inspects response signals (content density, framework markers, and status codes) before escalating to Playwright only when dynamic rendering is required.",
-          "HTML is cleaned and distilled into high-signal sections (about, product, pricing, leadership/news) before passing to an LLM extraction step that normalises findings into a strict JSON schema.",
+          "Domains are probed first using lightweight HTTP requests (`HTTPX` / `Scrapy`) to evaluate content density, framework markers, and status health—escalating to headless `Playwright` rendering only when client execution is required.",
+          "Captured markup is cleaned via BeautifulSoup/HTML distillation across high-signal routes (company overview, products, pricing) before passing concise payloads into strict JSON schema LLM normalization.",
         ],
       },
       {
         id: "concurrency-resilience",
-        heading: "Concurrency, Failure Handling & Quality",
+        heading: "Bounded Concurrency & Failure Classification",
         body: [
-          "Batch jobs process multiple domains concurrently with bounded worker pools, per-domain timeouts, and structured error classification (DNS/TLS failures, bot-wall blocks, empty payloads) so single-site failures never stall an entire batch.",
+          "Batch jobs coordinate worker pools with explicit timeouts and structured error taxonomies (DNS/TLS issues, anti-bot challenges, empty payloads) so an unreachable company domain isolates cleanly without stalling batch throughput.",
         ],
       },
     ],
