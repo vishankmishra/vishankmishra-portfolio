@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, type ReactNode } from "react";
+import { useSmoothScroll } from "@/components/motion/SmoothScrollProvider";
 
 export type RevealMediaProps = {
   children: ReactNode;
@@ -17,6 +18,7 @@ export function RevealMedia({
   waitForIntro = false,
   delayMs = 0,
 }: RevealMediaProps) {
+  const { subscribe } = useSmoothScroll();
   const containerRef = useRef<HTMLDivElement>(null);
   const clipRef = useRef<HTMLDivElement>(null);
   const parallaxRef = useRef<HTMLDivElement>(null);
@@ -38,6 +40,9 @@ export function RevealMedia({
 
     let revealed = false;
     let revealRaf = 0;
+    let introFallback = 0;
+    let listeningForIntro = false;
+    let observer: IntersectionObserver | null = null;
 
     const triggerReveal = () => {
       if (revealed) return;
@@ -55,40 +60,35 @@ export function RevealMedia({
         revealed = true;
         clipEl.setAttribute("data-revealed", "true");
       } else {
+        clipEl.setAttribute("data-revealed", "false");
+        listeningForIntro = true;
         window.addEventListener("vm:intro-done", triggerReveal, { once: true });
-        const fallback = window.setTimeout(triggerReveal, 1800);
-        return () => {
-          window.removeEventListener("vm:intro-done", triggerReveal);
-          window.clearTimeout(fallback);
-          if (revealRaf) window.cancelAnimationFrame(revealRaf);
-        };
+        introFallback = window.setTimeout(triggerReveal, 2400);
       }
-    }
-
-    const initialRect = container.getBoundingClientRect();
-    let observer: IntersectionObserver | null = null;
-
-    if (
-      initialRect.top < window.innerHeight * 0.92 &&
-      initialRect.bottom > 0
-    ) {
-      revealed = true;
-      clipEl.setAttribute("data-revealed", "true");
-    } else if (!revealed) {
-      clipEl.setAttribute("data-revealed", "false");
-      observer = new IntersectionObserver(
-        (entries) => {
-          for (const entry of entries) {
-            if (entry.isIntersecting) {
-              triggerReveal();
-              observer?.disconnect();
-              break;
+    } else {
+      const initialRect = container.getBoundingClientRect();
+      if (
+        initialRect.top < window.innerHeight * 0.92 &&
+        initialRect.bottom > 0
+      ) {
+        revealed = true;
+        clipEl.setAttribute("data-revealed", "true");
+      } else {
+        clipEl.setAttribute("data-revealed", "false");
+        observer = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (entry.isIntersecting) {
+                triggerReveal();
+                observer?.disconnect();
+                break;
+              }
             }
-          }
-        },
-        { threshold: 0.12 }
-      );
-      observer.observe(container);
+          },
+          { threshold: 0.12 }
+        );
+        observer.observe(container);
+      }
     }
 
     const finePointer = window.matchMedia(
@@ -97,7 +97,7 @@ export function RevealMedia({
 
     let parallaxRaf = 0;
 
-    // Decoupled +0.2000 parallax layer ready to connect to Lenis onScroll in Stage 2
+    // Decoupled +0.2000 parallax layer synced cleanly with Lenis frames & native scroll
     const updateParallax = () => {
       parallaxRaf = 0;
       if (!parallax || !finePointer || !parallaxEl) return;
@@ -115,18 +115,26 @@ export function RevealMedia({
       parallaxRaf = window.requestAnimationFrame(updateParallax);
     };
 
+    let unsubLenis: (() => void) | undefined;
+
     if (parallax && finePointer && parallaxEl) {
       updateParallax();
+      unsubLenis = subscribe(scheduleParallax);
       window.addEventListener("scroll", scheduleParallax, { passive: true });
     }
 
     return () => {
       observer?.disconnect();
+      unsubLenis?.();
       window.removeEventListener("scroll", scheduleParallax);
+      if (listeningForIntro) {
+        window.removeEventListener("vm:intro-done", triggerReveal);
+        window.clearTimeout(introFallback);
+      }
       if (revealRaf) window.cancelAnimationFrame(revealRaf);
       if (parallaxRaf) window.cancelAnimationFrame(parallaxRaf);
     };
-  }, [parallax, waitForIntro]);
+  }, [parallax, subscribe, waitForIntro]);
 
   return (
     <div ref={containerRef} className={`reveal-media-root ${className}`}>
