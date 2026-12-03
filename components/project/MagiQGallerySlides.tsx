@@ -254,17 +254,17 @@ export function GallerySlideCard({
   compact?: boolean;
 }) {
   const frameClass = compact
-    ? "w-full border border-white/15 bg-black/25 p-5 sm:p-7"
-    : "flex h-[clamp(360px,56vh,540px)] w-[clamp(520px,54vw,760px)] shrink-0 flex-col justify-between border border-white/15 bg-black/25 p-7 lg:p-9";
+    ? "w-full min-w-0 border border-white/15 bg-black/25 p-5 sm:p-7"
+    : "flex h-[clamp(380px,60vh,560px)] w-[clamp(600px,60vw,860px)] shrink-0 flex-col justify-between border border-white/15 bg-black/25 p-7 lg:p-8";
 
   return (
     <article className={frameClass}>
       <div className="flex items-center justify-between gap-4 border-b border-white/15 pb-3 font-mono text-[11px] uppercase tracking-[0.14em] text-white/60">
         <span>{slide.eyebrow}</span>
-        <span>{slide.title}</span>
+        <span className="truncate">{slide.title}</span>
       </div>
 
-      <div className="my-auto flex-1 overflow-hidden py-4 flex items-center justify-center">
+      <div className="my-auto flex w-full min-w-0 flex-1 items-center py-4 overflow-hidden">
         {slide.kind === "diagram" && slide.diagramId && (
           <div className="w-full">
             <MagiQDiagram variant={slide.diagramId} />

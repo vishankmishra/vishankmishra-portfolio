@@ -463,6 +463,10 @@ html[data-intro="pending"] .reveal-media-mask[data-wait-for-intro="true"] {
   user-select: none;
 }
 
+.animated-lines-passive [data-word-idx] {
+  white-space: nowrap;
+}
+
 .animated-lines-layer {
   position: absolute;
   inset: 0;
@@ -478,6 +482,7 @@ html[data-intro="pending"] .reveal-media-mask[data-wait-for-intro="true"] {
 
 .animated-lines-text {
   display: block;
+  white-space: nowrap;
   transform: translate3d(0, 100%, 0);
   will-change: transform;
 }
@@ -991,7 +996,7 @@ html[data-intro="pending"][data-intro-mounted="true"] body::before {
 
 @media screen and (min-width: 992px) {
   .page-hero-pad {
-    padding-top: calc(var(--page-hero-padding-top) - var(--header-height) - 36px);
+    padding-top: calc(var(--page-hero-padding-top) - var(--header-height) - 64px);
   }
 }
 

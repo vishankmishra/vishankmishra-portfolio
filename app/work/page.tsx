@@ -108,9 +108,9 @@ export default function WorkPage() {
               >
                 <div
                   style={{ backgroundColor: magiq.surfaceColor }}
-                  className="aspect-[16/10] w-full overflow-hidden"
+                  className="aspect-[16/10] w-full overflow-hidden p-3 lg:p-5"
                 >
-                  <RevealMedia parallax className="h-full w-full">
+                  <RevealMedia parallax={false} className="h-full w-full">
                     <MagiQPlate />
                   </RevealMedia>
                 </div>

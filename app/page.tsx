@@ -58,7 +58,7 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="mt-8 lg:mt-10">
+          <div className="mt-6 lg:mt-8">
             <RevealMedia waitForIntro parallax={false}>
               <DraggableMaskCover
                 portraitSrc="/assets/portrait/PORTRAIT_HEADSHOT_STUDIO_2026-12.png"
@@ -102,9 +102,9 @@ export default function HomePage() {
             >
               <div
                 style={{ backgroundColor: magiq.surfaceColor }}
-                className="project-cover-surface aspect-[16/10] w-full lg:aspect-[16/9]"
+                className="project-cover-surface aspect-[16/10] w-full p-4 lg:aspect-[16/9] lg:p-6"
               >
-                <RevealMedia parallax className="h-full w-full">
+                <RevealMedia parallax={false} className="h-full w-full">
                   <MagiQPlate />
                 </RevealMedia>
               </div>

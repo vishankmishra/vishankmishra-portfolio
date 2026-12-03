@@ -1,5 +1,6 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useSmoothScroll } from "@/components/motion/SmoothScrollProvider";
 
@@ -23,6 +24,7 @@ function resolveCursorLabel(el: Element | null): string | null {
 }
 
 export function AreaCursor() {
+  const pathname = usePathname();
   const { subscribe } = useSmoothScroll();
   const rootRef = useRef<HTMLDivElement>(null);
   const [label, setLabel] = useState<string | null>(null);
@@ -167,6 +169,30 @@ export function AreaCursor() {
     const { x, y } = lastPointerRef.current;
     rootRef.current.style.transform = `translate3d(${x}px, ${y}px, 0)`;
   }, [label]);
+
+  // Re-evaluate hover target under pointer on route/modal navigation
+  useEffect(() => {
+    if (typeof window === "undefined" || !lastPointerRef.current) return;
+    const rafId = window.requestAnimationFrame(() => {
+      const p = lastPointerRef.current;
+      if (!p) return;
+      const hit = document.elementFromPoint(p.x, p.y);
+      const next = resolveCursorLabel(hit);
+      if (!next && activeLabelRef.current) {
+        fadingRef.current = true;
+        setFading(true);
+        window.clearTimeout(fadeTimerRef.current);
+        fadeTimerRef.current = window.setTimeout(() => {
+          activeLabelRef.current = null;
+          fadingRef.current = false;
+          setLabel(null);
+          setFading(false);
+          setDragging(false);
+        }, 280);
+      }
+    });
+    return () => window.cancelAnimationFrame(rafId);
+  }, [pathname]);
 
   if (!label) return null;
 

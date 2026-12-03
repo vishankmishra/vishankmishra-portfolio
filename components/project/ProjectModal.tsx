@@ -32,9 +32,11 @@ export function ProjectModal({ kind, slug }: ProjectModalProps) {
   const progressBarRef = useRef<HTMLSpanElement>(null);
   const prevFocusRef = useRef<HTMLElement | null>(null);
   const closeTimerRef = useRef<number>(0);
+  const openRafRef = useRef<number>(0);
   const maxXRef = useRef<number>(0);
 
   const [state, setState] = useState<"opening" | "open" | "closing">("opening");
+  const stateRef = useRef<"opening" | "open" | "closing">("opening");
 
   const project =
     kind === "project" ? getProjectBySlug(slug) : getProjectBySlug("magiq-ai");
@@ -89,22 +91,26 @@ export function ProjectModal({ kind, slug }: ProjectModalProps) {
   }, [router, start]);
 
   const handleClose = useCallback(() => {
-    if (state === "closing") return;
+    if (stateRef.current === "closing") return;
+    window.cancelAnimationFrame(openRafRef.current);
+
     const prefersReduced = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
 
     if (prefersReduced) {
+      stateRef.current = "closing";
       finishClose();
       return;
     }
 
+    stateRef.current = "closing";
     setState("closing");
     window.clearTimeout(closeTimerRef.current);
     closeTimerRef.current = window.setTimeout(() => {
       finishClose();
     }, 700);
-  }, [finishClose, state]);
+  }, [finishClose]);
 
   const handleMagiQSwitch = (targetHref: string) => {
     if (scrollRef.current) {
@@ -124,13 +130,15 @@ export function ProjectModal({ kind, slug }: ProjectModalProps) {
     prevFocusRef.current = document.activeElement as HTMLElement | null;
     stop();
 
-    const rafId = window.requestAnimationFrame(() => {
+    openRafRef.current = window.requestAnimationFrame(() => {
+      if (stateRef.current === "closing") return;
+      stateRef.current = "open";
       setState("open");
       closeBtnRef.current?.focus();
     });
 
     return () => {
-      window.cancelAnimationFrame(rafId);
+      window.cancelAnimationFrame(openRafRef.current);
       window.clearTimeout(closeTimerRef.current);
       start();
     };
