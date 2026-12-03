@@ -1,156 +1,304 @@
-import { ArrowRight, ArrowUpRight } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
+import { AnimatedLines } from "@/components/motion/AnimatedLines";
 import { BigText } from "@/components/motion/BigText";
 import { Reveal } from "@/components/motion/Reveal";
 import { RevealMedia } from "@/components/motion/RevealMedia";
 import { MagiQPlate } from "@/components/project/MagiQPlate";
-import { PROJECTS } from "@/data/projects";
-import { buildPageMetadata } from "@/lib/metadata";
+import { UnderlinedLink } from "@/components/ui/ActionLinks";
+import { MAGIQ_DEEP_DIVES, PROJECTS } from "@/data/projects";
 
-export const metadata = buildPageMetadata({
-  title: "Selected Work",
+export const metadata = {
+  title: "Work — Vishank Mishra",
   description:
-    "Curated full-stack engineering case studies across B2B SaaS, real-time collaborative systems, and hackathon leadership.",
-  path: "/work",
-});
+    "Selected production systems and collaborative platforms built across MagiQ AI, ScryptSync, and Smart India Hackathon 2024.",
+};
 
 export default function WorkPage() {
+  const [magiq, scryptsync, sansthaein] = PROJECTS;
+
   return (
-    <div className="editorial-container py-12 md:py-20">
-      <div className="border-b border-[var(--rule)]/60 pb-12">
-        <p className="font-mono text-xs uppercase tracking-[0.14em] text-[var(--muted)]">
-          Selected Work
-        </p>
-        <BigText
-          as="h1"
-          lines={["CASE", "STUDIES."]}
-          trigger="mount"
-          staggerMs={20}
-          className="mt-5 text-[clamp(2.85rem,7.2vw,6.25rem)] font-medium uppercase leading-[0.88] tracking-[-0.035em] text-[var(--ink)]"
-        />
-        <p className="mt-6 max-w-2xl text-base leading-relaxed text-[var(--ink-soft)] md:text-lg">
-          A curated set of professional, academic, and competition projects—each
-          with explicit attribution separating individual ownership from shared
-          team work.
-        </p>
-      </div>
+    <div className="page-hero-pad pb-20">
+      <div className="editorial-container">
+        <div className="pt-8 lg:pt-4">
+          <div className="flex items-baseline justify-between gap-4">
+            <BigText
+              as="h1"
+              lines={["SELECTED", "WORK."]}
+              trigger="mount"
+              className="hero-display-title text-[var(--ink)]"
+            />
+            <Reveal>
+              <span className="font-mono text-[12px] uppercase tracking-[0.14em] text-[var(--muted)]">
+                (03)
+              </span>
+            </Reveal>
+          </div>
 
-      <div className="divide-y divide-[var(--rule)]/60">
-        {PROJECTS.map((project) => (
-          <article key={project.slug} className="py-16 md:py-24">
-            <div className="grid grid-cols-1 gap-10 md:grid-cols-12 md:items-start">
-              <div className="md:col-span-5">
-                <p className="font-mono text-xs uppercase tracking-[0.12em] text-[var(--muted)]">
-                  {project.number} · {project.categoryLabel}
+          <div className="editorial-grid mt-8 gap-y-6 lg:mt-12">
+            <div className="col-span-6 lg:col-span-6">
+              <AnimatedLines
+                as="p"
+                trigger="mount"
+                text="Production SaaS engineering at MagiQ AI paired with collaborative academic systems in real-time code interviews and civic learning."
+                noTextTransform
+                className="text-[clamp(20px,1.9vw,28px)] font-normal leading-[1.24] tracking-[-0.02em] text-[var(--ink)]"
+              />
+            </div>
+            <div className="col-span-6 lg:col-start-8 lg:col-span-5">
+              <Reveal delayMs={120}>
+                <p className="text-[15px] leading-relaxed text-[var(--ink-soft)]">
+                  Select any case study surface to inspect the interactive
+                  project drawer, role attribution boundaries, and engineering
+                  decisions.
                 </p>
-                <h2 className="mt-4">
-                  <Link
-                    href={`/work/${project.slug}`}
-                    data-cursor="VIEW"
-                    className="project-title-link text-[clamp(2.1rem,4.5vw,3.75rem)] font-medium uppercase leading-[0.94] tracking-[-0.035em] text-[var(--ink)]"
+              </Reveal>
+            </div>
+          </div>
+        </div>
+
+        {/* 01 / MagiQ AI */}
+        <article className="mt-16 border-t border-[var(--rule)] pt-12 lg:mt-24 lg:pt-16">
+          <div className="editorial-grid items-start gap-y-8">
+            <div className="col-span-6 lg:col-span-5">
+              <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[var(--muted)]">
+                01 · {magiq.categoryLabel}
+              </span>
+              <h2 className="mt-3 text-[clamp(30px,3.4vw,52px)] font-medium leading-[1.02] tracking-[-0.03em] text-[var(--ink)]">
+                <Link
+                  href={`/work/${magiq.slug}`}
+                  scroll={false}
+                  className="project-title-link text-inherit"
+                >
+                  {magiq.title}
+                </Link>
+              </h2>
+              <p className="mt-2 font-mono text-[11px] tracking-[0.08em] text-[var(--muted)]">
+                {magiq.period}
+              </p>
+              <p className="mt-4 text-[16px] leading-[1.48] text-[var(--ink-soft)]">
+                {magiq.summary}
+              </p>
+              <div className="mt-6 flex flex-wrap gap-2">
+                {magiq.stack.map((tech) => (
+                  <span
+                    key={tech}
+                    className="border border-[var(--rule)] px-2.5 py-1 font-mono text-[11px] text-[var(--ink-soft)]"
                   >
-                    <BigText
-                      as="span"
-                      lines={
-                        project.slug === "magiq-ai"
-                          ? ["MAGIQ AI"]
-                          : project.slug === "live-code-interviewer"
-                            ? ["SCRYPTSYNC", "INTERVIEWER"]
-                            : ["SANSTHAEIN", "& SAMVIDHAN"]
-                      }
-                      staggerMs={18}
-                    />
-                  </Link>
-                </h2>
-
-                <Reveal>
-                  <p className="mt-6 text-sm font-medium uppercase tracking-[0.06em] text-[var(--ink)]">
-                    {project.subtitle}
-                  </p>
-                  <p className="mt-3 text-base leading-relaxed text-[var(--ink-soft)]">
-                    {project.summary}
-                  </p>
-                  <dl className="mt-6 space-y-2 border-t border-[var(--rule)]/45 pt-4 text-xs">
-                    <div className="flex flex-wrap gap-2">
-                      <dt className="font-mono uppercase tracking-[0.1em] text-[var(--muted)]">
-                        Role:
-                      </dt>
-                      <dd className="text-[var(--ink-soft)]">{project.role}</dd>
-                    </div>
-                    <div className="flex flex-wrap gap-2">
-                      <dt className="font-mono uppercase tracking-[0.1em] text-[var(--muted)]">
-                        Period:
-                      </dt>
-                      <dd className="text-[var(--ink-soft)]">{project.period}</dd>
-                    </div>
-                  </dl>
-
-                  <div className="mt-5 flex flex-wrap gap-2">
-                    {project.stack.slice(0, 6).map((tech) => (
-                      <span
-                        key={tech}
-                        className="border border-[var(--rule)] px-2.5 py-1 font-mono text-[11px] text-[var(--ink-soft)]"
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-
-                  <div className="mt-8 flex flex-wrap items-center gap-6">
-                    <Link
-                      href={`/work/${project.slug}`}
-                      className="editorial-link inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.12em] text-[var(--ink)]"
-                    >
-                      <span>Open case study</span>
-                      <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                    </Link>
-                    {project.links.map((ext) => (
-                      <a
-                        key={ext.href}
-                        href={ext.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="editorial-link-hover inline-flex items-center gap-1 text-xs uppercase tracking-[0.1em] text-[var(--muted)] hover:text-[var(--ink)]"
-                      >
-                        <span>{ext.label}</span>
-                        <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
-                      </a>
-                    ))}
-                  </div>
-                </Reveal>
+                    {tech}
+                  </span>
+                ))}
               </div>
-
-              <div className="min-w-0 md:col-span-7">
-                {project.slug === "magiq-ai" ? (
-                  <MagiQPlate />
-                ) : project.heroAsset ? (
-                  <Link
-                    href={`/work/${project.slug}`}
-                    data-cursor="VIEW"
-                    className="block"
-                  >
-                    <RevealMedia className="w-full bg-[var(--paper-soft)]">
-                      <Image
-                        src={project.heroAsset.src}
-                        alt={project.heroAsset.alt}
-                        width={project.heroAsset.width}
-                        height={project.heroAsset.height}
-                        loading="eager"
-                        sizes="(max-width: 768px) 100vw, 58vw"
-                        className={
-                          project.slug === "sansthaein-samvidhan"
-                            ? "aspect-square max-h-[580px] w-full bg-[var(--paper-soft)] object-contain"
-                            : "aspect-[4/3] w-full object-cover object-top"
-                        }
-                      />
-                    </RevealMedia>
-                  </Link>
-                ) : null}
+              <div className="mt-6">
+                <UnderlinedLink
+                  href={`/work/${magiq.slug}`}
+                  scroll={false}
+                  className="text-[16px] font-medium"
+                >
+                  Open full case study
+                </UnderlinedLink>
               </div>
             </div>
-          </article>
-        ))}
+
+            <div className="col-span-6 lg:col-start-7 lg:col-span-6">
+              <Link
+                href={`/work/${magiq.slug}`}
+                scroll={false}
+                data-area-cursor="See more"
+                className="block text-inherit no-underline"
+              >
+                <div
+                  style={{ backgroundColor: magiq.surfaceColor }}
+                  className="aspect-[16/10] w-full overflow-hidden p-3 lg:p-5"
+                >
+                  <RevealMedia parallax={false} className="h-full w-full">
+                    <MagiQPlate />
+                  </RevealMedia>
+                </div>
+              </Link>
+            </div>
+          </div>
+
+          {/* MagiQ AI Three Modular Deep Dives */}
+          <div className="mt-10 grid gap-4 md:grid-cols-3">
+            {MAGIQ_DEEP_DIVES.map((dive) => (
+              <Link
+                key={dive.slug}
+                href={`/work/magiq-ai/${dive.slug}`}
+                scroll={false}
+                data-area-cursor="See more"
+                className="flex flex-col justify-between border border-[var(--rule)] bg-[var(--paper-soft)] p-6 text-[var(--ink)] no-underline transition hover:border-[var(--ink)]"
+              >
+                <div>
+                  <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--muted)]">
+                    {dive.code} · Deep Dive
+                  </span>
+                  <h3 className="mt-2 text-[19px] font-medium leading-snug tracking-[-0.015em]">
+                    {dive.title}
+                  </h3>
+                  <p className="mt-2 text-[14px] leading-relaxed text-[var(--ink-soft)]">
+                    {dive.subtitle}
+                  </p>
+                </div>
+                <span className="mt-5 font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--ink)]">
+                  Inspect architecture →
+                </span>
+              </Link>
+            ))}
+          </div>
+        </article>
+
+        {/* 02 / ScryptSync */}
+        <article className="mt-16 border-t border-[var(--rule)] pt-12 lg:mt-24 lg:pt-16">
+          <div className="editorial-grid items-start gap-y-8">
+            <div className="col-span-6 lg:order-2 lg:col-start-8 lg:col-span-5">
+              <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[var(--muted)]">
+                02 · {scryptsync.categoryLabel}
+              </span>
+              <h2 className="mt-3 text-[clamp(30px,3.4vw,52px)] font-medium leading-[1.02] tracking-[-0.03em] text-[var(--ink)]">
+                <Link
+                  href={`/work/${scryptsync.slug}`}
+                  scroll={false}
+                  className="project-title-link text-inherit"
+                >
+                  {scryptsync.shortTitle ?? scryptsync.title}
+                </Link>
+              </h2>
+              <p className="mt-2 font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--muted)]">
+                {scryptsync.period}
+              </p>
+              <p className="mt-4 text-[16px] leading-[1.48] text-[var(--ink-soft)]">
+                {scryptsync.summary}
+              </p>
+              <div className="mt-6 flex flex-wrap gap-2">
+                {scryptsync.stack.map((tech) => (
+                  <span
+                    key={tech}
+                    className="border border-[var(--rule)] px-2.5 py-1 font-mono text-[11px] text-[var(--ink-soft)]"
+                  >
+                    {tech}
+                  </span>
+                ))}
+              </div>
+              <div className="mt-6">
+                <UnderlinedLink
+                  href={`/work/${scryptsync.slug}`}
+                  scroll={false}
+                  className="text-[16px] font-medium"
+                >
+                  Open full case study
+                </UnderlinedLink>
+              </div>
+            </div>
+
+            <div className="col-span-6 lg:order-1 lg:col-span-6">
+              <Link
+                href={`/work/${scryptsync.slug}`}
+                scroll={false}
+                data-area-cursor="See more"
+                className="block text-inherit no-underline"
+              >
+                <div
+                  style={{ backgroundColor: scryptsync.surfaceColor }}
+                  className="flex aspect-[4/3] w-full items-center justify-center p-5 sm:p-8"
+                >
+                  <RevealMedia parallax={false} className="aspect-[4/3] w-full">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={
+                        scryptsync.heroAsset?.src ??
+                        "/assets/live-code-interviewer/SCRYPTSYNC_TEAM_POSTER_PRESENTATION_2025-04.png"
+                      }
+                      alt={
+                        scryptsync.heroAsset?.alt ??
+                        "ScryptSync presentation poster"
+                      }
+                      width={2048}
+                      height={1535}
+                      loading="lazy"
+                      decoding="async"
+                      className="h-full w-full object-contain"
+                    />
+                  </RevealMedia>
+                </div>
+              </Link>
+            </div>
+          </div>
+        </article>
+
+        {/* 03 / Sansthaein & Samvidhan */}
+        <article className="mt-16 border-t border-[var(--rule)] pt-12 lg:mt-24 lg:pt-16">
+          <div className="editorial-grid items-start gap-y-8">
+            <div className="col-span-6 lg:col-span-5">
+              <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[var(--muted)]">
+                03 · {sansthaein.categoryLabel}
+              </span>
+              <h2 className="mt-3 text-[clamp(30px,3.4vw,52px)] font-medium leading-[1.02] tracking-[-0.03em] text-[var(--ink)]">
+                <Link
+                  href={`/work/${sansthaein.slug}`}
+                  scroll={false}
+                  className="project-title-link text-inherit"
+                >
+                  {sansthaein.title}
+                </Link>
+              </h2>
+              <p className="mt-2 font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--muted)]">
+                {sansthaein.period}
+              </p>
+              <p className="mt-4 text-[16px] leading-[1.48] text-[var(--ink-soft)]">
+                {sansthaein.summary}
+              </p>
+              <div className="mt-6 flex flex-wrap gap-2">
+                {sansthaein.stack.map((tech) => (
+                  <span
+                    key={tech}
+                    className="border border-[var(--rule)] px-2.5 py-1 font-mono text-[11px] text-[var(--ink-soft)]"
+                  >
+                    {tech}
+                  </span>
+                ))}
+              </div>
+              <div className="mt-6">
+                <UnderlinedLink
+                  href={`/work/${sansthaein.slug}`}
+                  scroll={false}
+                  className="text-[16px] font-medium"
+                >
+                  Open full case study
+                </UnderlinedLink>
+              </div>
+            </div>
+
+            <div className="col-span-6 lg:col-start-7 lg:col-span-6">
+              <Link
+                href={`/work/${sansthaein.slug}`}
+                scroll={false}
+                data-area-cursor="See more"
+                className="block text-inherit no-underline"
+              >
+                <div
+                  style={{ backgroundColor: sansthaein.surfaceColor }}
+                  className="aspect-[3/4] w-full max-w-[560px] overflow-hidden"
+                >
+                  <RevealMedia parallax className="h-full w-full">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src="/assets/sansthaein-samvidhan/SIH2024_TEAM_BANNER_GRANDFINALE_2024-12.jpg"
+                      alt={
+                        sansthaein.secondaryAsset?.alt ??
+                        "Team Byte_Benders beside their Smart India Hackathon 2024 Grand Finale banner"
+                      }
+                      width={1536}
+                      height={2048}
+                      loading="lazy"
+                      decoding="async"
+                      className="h-full w-full object-cover object-top"
+                    />
+                  </RevealMedia>
+                </div>
+              </Link>
+            </div>
+          </div>
+        </article>
       </div>
     </div>
   );

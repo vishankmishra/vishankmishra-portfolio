@@ -60,9 +60,9 @@ export function MagiQDiagram({ variant }: MagiQDiagramProps) {
   const data = DIAGRAM_COPY[variant];
 
   return (
-    <figure className="border border-[var(--rule)] bg-[var(--paper-soft)] p-6 md:p-8">
-      <figcaption className="mb-6 flex flex-wrap items-baseline justify-between gap-2 border-b border-[var(--rule)]/60 pb-4">
-        <span className="font-mono text-xs uppercase tracking-[0.12em] text-[var(--muted)]">
+    <figure className="w-full min-w-0 border border-[var(--rule)] bg-[var(--paper-soft)] p-5 md:p-6">
+      <figcaption className="mb-5 flex flex-wrap items-baseline justify-between gap-2 border-b border-[var(--rule)]/60 pb-3">
+        <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--muted)]">
           Architecture Diagram (Sanitized)
         </span>
         <span className="text-sm font-medium text-[var(--ink)]">
@@ -73,15 +73,15 @@ export function MagiQDiagram({ variant }: MagiQDiagramProps) {
       <div
         role="img"
         aria-label={`${data.title}: ${data.summary}`}
-        className="grid grid-cols-1 gap-3 md:grid-cols-5"
+        className="grid min-w-0 grid-cols-1 gap-2.5 md:grid-cols-5"
       >
         {data.nodes.map((node, idx) => (
           <div
             key={node.code + node.title}
-            className="relative flex flex-col justify-between border border-[var(--ink)]/20 bg-[var(--paper)] p-4"
+            className="relative flex min-w-0 flex-col justify-between border border-[var(--ink)]/20 bg-[var(--paper)] p-3"
           >
             <div className="flex items-center justify-between">
-              <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--muted)]">
+              <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--muted)]">
                 {node.code}
               </span>
               {idx < data.nodes.length - 1 && (
@@ -93,11 +93,11 @@ export function MagiQDiagram({ variant }: MagiQDiagramProps) {
                 </span>
               )}
             </div>
-            <div className="mt-4">
-              <p className="text-sm font-medium leading-snug text-[var(--ink)]">
+            <div className="mt-3 min-w-0">
+              <p className="text-[13px] font-medium leading-snug text-[var(--ink)] break-words">
                 {node.title}
               </p>
-              <p className="mt-1 text-xs leading-relaxed text-[var(--muted)]">
+              <p className="mt-1 text-[11px] leading-relaxed text-[var(--muted)] break-words">
                 {node.detail}
               </p>
             </div>
@@ -105,7 +105,7 @@ export function MagiQDiagram({ variant }: MagiQDiagramProps) {
         ))}
       </div>
 
-      <p className="mt-5 text-xs leading-relaxed text-[var(--muted)]">
+      <p className="mt-4 text-[11px] leading-relaxed text-[var(--muted)]">
         {data.summary}
       </p>
     </figure>

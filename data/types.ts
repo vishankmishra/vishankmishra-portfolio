@@ -30,6 +30,7 @@ export type ProjectContent = {
   categoryLabel: string;
   period: string;
   role: string;
+  surfaceColor: string;
   teamContext: string;
   stack: string[];
   heroAsset?: {
@@ -68,6 +69,7 @@ export type MagiQDeepDiveContent = {
   subtitle: string;
   period: string;
   role: string;
+  surfaceColor: string;
   stack: string[];
   diagramId: "product-engineering" | "billing" | "research-scraper";
   attribution: AttributionGroup[];

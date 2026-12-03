@@ -1,8 +1,14 @@
 "use client";
 
-import { useEffect, useRef, type ElementType } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type ElementType,
+} from "react";
 
-type BigTextProps = {
+export type BigTextProps = {
   lines: string[];
   as?: ElementType;
   className?: string;
@@ -18,10 +24,11 @@ export function BigText({
   className = "",
   trigger = "scroll",
   waitForIntro = false,
-  staggerMs = 20,
+  staggerMs = 45,
   baseDelayMs = 0,
 }: BigTextProps) {
   const rootRef = useRef<HTMLElement>(null);
+  const [animateMount, setAnimateMount] = useState(false);
 
   useEffect(() => {
     const el = rootRef.current;
@@ -30,81 +37,102 @@ export function BigText({
     const prefersReduced = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
+
     if (prefersReduced) {
       el.setAttribute("data-revealed", "true");
       return;
     }
 
-    const reveal = () => {
-      window.requestAnimationFrame(() => {
-        el.setAttribute("data-revealed", "true");
-      });
-    };
-
     if (trigger === "mount") {
-      el.setAttribute("data-revealed", "false");
-      if (!waitForIntro) {
-        const t = window.setTimeout(reveal, 60);
-        return () => window.clearTimeout(t);
+      const introPending =
+        waitForIntro && document.documentElement.dataset.intro === "pending";
+
+      if (!introPending) {
+        el.setAttribute("data-revealed", "true");
+        const rafId = window.requestAnimationFrame(() => {
+          setAnimateMount(true);
+        });
+        return () => window.cancelAnimationFrame(rafId);
       }
 
-      const onIntroDone = () => reveal();
-      window.addEventListener("vm:intro-done", onIntroDone, { once: true });
-      const fallbackTimer = window.setTimeout(reveal, 1650);
+      const releaseFromIntro = () => {
+        el.setAttribute("data-revealed", "true");
+        setAnimateMount(true);
+      };
+
+      window.addEventListener("vm:intro-done", releaseFromIntro, { once: true });
+      const fallbackTimer = window.setTimeout(releaseFromIntro, 3200);
 
       return () => {
-        window.removeEventListener("vm:intro-done", onIntroDone);
+        window.removeEventListener("vm:intro-done", releaseFromIntro);
         window.clearTimeout(fallbackTimer);
       };
     }
 
     const rect = el.getBoundingClientRect();
-    if (rect.top < window.innerHeight * 0.9) {
+    const inViewport = rect.top < window.innerHeight * 0.92 && rect.bottom > 0;
+    if (inViewport) {
       el.setAttribute("data-revealed", "true");
       return;
     }
 
     el.setAttribute("data-revealed", "false");
+    let rafId = 0;
+
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
           if (entry.isIntersecting) {
-            reveal();
+            rafId = window.requestAnimationFrame(() => {
+              el.setAttribute("data-revealed", "true");
+            });
             observer.disconnect();
             break;
           }
         }
       },
-      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+      { threshold: 0.15 }
     );
 
     observer.observe(el);
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      if (rafId) window.cancelAnimationFrame(rafId);
+    };
   }, [trigger, waitForIntro]);
 
   return (
     <Tag
       ref={rootRef}
       data-revealed="true"
+      data-wait-for-intro={waitForIntro ? "true" : undefined}
+      data-animate-mount={animateMount ? "true" : undefined}
       className={`bigtext-root ${className}`}
     >
       <span className="sr-only">{lines.join(" ")}</span>
-      <span aria-hidden="true" className="block">
+      <span aria-hidden="true" className="bigtext-animated-chars block">
         {lines.map((line, lineIdx) => {
           const chars = Array.from(line);
           const lineStartOffset = lines
             .slice(0, lineIdx)
             .reduce((sum, l) => sum + Array.from(l).length, 0);
+
           return (
             <span key={`${line}-${lineIdx}`} className="bigtext-line">
               {chars.map((char, charIdx) => {
                 const delay =
                   baseDelayMs + (lineStartOffset + charIdx) * staggerMs;
+                const charStyle: CSSProperties = {
+                  transitionDelay: `${delay}ms`,
+                  ["--char-delay" as string]: `${delay}ms`,
+                };
+
                 return (
                   <span
                     key={`${lineIdx}-${charIdx}`}
+                    aria-hidden="true"
                     className="bigtext-char"
-                    style={{ transitionDelay: `${delay}ms` }}
+                    style={charStyle}
                   >
                     {char === " " ? "\u00A0" : char}
                   </span>

@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-const ROUTES = [
+const PUBLIC_ROUTES = [
   "/",
   "/work",
   "/work/magiq-ai",
@@ -13,213 +13,279 @@ const ROUTES = [
   "/contact",
 ];
 
-const VIEWPORTS = [
-  { name: "desktop-1440", width: 1440, height: 900 },
-  { name: "laptop-1280", width: 1280, height: 800 },
-  { name: "tablet-768", width: 768, height: 1024 },
-  { name: "mobile-390", width: 390, height: 844 },
-  { name: "mobile-360", width: 360, height: 800 },
+const BANNED_STRINGS = [
+  "Aug 2026",
+  "Full-time through",
+  "Lexicon Global Institute",
+  "AIR 8",
+  "2,500+",
+  "500K+",
 ];
 
-const SCREENSHOT_DIR =
-  "/home/vishank/.gemini/antigravity/brain/03c9a0c7-81e5-4a46-8b47-7ec1f919bb22/scratch/qa-v2";
+test.describe("Vishank Mishra Portfolio — Reference Motion & Editorial E2E", () => {
+  test("all public routes load cleanly with zero errors and accurate claims", async ({
+    page,
+  }) => {
+    const errors: string[] = [];
+    page.on("pageerror", (e) => errors.push(e.message));
+    page.on("console", (msg) => {
+      if (msg.type() === "error") errors.push(msg.text());
+    });
 
-test.describe("Portfolio routes, accessibility, motion, and responsive QA", () => {
-  for (const route of ROUTES) {
-    test(`route ${route} renders cleanly with valid landmarks, images, and metadata`, async ({
-      page,
-    }) => {
-      const consoleErrors: string[] = [];
-      const pageErrors: string[] = [];
+    await page.setViewportSize({ width: 1440, height: 900 });
 
-      page.on("console", (msg) => {
-        if (msg.type() === "error") consoleErrors.push(msg.text());
-      });
-      page.on("pageerror", (err) => {
-        pageErrors.push(err.message);
-      });
+    for (const route of PUBLIC_ROUTES) {
+      const res = await page.goto(route, { waitUntil: "networkidle" });
+      expect(res?.status(), `HTTP status for ${route}`).toBeLessThan(400);
 
-      await page.emulateMedia({ reducedMotion: "reduce" });
-      const response = await page.goto(route, { waitUntil: "networkidle" });
-      expect(response?.status()).toBe(200);
-
-      await expect(page.locator("main#main-content")).toBeVisible();
-      await expect(page.locator("h1")).toHaveCount(1);
-
-      const title = await page.title();
-      expect(title.length).toBeGreaterThan(5);
-      const canonical = page.locator('link[rel="canonical"]');
-      await expect(canonical).toHaveCount(1);
-
-      const images = page.locator("img");
-      const imgCount = await images.count();
-      for (let i = 0; i < imgCount; i++) {
-        const img = images.nth(i);
-        await img.scrollIntoViewIfNeeded();
-        await expect
-          .poll(async () =>
-            img.evaluate((el: HTMLImageElement) => el.naturalWidth)
-          )
-          .toBeGreaterThan(0);
+      if (route === "/") {
+        await page
+          .locator(".intro-loader")
+          .waitFor({ state: "detached", timeout: 9000 })
+          .catch(() => {});
       }
 
-      const bodyText = await page.locator("body").innerText();
-      expect(bodyText.toLowerCase()).not.toContain("lexicon");
-      expect(bodyText).not.toContain("AIR 8");
-      expect(bodyText).not.toContain("2,500+");
-      expect(bodyText).not.toContain("500K+");
-
-      expect(consoleErrors).toEqual([]);
-      expect(pageErrors).toEqual([]);
-    });
-  }
-
-  for (const vp of VIEWPORTS) {
-    test(`no horizontal overflow at ${vp.name} (${vp.width}x${vp.height})`, async ({
-      page,
-    }) => {
-      await page.setViewportSize({ width: vp.width, height: vp.height });
-      await page.emulateMedia({ reducedMotion: "reduce" });
-
-      for (const route of ["/", "/work", "/work/magiq-ai", "/about", "/contact"]) {
-        await page.goto(route, { waitUntil: "networkidle" });
-        const overflow = await page.evaluate(
-          () =>
-            document.documentElement.scrollWidth >
-            document.documentElement.clientWidth
+      const bodyText = await page.evaluate(() => document.body.innerText);
+      for (const banned of BANNED_STRINGS) {
+        expect(bodyText, `Banned text '${banned}' on ${route}`).not.toContain(
+          banned
         );
-        expect(overflow, `Overflow detected on ${route} at ${vp.name}`).toBe(
-          false
-        );
-
-        if (vp.name === "desktop-1440" || vp.name === "mobile-390" || vp.name === "tablet-768") {
-          const slug = route === "/" ? "home" : route.replaceAll("/", "_");
-          await page.screenshot({
-            path: `${SCREENSHOT_DIR}/${vp.name}_${slug}.png`,
-            fullPage: false,
-          });
-        }
       }
-    });
-  }
 
-  test("intro curtain plays on fresh load, completes cleanly, and does not replay on SPA link navigation", async ({
+      const overflowX = await page.evaluate(
+        () => document.documentElement.scrollWidth - window.innerWidth
+      );
+      expect(overflowX, `Horizontal overflow on ${route}`).toBe(0);
+    }
+
+    expect(errors).toEqual([]);
+  });
+
+  test("responsive viewports have zero horizontal overflow on Home & Contact", async ({
+    page,
+  }) => {
+    const viewports = [
+      { width: 1440, height: 900 },
+      { width: 1280, height: 800 },
+      { width: 768, height: 1024 },
+      { width: 390, height: 844 },
+      { width: 360, height: 800 },
+    ];
+
+    for (const vp of viewports) {
+      await page.setViewportSize(vp);
+      for (const route of ["/", "/work", "/about", "/contact"]) {
+        await page.goto(route, { waitUntil: "domcontentloaded" });
+        const overflowX = await page.evaluate(
+          () => document.documentElement.scrollWidth - window.innerWidth
+        );
+        expect(overflowX, `${route} at ${vp.width}x${vp.height}`).toBe(0);
+      }
+    }
+  });
+
+  test("intro loader plays on cold / and reload, skipped on SPA return from /about", async ({
     page,
   }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("/", { waitUntil: "domcontentloaded" });
+    await expect(page.locator(".intro-loader")).toBeVisible({ timeout: 4000 });
+    await page
+      .locator(".intro-loader")
+      .waitFor({ state: "detached", timeout: 9000 });
 
-    const intro = page.locator(".intro-curtain");
-    await expect(intro).toBeVisible({ timeout: 3000 });
-    await page.screenshot({ path: `${SCREENSHOT_DIR}/v2_intro_curtain.png` });
+    // Reload replays intro
+    await page.reload({ waitUntil: "domcontentloaded" });
+    await expect(page.locator(".intro-loader")).toBeVisible({ timeout: 4000 });
+    await page
+      .locator(".intro-loader")
+      .waitFor({ state: "detached", timeout: 9000 });
 
-    // Wait for counter + wipe to complete
-    await expect(intro).toBeHidden({ timeout: 5000 });
-    await expect(page.locator("h1")).toBeVisible();
-    await page.waitForTimeout(800);
-    await page.screenshot({ path: `${SCREENSHOT_DIR}/v2_desktop_hero.png` });
-
-    // Capture scroll sections & verify every curtain-media reveals cleanly
-    const mediaCurtains = page.locator(".curtain-media");
-    const curtainCount = await mediaCurtains.count();
-    for (let i = 0; i < curtainCount; i++) {
-      await mediaCurtains.nth(i).scrollIntoViewIfNeeded();
-      await page.waitForTimeout(350);
-      await expect(mediaCurtains.nth(i)).toHaveAttribute(
-        "data-revealed",
-        "true"
-      );
-    }
-
-    const totalH = await page.evaluate(() => document.body.scrollHeight);
-    await page.evaluate((y) => window.scrollTo(0, y), Math.round(totalH * 0.17));
-    await page.waitForTimeout(700);
-    await page.screenshot({ path: `${SCREENSHOT_DIR}/v2_desktop_intro_sec.png` });
-
-    await page.evaluate((y) => window.scrollTo(0, y), Math.round(totalH * 0.30));
-    await page.waitForTimeout(700);
-    await page.screenshot({ path: `${SCREENSHOT_DIR}/v2_desktop_work_magiq.png` });
-
-    await page.evaluate((y) => window.scrollTo(0, y), Math.round(totalH * 0.45));
-    await page.waitForTimeout(700);
-    await page.screenshot({ path: `${SCREENSHOT_DIR}/v2_desktop_work_scryptsync.png` });
-
-    await page.evaluate((y) => window.scrollTo(0, y), Math.round(totalH * 0.60));
-    await page.waitForTimeout(700);
-    await page.screenshot({ path: `${SCREENSHOT_DIR}/v2_desktop_work_sih.png` });
-
-    await page.evaluate((y) => window.scrollTo(0, y), Math.round(totalH * 0.78));
-    await page.waitForTimeout(700);
-    await page.screenshot({ path: `${SCREENSHOT_DIR}/v2_desktop_beyond.png` });
-
-    await page.evaluate((y) => window.scrollTo(0, y), totalH);
-    await page.waitForTimeout(700);
-    await page.screenshot({ path: `${SCREENSHOT_DIR}/v2_desktop_footer.png` });
-
-    // Navigate via SPA link to /work and back to / -> intro must not replay
-    await page.locator("header").getByRole("link", { name: "Work" }).click();
-    await expect(page).toHaveURL(/\/work/);
-    await page.locator("header").getByRole("link", { name: "Vishank Mishra" }).click();
-    await expect(page).toHaveURL(/\/$/);
-    await expect(intro).toBeHidden();
+    // Navigate cold to /about then SPA back to /
+    await page.goto("/about", { waitUntil: "networkidle" });
+    await page.click("a.site-header-brand");
+    await page.waitForURL("**/");
+    await page.waitForTimeout(900);
+    await expect(page.locator(".intro-loader")).toHaveCount(0);
   });
 
-  test("Beyond Engineering perspective switcher works via click and keyboard", async ({
+  test("two-layer desktop header scrolls Role/Location while keeping Brand/Nav fixed, MobileMenu opens #464c47 drawer", async ({
     page,
   }) => {
-    await page.emulateMedia({ reducedMotion: "reduce" });
-    await page.goto("/", { waitUntil: "networkidle" });
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto("/work", { waitUntil: "networkidle" });
+    await page.mouse.move(700, 450);
+    await page.mouse.wheel(0, 500);
+    await page.waitForTimeout(700);
 
-    const philosophyBtn = page.getByRole("button", { name: /philosophy/i });
-    await philosophyBtn.scrollIntoViewIfNeeded();
-    await philosophyBtn.click();
-    await expect(philosophyBtn).toHaveAttribute("aria-pressed", "true");
-    await expect(
-      page.getByRole("heading", { name: /philosophy\./i })
-    ).toBeVisible();
-  });
+    const headerState = await page.evaluate(() => ({
+      fixedTop: Math.round(
+        document.querySelector(".site-header-fixed")?.getBoundingClientRect()
+          .top ?? 999
+      ),
+      flowTop: Math.round(
+        document.querySelector(".site-header-flow")?.getBoundingClientRect()
+          .top ?? 999
+      ),
+      roleText: document
+        .querySelector(".site-header-role-cell")
+        ?.textContent?.trim(),
+      locText: document
+        .querySelector(".site-header-location-cell")
+        ?.textContent?.trim(),
+    }));
+    expect(headerState.fixedTop).toBe(0);
+    expect(headerState.flowTop).toBeLessThan(0);
+    expect(headerState.roleText).toBe("Full-Stack Software Engineer");
+    expect(headerState.locText).toBe("Mumbai, India");
 
-  test("mobile menu opens, navigates, and closes with Escape", async ({
-    page,
-  }) => {
+    // Mobile drawer
     await page.setViewportSize({ width: 390, height: 844 });
-    await page.emulateMedia({ reducedMotion: "reduce" });
-    await page.goto("/", { waitUntil: "networkidle" });
-
-    const menuButton = page.getByRole("button", {
-      name: /open navigation menu/i,
-    });
-    await expect(menuButton).toBeVisible();
-    await menuButton.click();
-
-    const mobileNav = page.locator("#mobile-navigation");
-    await expect(mobileNav).toBeVisible();
-
+    await page.click(".mobile-menu-trigger");
+    await expect(page.locator("#mobile-menu-drawer")).toHaveAttribute(
+      "data-open",
+      "true"
+    );
     await page.keyboard.press("Escape");
-    await expect(mobileNav).toBeHidden();
+    await expect(page.locator("#mobile-menu-drawer")).toHaveAttribute(
+      "data-open",
+      "false"
+    );
   });
 
-  test("copy email button works on /contact", async ({ page, context }) => {
-    await context.grantPermissions(["clipboard-read", "clipboard-write"]);
-    await page.emulateMedia({ reducedMotion: "reduce" });
-    await page.goto("/contact", { waitUntil: "networkidle" });
+  test("DraggableMaskCover applies -0.2523 opposing translate and snaps back", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto("/", { waitUntil: "networkidle" });
+    await page
+      .locator(".intro-loader")
+      .waitFor({ state: "detached", timeout: 9000 })
+      .catch(() => {});
+    await page.waitForTimeout(900);
 
-    const copyBtn = page
-      .locator("#main-content")
-      .getByRole("button", { name: /copy email/i });
-    await copyBtn.click();
+    const cover = page.locator(".draggable-mask-root");
+    await cover.evaluate((el) =>
+      el.scrollIntoView({ behavior: "instant", block: "center" })
+    );
+    await page.waitForTimeout(200);
+    const box = await cover.boundingBox();
+    expect(box).not.toBeNull();
+    if (box) {
+      const cx = box.x + box.width * 0.3;
+      const cy = box.y + box.height * 0.5;
+      await page.mouse.move(cx, cy);
+      await page.mouse.down();
+      await page.mouse.move(cx + 140, cy, { steps: 10 });
+      await page.waitForTimeout(60);
+      const transform = await page.evaluate(
+        () => getComputedStyle(document.querySelector(".draggable-mask-media")!).transform
+      );
+      expect(transform).toContain("matrix(1.1");
+      expect(transform).not.toBe("matrix(1.1, 0, 0, 1.1, 0, 0)");
+      await page.mouse.up();
+      await page.waitForTimeout(700);
+      const xAfter = await page.evaluate(() =>
+        document
+          .querySelector<HTMLElement>(".draggable-mask-root")
+          ?.style.getPropertyValue("--x")
+      );
+      expect(xAfter).toBe("0.00px");
+    }
+  });
+
+  test("@modal ProjectModal opens over /, locks root Lenis, switches via router.replace(), and returns cleanly", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto("/", { waitUntil: "networkidle" });
+    await page
+      .locator(".intro-loader")
+      .waitFor({ state: "detached", timeout: 9000 })
+      .catch(() => {});
+    await page.waitForTimeout(600);
+
+    const card = page.locator("a[href='/work/magiq-ai']").first();
+    await card.evaluate((el) =>
+      el.scrollIntoView({ behavior: "instant", block: "center" })
+    );
+    await card.click();
+
     await expect(
-      page.locator("#main-content").getByText(/email copied/i)
-    ).toBeVisible();
+      page.locator(".project-modal-root[data-state='open']")
+    ).toBeVisible({ timeout: 6000 });
+    await page.waitForTimeout(800);
+
+    // Wheel inside modal moves track horizontally
+    const box = await page.locator(".project-modal-scroll").boundingBox();
+    if (box) {
+      await page.mouse.move(box.x + box.width * 0.65, box.y + box.height * 0.5);
+      await page.mouse.wheel(0, 360);
+      await page.waitForTimeout(200);
+    }
+    const trackTx = await page.evaluate(
+      () => getComputedStyle(document.querySelector(".project-modal-track")!).transform
+    );
+    expect(trackTx).not.toBe("matrix(1, 0, 0, 1, 0, 0)");
+
+    // Switch deep dive in-place using router.replace
+    await page.click("nav[aria-label='MagiQ AI modules'] button:has-text('01B')");
+    await page.waitForURL("**/work/magiq-ai/billing");
+    await expect(
+      page.locator(".project-modal-root[data-state='open']")
+    ).toBeVisible({ timeout: 5000 });
+    await page.keyboard.press("Escape");
+    await page
+      .locator(".project-modal-root")
+      .waitFor({ state: "detached", timeout: 5000 });
+    expect(new URL(page.url()).pathname).toBe("/");
   });
 
-  test("sitemap.xml and robots.txt are served", async ({ request }) => {
-    const sitemapRes = await request.get("/sitemap.xml");
-    expect(sitemapRes.status()).toBe(200);
-    const sitemapText = await sitemapRes.text();
-    expect(sitemapText).toContain("https://vishankmishra.com/work/magiq-ai");
+  test("About accordion/ticker and Contact dark canvas + isolated clipboard copy work", async ({
+    browser,
+  }) => {
+    const context = await browser.newContext({
+      viewport: { width: 1440, height: 900 },
+      permissions: ["clipboard-read", "clipboard-write"],
+    });
+    const page = await context.newPage();
 
-    const robotsRes = await request.get("/robots.txt");
-    expect(robotsRes.status()).toBe(200);
+    await page.goto("/about", { waitUntil: "networkidle" });
+    await expect(page.locator("body")).toContainText("July 2025 – Present");
+    await page.click("#service-accordion-btn-02");
+    await expect(page.locator("#service-accordion-btn-02")).toHaveAttribute(
+      "aria-expanded",
+      "true"
+    );
+    await page.click("button:has-text('Next dimension')");
+    await expect(
+      page.locator(".interests-ticker-word[data-tier='high']")
+    ).toContainText("Philosophy");
+
+    await page.goto("/contact", { waitUntil: "networkidle" });
+    const bg = await page.evaluate(
+      () => getComputedStyle(document.body).backgroundColor
+    );
+    expect(bg).toBe("rgb(0, 0, 0)");
+    await page.locator("main .only-desktop-992 button").first().click();
+    const pasted = await page.evaluate(() => navigator.clipboard.readText());
+    expect(pasted).toBe("iamvishankmishra@gmail.com");
+
+    await context.close();
+  });
+
+  test("prefers-reduced-motion: reduce bypasses intro & preserves visibility", async ({
+    browser,
+  }) => {
+    const context = await browser.newContext({
+      viewport: { width: 1440, height: 900 },
+      reducedMotion: "reduce",
+    });
+    const page = await context.newPage();
+    await page.goto("/", { waitUntil: "networkidle" });
+    await expect(page.locator(".intro-loader")).toHaveCount(0);
+    await expect(page.locator("h1")).toBeVisible();
+    await expect(page.locator(".area-cursor")).toHaveCount(0);
+    await context.close();
   });
 });

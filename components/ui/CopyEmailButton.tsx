@@ -1,67 +1,105 @@
 "use client";
 
-import { Check, Copy } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { BigActionButton, BigActionLink } from "@/components/ui/ActionLinks";
 
 type CopyEmailButtonProps = {
   email: string;
   variant?: "light" | "dark";
+  lines?: string[];
+  className?: string;
 };
 
 export function CopyEmailButton({
   email,
   variant = "light",
+  lines,
+  className = "",
 }: CopyEmailButtonProps) {
-  const [status, setStatus] = useState<"idle" | "copied" | "fallback">("idle");
+  const [copied, setCopied] = useState(false);
+  const resetTimerRef = useRef<number>(0);
+
+  useEffect(() => {
+    return () => {
+      window.clearTimeout(resetTimerRef.current);
+    };
+  }, []);
+
+  const displayLines = lines ?? [email];
+  const inverse = variant === "dark";
+
+  const copyFallback = (value: string) => {
+    const textarea = document.createElement("textarea");
+    textarea.value = value;
+    textarea.setAttribute("readonly", "");
+    textarea.style.position = "fixed";
+    textarea.style.opacity = "0";
+    document.body.appendChild(textarea);
+    textarea.select();
+    document.execCommand("copy");
+    document.body.removeChild(textarea);
+  };
 
   const handleCopy = async () => {
     try {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
+      if (navigator.clipboard?.writeText) {
         await navigator.clipboard.writeText(email);
-        setStatus("copied");
-        window.setTimeout(() => setStatus("idle"), 2600);
-        return;
+      } else {
+        copyFallback(email);
       }
-      setStatus("fallback");
+      setCopied(true);
+      window.dispatchEvent(
+        new CustomEvent("vm:cursor-label", { detail: "Done!" })
+      );
+      window.clearTimeout(resetTimerRef.current);
+      resetTimerRef.current = window.setTimeout(() => setCopied(false), 2400);
     } catch {
-      setStatus("fallback");
+      window.location.href = `mailto:${email}`;
     }
   };
 
-  const baseClass =
-    variant === "dark"
-      ? "border-white/30 text-white hover:border-white hover:bg-white hover:text-black"
-      : "border-[var(--rule)] text-[var(--ink)] hover:border-[var(--ink)] hover:bg-[var(--ink)] hover:text-[var(--paper)]";
+  const handleMouseLeave = () => {
+    if (copied) {
+      setCopied(false);
+      window.dispatchEvent(
+        new CustomEvent("vm:cursor-label", { detail: "Click to copy" })
+      );
+    }
+  };
 
   return (
-    <div className="inline-flex items-center gap-3">
-      <button
-        type="button"
-        onClick={handleCopy}
-        className={`inline-flex items-center gap-2 border px-4 py-2.5 text-xs font-medium uppercase tracking-[0.1em] transition-colors ${baseClass}`}
+    <div className={`inline-flex flex-col items-start gap-2 ${className}`}>
+      <div className="only-desktop-992">
+        <BigActionButton
+          type="button"
+          lines={displayLines}
+          inverse={inverse}
+          areaCursor={copied ? "Done!" : "Click to copy"}
+          onClick={handleCopy}
+          onMouseLeave={handleMouseLeave}
+          aria-label={`Copy email address ${email}`}
+          className="text-left"
+        />
+      </div>
+
+      <div className="only-mobile-991">
+        <BigActionLink
+          href={`mailto:${email}`}
+          lines={displayLines}
+          inverse={inverse}
+          aria-label={`Send email to ${email}`}
+        />
+      </div>
+
+      <span
+        role="status"
+        aria-live="polite"
+        className={`font-mono text-[11px] uppercase tracking-[0.14em] transition-opacity duration-300 ${
+          inverse ? "text-white/75" : "text-[var(--muted)]"
+        } ${copied ? "opacity-100" : "pointer-events-none opacity-0"}`}
       >
-        {status === "copied" ? (
-          <>
-            <Check className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Email copied</span>
-          </>
-        ) : (
-          <>
-            <Copy className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Copy email</span>
-          </>
-        )}
-      </button>
-      <span className="sr-only" aria-live="polite">
-        {status === "copied"
-          ? `Copied ${email} to clipboard`
-          : status === "fallback"
-            ? `Email address is ${email}`
-            : ""}
+        Copied {email} to clipboard
       </span>
-      {status === "fallback" && (
-        <span className="text-xs text-[var(--muted)]">{email}</span>
-      )}
     </div>
   );
 }

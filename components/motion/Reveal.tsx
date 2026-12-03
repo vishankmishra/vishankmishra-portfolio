@@ -2,13 +2,22 @@
 
 import { useEffect, useRef, type ReactNode } from "react";
 
-type RevealProps = {
+export type RevealProps = {
   children: ReactNode;
   className?: string;
   delayMs?: number;
+  threshold?: number;
+  waitForIntro?: boolean;
 };
 
-export function Reveal({ children, className = "", delayMs = 0 }: RevealProps) {
+/** FadeIn / Reveal primitive: pure 1000ms var(--primary-curve) opacity transition. */
+export function Reveal({
+  children,
+  className = "",
+  delayMs = 0,
+  threshold = 0.15,
+  waitForIntro = false,
+}: RevealProps) {
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -18,10 +27,36 @@ export function Reveal({ children, className = "", delayMs = 0 }: RevealProps) {
     const prefersReduced = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
-    if (prefersReduced) return;
+    if (prefersReduced) {
+      el.setAttribute("data-state", "visible");
+      return;
+    }
+
+    if (waitForIntro) {
+      const introPending =
+        document.documentElement.dataset.intro === "pending";
+      if (!introPending) {
+        el.setAttribute("data-state", "visible");
+        return;
+      }
+      el.setAttribute("data-state", "hidden");
+      const release = () => {
+        el.setAttribute("data-state", "visible");
+      };
+      window.addEventListener("vm:intro-done", release, { once: true });
+      const fallback = window.setTimeout(release, 3200);
+      return () => {
+        window.removeEventListener("vm:intro-done", release);
+        window.clearTimeout(fallback);
+      };
+    }
 
     const rect = el.getBoundingClientRect();
-    if (rect.top < window.innerHeight * 0.92) return;
+    const inViewport = rect.top < window.innerHeight * 0.92 && rect.bottom > 0;
+    if (inViewport) {
+      el.setAttribute("data-state", "visible");
+      return;
+    }
 
     el.setAttribute("data-state", "hidden");
 
@@ -35,12 +70,12 @@ export function Reveal({ children, className = "", delayMs = 0 }: RevealProps) {
           }
         }
       },
-      { threshold: 0.08, rootMargin: "0px 0px -40px 0px" }
+      { threshold }
     );
 
     observer.observe(el);
     return () => observer.disconnect();
-  }, []);
+  }, [threshold, waitForIntro]);
 
   return (
     <div
@@ -53,3 +88,5 @@ export function Reveal({ children, className = "", delayMs = 0 }: RevealProps) {
     </div>
   );
 }
+
+export const FadeIn = Reveal;

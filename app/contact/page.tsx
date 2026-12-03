@@ -1,95 +1,90 @@
-import { ArrowUpRight } from "lucide-react";
+import { AnimatedLines } from "@/components/motion/AnimatedLines";
 import { BigText } from "@/components/motion/BigText";
+import { Reveal } from "@/components/motion/Reveal";
+import { UnderlinedLink } from "@/components/ui/ActionLinks";
 import { CopyEmailButton } from "@/components/ui/CopyEmailButton";
 import { PROFILE } from "@/data/profile";
 import { buildPageMetadata } from "@/lib/metadata";
 
 export const metadata = buildPageMetadata({
-  title: "Contact",
+  title: "Contact — Vishank Mishra",
   description:
-    "Contact Vishank Mishra for full-stack software engineering roles, product collaborations, or technical conversations.",
+    "Direct contact details, GitHub, and LinkedIn for Vishank Mishra — Full-Stack Software Engineer in Mumbai, India.",
   path: "/contact",
 });
 
 export default function ContactPage() {
   return (
-    <div className="editorial-container py-12 md:py-20">
-      <div className="border-b border-[var(--rule)]/60 pb-12">
-        <p className="font-mono text-xs uppercase tracking-[0.14em] text-[var(--muted)]">
-          Contact · {PROFILE.location}
-        </p>
-        <BigText
-          as="h1"
-          lines={["GET IN", "TOUCH."]}
-          trigger="mount"
-          staggerMs={20}
-          className="mt-4 text-[clamp(2.85rem,7.2vw,6.25rem)] font-medium uppercase leading-[0.88] tracking-[-0.035em] text-[var(--ink)]"
-        />
-        <p className="mt-6 max-w-2xl text-lg leading-relaxed text-[var(--ink-soft)]">
-          Available for full-stack and frontend software engineering roles, as
-          well as focused web and AI-enabled product collaborations.
-        </p>
-      </div>
+    <section
+      aria-label="Contact Vishank Mishra"
+      data-page-surface="black"
+      className="page-hero-pad flex min-h-[calc(100vh-140px)] flex-col justify-between bg-[var(--black)] pb-16 text-[var(--white)]"
+    >
+      <div className="editorial-container">
+        <div className="pt-8 lg:pt-4">
+          <BigText
+            as="h1"
+            lines={["LET’S", "TALK."]}
+            trigger="mount"
+            className="hero-display-title text-[var(--white)]"
+          />
 
-      <div className="grid grid-cols-1 gap-12 py-14 md:grid-cols-12">
-        <div className="md:col-span-7">
-          <p className="font-mono text-xs uppercase tracking-[0.14em] text-[var(--muted)]">
-            Direct Email
-          </p>
-          <a
-            href={`mailto:${PROFILE.email}`}
-            data-cursor="EMAIL"
-            className="mt-4 inline-block max-w-full break-all text-[clamp(1.5rem,3.6vw,2.75rem)] font-medium leading-tight tracking-[-0.02em] text-[var(--ink)] underline decoration-2 underline-offset-[0.14em] hover:opacity-75"
-          >
-            {PROFILE.email}
-          </a>
-          <div className="mt-6">
-            <CopyEmailButton email={PROFILE.email} variant="light" />
-          </div>
-          <p className="mt-6 max-w-lg text-sm leading-relaxed text-[var(--muted)]">
-            Email is the fastest way to reach me. No third-party form backend is
-            active on this static release so every message goes directly to my
-            inbox without silent delivery failures.
-          </p>
-        </div>
+          <div className="editorial-grid mt-10 items-start gap-y-10 lg:mt-14">
+            <div className="col-span-6 lg:col-span-6">
+              <AnimatedLines
+                as="p"
+                trigger="mount"
+                text="Open to full-stack product engineering, TypeScript & Node.js architecture, and AI-enabled SaaS engineering conversations."
+                noTextTransform
+                className="text-[clamp(22px,2.4vw,34px)] font-normal leading-[1.2] tracking-[-0.02em] text-white/90"
+              />
+            </div>
 
-        <div className="space-y-8 border-t border-[var(--rule)]/50 pt-8 md:col-span-5 md:border-t-0 md:border-l md:pl-10 md:pt-0">
-          <div>
-            <p className="font-mono text-xs uppercase tracking-[0.14em] text-[var(--muted)]">
-              Location
-            </p>
-            <p className="mt-2 text-base font-medium text-[var(--ink)]">
-              {PROFILE.location}
-            </p>
+            <div className="col-span-6 lg:col-start-8 lg:col-span-5">
+              <Reveal delayMs={120}>
+                <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-white/55">
+                  Location
+                </p>
+                <p className="mt-2 text-[17px] text-white/85">
+                  {PROFILE.location} (IST / UTC+5:30)
+                </p>
+                <p className="mt-4 text-[14px] leading-relaxed text-white/60">
+                  Direct email is fastest for engineering roles, freelance
+                  product architecture, or technical inquiries.
+                </p>
+              </Reveal>
+            </div>
           </div>
 
-          <div>
-            <p className="font-mono text-xs uppercase tracking-[0.14em] text-[var(--muted)]">
-              Public Profiles
+          <div className="mt-14 border-t border-white/20 pt-10 lg:mt-20">
+            <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-white/55">
+              Direct Email
             </p>
-            <ul className="mt-3 divide-y divide-[var(--rule)]/45 border-y border-[var(--rule)]/45">
-              {PROFILE.socialLinks.map((link) => (
-                <li key={link.label}>
-                  <a
-                    href={link.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex min-h-[48px] items-center justify-between py-3 text-sm text-[var(--ink)] transition hover:opacity-70"
-                  >
-                    <div>
-                      <span className="font-medium">{link.label}</span>
-                      <span className="ml-3 font-mono text-xs text-[var(--muted)]">
-                        {link.handle}
-                      </span>
-                    </div>
-                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                  </a>
-                </li>
-              ))}
-            </ul>
+            <div className="mt-4">
+              <CopyEmailButton
+                email={PROFILE.email}
+                variant="dark"
+                lines={[PROFILE.email]}
+                className="text-[clamp(24px,4vw,54px)] font-medium tracking-[-0.03em]"
+              />
+            </div>
+          </div>
+
+          <div className="mt-12 flex flex-wrap gap-8 border-t border-white/15 pt-8">
+            {PROFILE.socialLinks.map((social) => (
+              <UnderlinedLink
+                key={social.href}
+                href={social.href}
+                external
+                inverse
+                className="text-[18px] font-medium"
+              >
+                {social.label} ({social.handle})
+              </UnderlinedLink>
+            ))}
           </div>
         </div>
       </div>
-    </div>
+    </section>
   );
 }
