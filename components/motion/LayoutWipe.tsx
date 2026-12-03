@@ -100,6 +100,7 @@ export function LayoutWipeProvider({ children }: { children: ReactNode }) {
     clearAllTimers();
     const rafId = window.requestAnimationFrame(() => {
       setPhase("revealing");
+      window.dispatchEvent(new CustomEvent("vm:wipe-reveal"));
       schedule(() => {
         resetWipe();
       }, 860);

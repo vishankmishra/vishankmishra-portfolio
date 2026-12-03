@@ -23,16 +23,20 @@ export function DraggableMaskCover({
   const draggingRef = useRef(false);
   const startClientXRef = useRef(0);
   const startOffsetXRef = useRef(0);
-  const maxDragRef = useRef(200);
   const releaseRafRef = useRef(0);
   const [dragging, setDragging] = useState(false);
   const [a11yValue, setA11yValue] = useState(0);
   const [interactiveDesktop, setInteractiveDesktop] = useState(false);
 
-  const applyOffset = useCallback((nextX: number) => {
-    xRef.current = nextX;
+  const applyProgress = useCallback((nextX: number) => {
+    const clampedX = Math.max(0, nextX);
+    xRef.current = clampedX;
+    const width = rootRef.current?.clientWidth || 1200;
+    const maxDrag = Math.min(220, Math.max(160, width * 0.17));
+    const ratio = Math.min(1, clampedX / maxDrag);
     if (rootRef.current) {
-      rootRef.current.style.setProperty("--x", `${nextX.toFixed(2)}px`);
+      rootRef.current.style.setProperty("--x", `${clampedX.toFixed(2)}px`);
+      rootRef.current.style.setProperty("--reveal", ratio.toFixed(4));
     }
   }, []);
 
@@ -47,18 +51,17 @@ export function DraggableMaskCover({
     stopReleaseAnimation();
     const tick = () => {
       const current = xRef.current;
-      if (Math.abs(current) < 0.4) {
-        applyOffset(0);
+      if (current < 0.6) {
+        applyProgress(0);
         setA11yValue(0);
         releaseRafRef.current = 0;
         return;
       }
-      const next = current * 0.84;
-      applyOffset(next);
+      applyProgress(current * 0.84);
       releaseRafRef.current = window.requestAnimationFrame(tick);
     };
     releaseRafRef.current = window.requestAnimationFrame(tick);
-  }, [applyOffset, stopReleaseAnimation]);
+  }, [applyProgress, stopReleaseAnimation]);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -73,7 +76,7 @@ export function DraggableMaskCover({
       setInteractiveDesktop(active);
       if (!active) {
         stopReleaseAnimation();
-        applyOffset(0);
+        applyProgress(0);
         setA11yValue(0);
       }
     };
@@ -88,16 +91,15 @@ export function DraggableMaskCover({
       mqDesktop.removeEventListener("change", updateMode);
       mqReduced.removeEventListener("change", updateMode);
     };
-  }, [applyOffset, stopReleaseAnimation]);
+  }, [applyProgress, stopReleaseAnimation]);
 
   const computeClamp = (rawX: number) => {
     const rect = rootRef.current?.getBoundingClientRect();
-    const limit = rect ? Math.min(260, Math.max(120, rect.width * 0.2)) : 200;
-    maxDragRef.current = limit;
-    return Math.max(-limit, Math.min(limit, rawX));
+    const maxRight = rect ? Math.min(240, Math.max(180, rect.width * 0.2)) : 220;
+    return Math.max(0, Math.min(maxRight, rawX));
   };
 
-  const handlePointerDown = (event: PointerEvent<HTMLDivElement>) => {
+  const handleHotspotPointerDown = (event: PointerEvent<HTMLDivElement>) => {
     if (!interactiveDesktop || event.button !== 0) return;
     stopReleaseAnimation();
     draggingRef.current = true;
@@ -107,19 +109,19 @@ export function DraggableMaskCover({
     try {
       event.currentTarget.setPointerCapture(event.pointerId);
     } catch {
-      // Ignore if synthetic pointer capture isn't active
+      // Ignore synthetic events
     }
   };
 
-  const handlePointerMove = (event: PointerEvent<HTMLDivElement>) => {
+  const handleHotspotPointerMove = (event: PointerEvent<HTMLDivElement>) => {
     if (!draggingRef.current || !interactiveDesktop) return;
     const delta = event.clientX - startClientXRef.current;
     const next = computeClamp(startOffsetXRef.current + delta);
-    applyOffset(next);
+    applyProgress(next);
     setA11yValue(Math.round(next));
   };
 
-  const handlePointerEnd = (event: PointerEvent<HTMLDivElement>) => {
+  const handleHotspotPointerEnd = (event: PointerEvent<HTMLDivElement>) => {
     if (!draggingRef.current) return;
     draggingRef.current = false;
     setDragging(false);
@@ -135,23 +137,22 @@ export function DraggableMaskCover({
 
   const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
     if (!interactiveDesktop) return;
-    if (event.key === "ArrowLeft") {
+    if (event.key === "ArrowRight") {
       event.preventDefault();
       stopReleaseAnimation();
-      const next = computeClamp(xRef.current - 48);
-      applyOffset(next);
+      const next = computeClamp(xRef.current + 64);
+      applyProgress(next);
       setA11yValue(Math.round(next));
-      window.setTimeout(() => animateBackToZero(), 420);
-    } else if (event.key === "ArrowRight") {
+      window.setTimeout(() => animateBackToZero(), 460);
+    } else if (event.key === "ArrowLeft") {
       event.preventDefault();
       stopReleaseAnimation();
-      const next = computeClamp(xRef.current + 48);
-      applyOffset(next);
+      const next = computeClamp(xRef.current - 64);
+      applyProgress(next);
       setA11yValue(Math.round(next));
-      window.setTimeout(() => animateBackToZero(), 420);
     } else if (event.key === "Home" || event.key === "Escape") {
       stopReleaseAnimation();
-      applyOffset(0);
+      applyProgress(0);
       setA11yValue(0);
     }
   };
@@ -160,67 +161,79 @@ export function DraggableMaskCover({
     <div
       ref={rootRef}
       data-hero-media="true"
-      data-area-cursor={interactiveDesktop ? "Drag me" : undefined}
       data-dragging={dragging ? "true" : "false"}
       role={interactiveDesktop ? "slider" : undefined}
       tabIndex={interactiveDesktop ? 0 : undefined}
       aria-label={
         interactiveDesktop
-          ? "Interactive studio portrait composition. Drag horizontally or press left and right arrow keys."
+          ? "Interactive studio hero composition. Drag horizontally from the portrait frame or use right arrow key to expand."
           : undefined
       }
-      aria-valuemin={interactiveDesktop ? -260 : undefined}
-      aria-valuemax={interactiveDesktop ? 260 : undefined}
+      aria-valuemin={interactiveDesktop ? 0 : undefined}
+      aria-valuemax={interactiveDesktop ? 380 : undefined}
       aria-valuenow={interactiveDesktop ? a11yValue : undefined}
-      onPointerDown={handlePointerDown}
-      onPointerMove={handlePointerMove}
-      onPointerUp={handlePointerEnd}
-      onPointerCancel={handlePointerEnd}
       onKeyDown={handleKeyDown}
       className="draggable-mask-root"
     >
-      {/* Opposing background layer with architectural grid + safe portrait framing */}
-      <div className="draggable-mask-media">
-        <div className="draggable-mask-spread">
-          <div className="draggable-mask-meta">
-            <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-white/55">
-              Systems / AI Infrastructure
-            </span>
-            <p className="mt-2 max-w-[26ch] text-[15px] leading-[1.35] text-white/85">
-              Next.js interfaces, idempotent webhook ledgers & Python research extraction pipelines.
-            </p>
-          </div>
+      <div className="draggable-mask-window">
+        {interactiveDesktop && (
+          <div
+            className="draggable-mask-hotspot"
+            data-area-cursor={"DRAG\nME"}
+            onPointerDown={handleHotspotPointerDown}
+            onPointerMove={handleHotspotPointerMove}
+            onPointerUp={handleHotspotPointerEnd}
+            onPointerCancel={handleHotspotPointerEnd}
+          />
+        )}
 
-          <div className="draggable-mask-portrait-frame">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={portraitSrc}
-              alt={portraitAlt}
-              width={1086}
-              height={1448}
-              decoding="async"
-              fetchPriority="high"
-              className="h-full w-full object-cover object-[50%_18%] grayscale contrast-[1.08]"
-              draggable={false}
-            />
-          </div>
+        <div className="draggable-mask-media">
+          <div className="draggable-mask-spread">
+            <div className="draggable-mask-portrait-frame">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={portraitSrc}
+                alt={portraitAlt}
+                width={1086}
+                height={1448}
+                decoding="async"
+                fetchPriority="high"
+                className="h-full w-full object-contain object-center"
+                draggable={false}
+              />
+            </div>
 
-          <div className="draggable-mask-spec font-mono text-[11px] uppercase tracking-[0.14em] text-white/55">
-            <span>MagiQ AI · Remote</span>
-            <span>Mumbai, IN · ©2026</span>
-          </div>
-        </div>
-      </div>
+            <div className="draggable-mask-field-panel" aria-hidden="true">
+              <div className="flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.14em] text-white/60">
+                <span>Engineering Scope</span>
+                <span>MagiQ AI · Independent Builds</span>
+              </div>
 
-      {/* Reference-faithful left 41.67% interactive foreground shutter/mask hotspot */}
-      <div className="draggable-mask-hotspot" aria-hidden="true">
-        <div className="flex h-full flex-col justify-between p-5 lg:p-7">
-          <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-white/50">
-            01 / Studio Field
-          </span>
-          <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-white/65">
-            Full-Stack · SaaS · AI
-          </span>
+              <div className="my-auto grid grid-cols-2 gap-6 py-4">
+                <div>
+                  <p className="text-[20px] leading-[1.15] text-white">
+                    Product UX &amp; TypeScript Systems
+                  </p>
+                  <p className="mt-2 text-[14px] leading-[1.4] text-white/70">
+                    Onboarding walkthroughs, multi-filter discovery, and Next.js operational surfaces.
+                  </p>
+                </div>
+                <div>
+                  <p className="text-[20px] leading-[1.15] text-white">
+                    Search, Scraping &amp; Billing Clarity
+                  </p>
+                  <p className="mt-2 text-[14px] leading-[1.4] text-white/70">
+                    Elasticsearch contacts APIs, hybrid Playwright extraction, and credit-aware UX.
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex items-center justify-between border-t border-white/15 pt-3 font-mono text-[11px] uppercase tracking-[0.14em] text-white/60">
+                <span>Mumbai, India</span>
+                <span>Release back to fold</span>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>

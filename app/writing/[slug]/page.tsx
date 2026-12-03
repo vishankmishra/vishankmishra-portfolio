@@ -40,14 +40,15 @@ export default async function WritingArticlePage({ params }: PageProps) {
   if (!post) notFound();
 
   return (
-    <article className="editorial-container py-12 md:py-20">
-      <Link
-        href="/writing"
-        className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.12em] text-[var(--muted)] hover:text-[var(--ink)]"
-      >
-        <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-        <span>Back to writing</span>
-      </Link>
+    <article className="page-hero-pad pb-20">
+      <div className="editorial-container">
+        <Link
+          href="/writing"
+          className="inline-flex min-h-[44px] items-center gap-2 font-mono text-xs uppercase tracking-[0.12em] text-[var(--muted)] hover:text-[var(--ink)]"
+        >
+          <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+          <span>Back to blog</span>
+        </Link>
 
       <header className="mt-8 border-b border-[var(--rule)]/60 pb-8">
         <p className="font-mono text-xs uppercase tracking-[0.12em] text-[var(--muted)]">
@@ -61,8 +62,9 @@ export default async function WritingArticlePage({ params }: PageProps) {
         </p>
       </header>
 
-      <div className="prose prose-neutral mt-10 max-w-2xl space-y-5 text-base leading-relaxed text-[var(--ink-soft)]">
-        <MDXRemote source={post.content} />
+        <div className="prose prose-neutral mt-10 max-w-2xl space-y-5 text-base leading-relaxed text-[var(--ink-soft)]">
+          <MDXRemote source={post.content} />
+        </div>
       </div>
     </article>
   );

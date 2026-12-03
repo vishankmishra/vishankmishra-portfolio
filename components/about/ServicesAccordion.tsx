@@ -15,35 +15,35 @@ const SERVICES: ServiceItem[] = [
     code: "01",
     title: "Frontend & Product Engineering",
     summary:
-      "Designing and shipping predictable B2B SaaS workflows, state-heavy multi-filter workspaces, onboarding journeys, and responsive layouts with design-system discipline.",
+      "Shipping responsive SaaS workflows, internal Next.js dashboards, progressive onboarding, and high-craft interactive interfaces.",
     deliverables: [
-      "Complex table and filter views paired with asynchronous enrichment state polling.",
-      "Guided user onboarding flows and explicit credit-cost transparency prior to action.",
-      "Accessible DOM semantics, keyboard navigation, and cross-viewport responsive QA.",
+      "First-session onboarding (FirstSessionModal), interactive driver.js walkthroughs, and route-aware MagiqJourney shells.",
+      "Standalone internal & BFF Next.js tools (admin credit support, GA4 growth funnels, single & bulk email verification).",
+      "Responsive layout discipline, accessible semantics, and editorial motion choreography.",
     ],
-    stack: "React · TypeScript · Next.js · Tailwind CSS · Vite · Redux Toolkit",
+    stack: "React · Next.js · TypeScript · Tailwind CSS · Redux Toolkit · Vite",
   },
   {
     code: "02",
-    title: "Backend, APIs & Billing Systems",
+    title: "Search, APIs & Billing Workflows",
     summary:
-      "Building reliable Node.js and Express endpoints, MongoDB data models, and collaborative Stripe checkout & credit accounting architectures.",
+      "Designing clean API contracts across Elasticsearch discovery endpoints, BFF proxies, and transparent subscription/credit UX.",
     deliverables: [
-      "Stripe Checkout lifecycle orchestration and server-side webhook signature verification.",
-      "Idempotent event deduplication preventing duplicate credit grants across retries.",
-      "Dual credit-pool ledgers separating expiring subscription allowances from add-on top-ups.",
+      "Elasticsearch Contacts Intelligence endpoints and multi-market normalization in company-search-service.",
+      "HubSpot and async ICP onboarding proxy routes (company-intel-service) paired with 10-second polling hooks.",
+      "Customer subscription/billing UI alignment, admin support endpoints, and credit-limit transparency (alongside CTO-architected billing-engine).",
     ],
-    stack: "Node.js · TypeScript · Express · MongoDB · Mongoose · Stripe SDK",
+    stack: "Node.js · TypeScript · Express · Elasticsearch · MongoDB · Stripe SDK",
   },
   {
     code: "03",
     title: "AI Scraping & Automation Pipelines",
     summary:
-      "Engineering resilient Python pipelines for automated company website intelligence with static-vs-dynamic routing and structured LLM normalisation.",
+      "Structuring hybrid web extraction and multi-service verification pipelines from messy public B2B company websites into clean JSON.",
     deliverables: [
-      "Lightweight HTTP probing before selectively escalating SPAs to Playwright rendering.",
-      "HTML signal distillation across high-value product, pricing, and company pages.",
-      "Bounded concurrent worker pools with strict JSON schema validation and failure taxonomy.",
+      "Domain signal probing to route static sites via HTTPX/Scrapy before escalating JS SPAs to headless Playwright.",
+      "HTML signal distillation and schema-validated LLM normalization workflows.",
+      "End-to-end QA reproduction across multi-service TypeScript and Python microservices.",
     ],
     stack: "Python · Playwright · Scrapy · BeautifulSoup · HTTPX",
   },
@@ -72,25 +72,30 @@ export function ServicesAccordion() {
                 aria-expanded={isOpen}
                 aria-controls={panelId}
                 onClick={() => toggle(item.code)}
-                className="flex w-full min-h-[64px] items-center justify-between gap-4 py-6 text-left transition-colors hover:text-[var(--ink-soft)] cursor-pointer"
+                className="flex w-full min-h-[72px] items-center justify-between gap-4 py-6 text-left transition-colors hover:text-[var(--ink-soft)] cursor-pointer"
               >
                 <span className="flex items-baseline gap-6 lg:gap-10">
                   <span className="font-mono text-[var(--accordion-item-number)] text-[var(--muted)]">
                     {item.code}
                   </span>
-                  <span className="text-[clamp(22px,2.4vw,34px)] font-medium leading-[1.12] tracking-[-0.025em] text-[var(--ink)]">
+                  <span className="text-[clamp(22px,2.5vw,36px)] leading-[1.12] tracking-[-0.02em] text-[var(--ink)]">
                     {item.title}
                   </span>
                 </span>
 
+                {/* Reference 0° <-> 90° + to − hairline state glyph */}
                 <span
                   aria-hidden="true"
-                  className="font-mono text-[22px] leading-none text-[var(--ink)] transition-transform duration-400"
-                  style={{
-                    transform: isOpen ? "rotate(45deg)" : "rotate(0deg)",
-                  }}
+                  className="relative flex h-5 w-5 shrink-0 items-center justify-center text-[var(--ink)]"
                 >
-                  +
+                  <span className="block h-[2px] w-4 bg-current" />
+                  <span
+                    className="absolute block h-4 w-[2px] bg-current transition-transform duration-400"
+                    style={{
+                      transform: isOpen ? "rotate(90deg) scaleY(0)" : "rotate(0deg) scaleY(1)",
+                      transitionTimingFunction: "var(--primary-curve)",
+                    }}
+                  />
                 </span>
               </button>
             </h3>
@@ -104,7 +109,7 @@ export function ServicesAccordion() {
               className="services-accordion-panel"
             >
               <div className="services-accordion-inner pb-8 pl-0 lg:pl-16">
-                <p className="max-w-2xl text-[16px] leading-[1.58] text-[var(--ink-soft)]">
+                <p className="max-w-2xl text-[18px] leading-[1.45] text-[var(--ink-soft)]">
                   {item.summary}
                 </p>
 

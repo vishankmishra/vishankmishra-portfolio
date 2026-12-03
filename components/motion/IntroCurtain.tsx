@@ -16,15 +16,21 @@ export function dispatchIntroDone() {
   }
 }
 
-const MILESTONES = [0, 23, 68, 94, 100] as const;
+function buildOrganicSteps(): [number, number, number, number, number] {
+  const step1 = 18 + Math.floor(Math.random() * 14); // 18..31
+  const step2 = 46 + Math.floor(Math.random() * 18); // 46..63
+  const step3 = 76 + Math.floor(Math.random() * 16); // 76..91
+  return [0, step1, step2, step3, 100];
+}
 
 export function IntroCurtain() {
   const pathname = usePathname();
   const [phase, setPhase] = useState<"idle" | "counting" | "wiping" | "done">(
     "idle"
   );
+  const [steps, setSteps] = useState<number[]>([0, 24, 58, 86, 100]);
   const [stepIdx, setStepIdx] = useState(0);
-  const progressValue = MILESTONES[stepIdx] ?? 100;
+  const progressValue = steps[stepIdx] ?? 100;
   const completedRef = useRef(false);
 
   useEffect(() => {
@@ -82,19 +88,20 @@ export function IntroCurtain() {
       if (canceled || completedRef.current) return;
       setPhase("wiping");
 
-      // Dispatch vm:intro-done once the upward curtain has uncovered the top ~60% hero band
+      // Dispatch vm:intro-done once the upward wipe clears the top ~65% hero band
       schedule(() => {
         if (completedRef.current) return;
         delete document.documentElement.dataset.intro;
         emitIntroDoneOnce();
-      }, 650);
+      }, 720);
 
-      schedule(completeIntro, 1260);
+      schedule(completeIntro, 1120);
     };
 
     const rafId = window.requestAnimationFrame(() => {
       if (canceled) return;
       document.documentElement.dataset.introMounted = "true";
+      setSteps(buildOrganicSteps());
       setPhase("counting");
       setStepIdx(0);
 
@@ -131,23 +138,24 @@ export function IntroCurtain() {
         new Promise<void>((res) => schedule(res, ms));
 
       (async () => {
-        await minStep(260);
+        // ~2.2s smooth variable climb -> ~0.8s intentional hold at 100 -> ~1.1s wipe = ~4.1s total (D2)
+        await minStep(440);
         if (canceled || completedRef.current) return;
-        setStepIdx(1); // 23
+        setStepIdx(1);
 
-        await Promise.all([minStep(420), waitFonts]);
+        await Promise.all([minStep(620), waitFonts]);
         if (canceled || completedRef.current) return;
-        setStepIdx(2); // 68
+        setStepIdx(2);
 
-        await Promise.all([minStep(420), waitHeroImage()]);
+        await Promise.all([minStep(640), waitHeroImage()]);
         if (canceled || completedRef.current) return;
-        setStepIdx(3); // 94
+        setStepIdx(3);
 
-        await minStep(300);
+        await minStep(500);
         if (canceled || completedRef.current) return;
-        setStepIdx(4); // 100 docked at top-right
+        setStepIdx(4); // docked cleanly at 100
 
-        await minStep(260);
+        await minStep(800); // intentional pause at 100 before exit wipe
         startWipe();
       })();
     });
@@ -170,8 +178,6 @@ export function IntroCurtain() {
   if (phase === "idle" || phase === "done") return null;
 
   const digits = String(progressValue).padStart(2, "0");
-  const isThreeDigits = digits.length === 3;
-  const tensOrHundreds = isThreeDigits ? digits[0] : digits[0];
   const progressFraction = progressValue / 100;
 
   return (
@@ -182,8 +188,11 @@ export function IntroCurtain() {
       aria-label="Loading portfolio"
     >
       <div className="intro-loader-description">
-        <p>Vishank Mishra</p>
-        <p className="text-[var(--rule)]">Portfolio ©2026</p>
+        <p className="intro-loader-title">Vishank Mishra</p>
+        <p className="intro-loader-subtitle">Portfolio ©2026</p>
+      </div>
+
+      <div className="intro-loader-skip-cell">
         <button
           type="button"
           onClick={() => {
@@ -194,7 +203,7 @@ export function IntroCurtain() {
             dispatchIntroDone();
             setPhase("done");
           }}
-          className="mt-6 inline-flex min-h-[44px] min-w-[44px] items-center border border-white/25 px-4 py-2 font-mono text-[11px] uppercase tracking-[0.14em] text-white transition hover:border-white hover:bg-white hover:text-black"
+          className="inline-flex min-h-[44px] min-w-[44px] items-center border border-white/25 px-4 py-2 font-mono text-[11px] uppercase tracking-[0.14em] text-white transition hover:border-white hover:bg-white hover:text-black cursor-pointer"
         >
           Skip intro
         </button>
@@ -204,7 +213,7 @@ export function IntroCurtain() {
         <div
           className="intro-loader-progress-block"
           style={{
-            transform: `translate3d(0, calc(${-progressFraction} * (100vh - 116px - 0.875em)), 0)`,
+            transform: `translate3d(0, calc(${-progressFraction} * (100vh - 168px - 1em)), 0)`,
           }}
         >
           <span
@@ -212,28 +221,17 @@ export function IntroCurtain() {
             aria-hidden="true"
             key={digits}
           >
-            {isThreeDigits ? (
-              <>
-                <span className="intro-loader-digit intro-loader-digit-0">
-                  1
-                </span>
-                <span className="intro-loader-digit intro-loader-digit-1">
-                  0
-                </span>
-                <span className="intro-loader-digit intro-loader-digit-2">
-                  0
-                </span>
-              </>
-            ) : (
-              <>
-                <span className="intro-loader-digit intro-loader-digit-0">
-                  {tensOrHundreds}
-                </span>
-                <span className="intro-loader-digit intro-loader-digit-1">
-                  {digits[1]}
-                </span>
-              </>
-            )}
+            {Array.from(digits).map((ch, idx) => (
+              <span
+                key={`${digits}-${idx}`}
+                className={`intro-loader-digit intro-loader-digit-${Math.min(
+                  idx,
+                  2
+                )}`}
+              >
+                {ch}
+              </span>
+            ))}
           </span>
         </div>
       </div>

@@ -32,7 +32,7 @@ export function AnimatedLines({
   as: Tag = "p",
   className = "",
   trigger = "scroll",
-  threshold = 0.15,
+  threshold = 0.02,
   lineDelayMs = 70,
   noTextTransform = false,
   waitForIntro = false,
@@ -159,7 +159,7 @@ export function AnimatedLines({
         }
       };
       window.addEventListener("vm:intro-done", releaseFromIntro, { once: true });
-      const introFallback = window.setTimeout(releaseFromIntro, 3200);
+      const introFallback = window.setTimeout(releaseFromIntro, 5200);
       return () => {
         canceled = true;
         resizeObserver?.disconnect();
@@ -170,7 +170,7 @@ export function AnimatedLines({
     }
 
     const rect = rootEl.getBoundingClientRect();
-    const inViewport = rect.top < window.innerHeight * 0.92 && rect.bottom > 0;
+    const inViewport = rect.top < window.innerHeight * 0.96 && rect.bottom > 0;
     if (inViewport) {
       rootEl.setAttribute("data-revealed", "true");
       return () => {
@@ -191,7 +191,7 @@ export function AnimatedLines({
           }
         }
       },
-      { threshold }
+      { threshold, rootMargin: "0px 0px -12px 0px" }
     );
     io.observe(rootEl);
 
@@ -208,6 +208,7 @@ export function AnimatedLines({
   return (
     <Tag
       ref={rootRef}
+      aria-label={text}
       data-measured={isMeasured ? "true" : "false"}
       data-revealed="true"
       className={`animated-lines-container ${

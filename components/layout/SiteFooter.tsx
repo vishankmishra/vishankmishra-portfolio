@@ -3,9 +3,8 @@
 import { usePathname } from "next/navigation";
 import { AnimatedLines } from "@/components/motion/AnimatedLines";
 import { Reveal } from "@/components/motion/Reveal";
-import { TransitionLink } from "@/components/navigation/TransitionLink";
 import { UnderlinedLink } from "@/components/ui/ActionLinks";
-import { CopyEmailButton } from "@/components/ui/CopyEmailButton";
+import { EmailAction } from "@/components/ui/CopyEmailButton";
 import { PROFILE } from "@/data/profile";
 
 type SiteFooterProps = {
@@ -15,128 +14,105 @@ type SiteFooterProps = {
 export function SiteFooter({ showWriting }: SiteFooterProps) {
   const pathname = usePathname();
   const isContactPage = pathname === "/contact";
+  const isDarkSurface = isContactPage;
+  void showWriting;
 
   return (
-    <footer className="bg-[var(--black)] text-[var(--white)]">
+    <footer
+      className={
+        isDarkSurface
+          ? "bg-[var(--black)] text-[var(--white)]"
+          : "bg-[var(--paper)] text-[var(--ink)]"
+      }
+    >
       {!isContactPage && (
         <section
           aria-label="Contact call to action"
-          className="border-b border-white/15 py-[var(--section-vertical-padding)]"
+          className={`border-t py-[var(--send-message-padding)] ${
+            isDarkSurface ? "border-white/15" : "border-[var(--rule)]"
+          }`}
         >
           <div className="editorial-container">
-            <div className="editorial-grid gap-y-8">
-              <div className="col-span-6 lg:col-span-4">
+            <div className="editorial-grid gap-y-6">
+              <div className="col-span-6 lg:col-span-2">
                 <Reveal>
-                  <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-white/55">
-                    05 / Get in touch
+                  <p className="font-mono text-[12px] uppercase tracking-[0.14em] text-[var(--muted)]">
+                    04/
                   </p>
                 </Reveal>
               </div>
 
-              <div className="col-span-6 lg:col-start-6 lg:col-span-7">
-                <AnimatedLines
-                  as="h2"
-                  text="Have a complex system or product engineering role in mind?"
-                  noTextTransform
-                  className="text-[clamp(28px,3.2vw,46px)] font-normal leading-[1.08] tracking-[-0.03em] text-white"
-                />
-                <div className="mt-8">
-                  <CopyEmailButton
-                    email={PROFILE.email}
-                    variant="dark"
-                    lines={[PROFILE.email]}
-                  />
-                </div>
+              <div className="col-span-6 lg:col-start-3 lg:col-span-4">
+                <Reveal>
+                  <p className="font-mono text-[12px] uppercase tracking-[0.14em] text-[var(--muted)]">
+                    Want to work together?
+                  </p>
+                </Reveal>
               </div>
+
+              <div className="col-span-6 lg:col-start-8 lg:col-span-5">
+                <AnimatedLines
+                  as="p"
+                  text="Have a product engineering role or complex system in mind? Send me a message."
+                  noTextTransform
+                  className="text-[20px] leading-[1.35] text-[var(--ink-soft)]"
+                />
+              </div>
+            </div>
+
+            <div className="mt-12 lg:mt-16">
+              <EmailAction
+                email={PROFILE.email}
+                variant="light"
+                lines={["IAMVISHANKMISHRA@", "GMAIL.COM"]}
+                className="text-[clamp(28px,6.8vw,108px)] font-medium leading-[0.94] tracking-[-0.03em] text-[var(--ink)]"
+              />
             </div>
           </div>
         </section>
       )}
 
-      <div className="py-10 lg:py-12">
+      {/* Owner-aligned compact single-band Footer (no Index column, no repeated email, no build credits) */}
+      <div
+        className={`border-t py-8 lg:py-10 ${
+          isDarkSurface ? "border-white/15" : "border-[var(--rule)]"
+        }`}
+      >
         <div className="editorial-container">
-          <div className="editorial-grid items-start gap-y-8">
-            <div className="col-span-6 lg:col-span-4">
-              <p className="text-[16px] font-medium tracking-[-0.015em] text-white">
+          <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
+            <div className="flex flex-wrap items-baseline gap-x-6 gap-y-1">
+              <span
+                className={`text-[18px] tracking-[-0.015em] ${
+                  isDarkSurface ? "text-white" : "text-[var(--ink)]"
+                }`}
+              >
                 {PROFILE.name}
-              </p>
-              <p className="mt-1 text-[14px] text-white/60">
-                {PROFILE.role} · {PROFILE.location}
-              </p>
+              </span>
+              <span
+                className={`text-[16px] ${
+                  isDarkSurface ? "text-white/65" : "text-[var(--muted)]"
+                }`}
+              >
+                {PROFILE.role}
+              </span>
             </div>
 
-            <nav
-              aria-label="Footer navigation"
-              className="col-span-3 lg:col-start-6 lg:col-span-3"
-            >
-              <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-white/50">
-                Index
-              </p>
-              <ul className="m-0 mt-3 flex list-none flex-col gap-2.5 p-0 text-[15px]">
-                <li>
-                  <TransitionLink
-                    href="/work"
-                    className="inline-flex min-h-[36px] items-center text-white/85 transition hover:text-white"
-                  >
-                    Work
-                  </TransitionLink>
-                </li>
-                <li>
-                  <TransitionLink
-                    href="/about"
-                    className="inline-flex min-h-[36px] items-center text-white/85 transition hover:text-white"
-                  >
-                    About
-                  </TransitionLink>
-                </li>
-                {showWriting && (
-                  <li>
-                    <TransitionLink
-                      href="/writing"
-                      className="inline-flex min-h-[36px] items-center text-white/85 transition hover:text-white"
-                    >
-                      Writing
-                    </TransitionLink>
-                  </li>
-                )}
-                <li>
-                  <TransitionLink
-                    href="/contact"
-                    className="inline-flex min-h-[36px] items-center text-white/85 transition hover:text-white"
-                  >
-                    Contact
-                  </TransitionLink>
-                </li>
-              </ul>
-            </nav>
-
-            <div className="col-span-3 lg:col-start-10 lg:col-span-3">
-              <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-white/50">
-                Connect
-              </p>
-              <ul className="m-0 mt-3 flex list-none flex-col gap-2.5 p-0 text-[15px]">
+            <nav aria-label="Social connections">
+              <ul className="m-0 flex list-none flex-wrap items-center gap-x-8 gap-y-3 p-0">
                 {PROFILE.socialLinks.map((social) => (
                   <li key={social.href}>
-                    <UnderlinedLink href={social.href} external inverse>
+                    <UnderlinedLink
+                      href={social.href}
+                      external
+                      inverse={isDarkSurface}
+                      className="text-[18px]"
+                    >
                       {social.label}
                     </UnderlinedLink>
                   </li>
                 ))}
-                <li>
-                  <UnderlinedLink
-                    href={`mailto:${PROFILE.email}`}
-                    inverse
-                  >
-                    Email
-                  </UnderlinedLink>
-                </li>
               </ul>
-            </div>
-          </div>
-
-          <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-white/15 pt-6 font-mono text-[11px] uppercase tracking-[0.14em] text-white/50">
-            <span>© 2026 {PROFILE.name}</span>
-            <span>Built with Next.js &amp; Lenis</span>
+            </nav>
           </div>
         </div>
       </div>

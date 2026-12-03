@@ -15,346 +15,309 @@ export default function HomePage() {
 
   return (
     <div className="pb-4">
-      {/* 1. Reference Hero Fold */}
-      <section className="page-hero-pad pb-12 lg:pb-20">
+      {/* Reference-Aligned Hero: 2-line Role Title + Color Visual Aperture + Arrow + Prominent Creator Name */}
+      <section className="page-hero-pad pb-12 lg:pb-16">
         <div className="editorial-container">
-          <div>
-            <BigText
-              as="h1"
-              lines={["FULL-STACK", "SOFTWARE", "ENGINEER."]}
-              trigger="mount"
-              waitForIntro
-              className="hero-display-title text-[var(--ink)]"
-            />
+          <BigText
+            as="h1"
+            lines={["FULL-STACK", "ENGINEER."]}
+            trigger="mount"
+            waitForIntro
+            className="hero-display-title text-[var(--ink)]"
+          />
+
+          <div className="mt-5 lg:mt-6">
+            <RevealMedia waitForIntro parallax={false}>
+              <DraggableMaskCover
+                portraitSrc={PROFILE.portrait.src}
+                portraitAlt={PROFILE.portrait.alt}
+              />
+            </RevealMedia>
           </div>
 
-          <div className="editorial-grid mt-7 items-start gap-y-6 lg:mt-10">
-            <div className="col-span-6 lg:col-span-5">
+          <div className="editorial-grid mt-6 items-end gap-y-6 lg:mt-8">
+            <div className="col-span-6 flex items-end gap-5 lg:col-span-6">
+              <Reveal waitForIntro className="shrink-0">
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 44 44"
+                  className="h-10 w-10 text-[var(--ink)] lg:h-12 lg:w-12"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.5"
+                >
+                  <path d="M22 4v34M9 26l13 13 13-13" />
+                </svg>
+              </Reveal>
+
               <AnimatedLines
                 as="p"
                 text={PROFILE.subheadline}
                 trigger="mount"
                 waitForIntro
-                noTextTransform
-                className="text-[clamp(20px,1.9vw,28px)] font-normal leading-[1.22] tracking-[-0.02em] text-[var(--ink)]"
+                className="max-w-[34ch] text-[15px] leading-[1.22] tracking-[0.02em] text-[var(--ink)] lg:text-[16px]"
               />
             </div>
 
-            <div className="col-span-6 lg:col-start-8 lg:col-span-5">
-              <Reveal waitForIntro delayMs={140}>
-                <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[var(--muted)]">
-                  Current Role
-                </p>
-                <p className="mt-2 text-[16px] leading-[1.45] text-[var(--ink-soft)]">
-                  Associate Software Engineer at{" "}
-                  <span className="font-medium text-[var(--ink)]">
-                    MagiQ AI
-                  </span>{" "}
-                  (July 2025 – Present). Shipping React/TypeScript product
-                  surfaces, Node.js + Stripe billing workflows, and Python
-                  research scrapers.
-                </p>
-              </Reveal>
-            </div>
-          </div>
-
-          <div className="mt-6 lg:mt-8">
-            <RevealMedia waitForIntro parallax={false}>
-              <DraggableMaskCover
-                portraitSrc="/assets/portrait/PORTRAIT_HEADSHOT_STUDIO_2026-12.png"
-                portraitAlt="Studio portrait of Vishank Mishra"
+            <div className="col-span-6 lg:col-start-7 lg:col-span-6 lg:text-right">
+              <BigText
+                as="p"
+                lines={["VISHANK", "MISHRA"]}
+                trigger="mount"
+                waitForIntro
+                className="text-[clamp(44px,6.4vw,96px)] leading-[0.875] uppercase text-[var(--ink)]"
               />
-            </RevealMedia>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* 2. Featured Work: 1 + 2 Asymmetric Reference Cadence */}
+      {/* 01/ Personal Introduction (Immediately After Hero) */}
       <section
-        aria-label="Featured projects"
+        aria-label="Introduction"
+        className="border-t border-[var(--rule)] py-[var(--section-vertical-padding)]"
+      >
+        <div className="editorial-container">
+          <div className="editorial-grid gap-y-8">
+            <div className="col-span-6 lg:col-span-2">
+              <Reveal>
+                <p className="font-mono text-[12px] uppercase tracking-[0.14em] text-[var(--muted)]">
+                  01/
+                </p>
+              </Reveal>
+            </div>
+
+            <div className="col-span-6 lg:col-start-3 lg:col-span-10">
+              <AnimatedLines
+                as="h2"
+                text={PROFILE.homeIntroStatement}
+                noTextTransform
+                className="text-[length:var(--lg-description-text)] leading-[1.12] tracking-[-0.02em] text-[var(--ink)]"
+              />
+
+              <div className="editorial-grid mt-12 gap-y-8 lg:mt-16">
+                <div className="col-span-6 lg:col-span-5">
+                  <Reveal>
+                    <p className="text-[length:var(--paragraph-text)] leading-[1.35] text-[var(--ink-soft)]">
+                      {PROFILE.homeIntroColumns[0]}
+                    </p>
+                  </Reveal>
+                </div>
+
+                <div className="col-span-6 lg:col-start-7 lg:col-span-5">
+                  <Reveal delayMs={90}>
+                    <p className="text-[length:var(--paragraph-text)] leading-[1.35] text-[var(--ink-soft)]">
+                      {PROFILE.homeIntroColumns[1]}
+                    </p>
+                  </Reveal>
+
+                  <div className="mt-8">
+                    <UnderlinedLink href="/about" className="text-[20px]">
+                      More about me and capabilities
+                    </UnderlinedLink>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 02/ Recent Projects — Vertical Alternating Editorial Sequence */}
+      <section
+        aria-label="Recent projects"
         className="border-t border-[var(--rule)] py-[var(--section-vertical-padding)]"
       >
         <div className="editorial-container">
           <div className="editorial-grid items-baseline gap-y-4">
-            <div className="col-span-4 lg:col-span-4">
+            <div className="col-span-4 lg:col-span-2">
               <Reveal>
-                <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[var(--muted)]">
-                  01 / Featured Work
+                <p className="font-mono text-[12px] uppercase tracking-[0.14em] text-[var(--muted)]">
+                  02/
                 </p>
               </Reveal>
             </div>
-            <div className="col-span-2 flex justify-end lg:col-start-11 lg:col-span-2">
+            <div className="col-span-6 lg:col-start-3 lg:col-span-8">
               <Reveal>
-                <span className="font-mono text-[12px] uppercase tracking-[0.14em] text-[var(--muted)]">
-                  (03)
-                </span>
+                <p className="font-mono text-[12px] uppercase tracking-[0.14em] text-[var(--muted)]">
+                  Recent Projects ({String(PROJECTS.length).padStart(2, "0")})
+                </p>
               </Reveal>
             </div>
           </div>
 
-          {/* Lead Case Study: MagiQ AI (Full Width) */}
-          <article className="mt-10 lg:mt-14">
-            <Link
-              href={`/work/${magiq.slug}`}
-              scroll={false}
-              data-area-cursor="See more"
-              className="group block text-inherit no-underline"
-            >
-              <div
-                style={{ backgroundColor: magiq.surfaceColor }}
-                className="project-cover-surface aspect-[16/10] w-full p-4 lg:aspect-[16/9] lg:p-6"
-              >
-                <RevealMedia parallax={false} className="h-full w-full">
-                  <MagiQPlate />
-                </RevealMedia>
-              </div>
-            </Link>
+          <div className="mt-10 divide-y divide-[var(--rule)] border-t border-[var(--rule)] lg:mt-14">
+            {/* Project 1: MagiQ AI */}
+            <article className="py-12 lg:py-20">
+              <div className="editorial-grid items-center gap-y-8">
+                <div className="col-span-6 flex flex-col justify-between lg:col-span-6 lg:pr-8">
+                  <BigActionLink
+                    href={`/work/${magiq.slug}`}
+                    scroll={false}
+                    areaCursor="See more"
+                    lines={["MAGIQ AI"]}
+                    className="section-display-title text-[var(--ink)]"
+                  />
 
-            <div className="editorial-grid mt-6 items-start gap-y-4">
-              <div className="col-span-6 lg:col-span-6">
-                <div className="flex items-baseline justify-between gap-4">
-                  <h2 className="text-[clamp(26px,2.8vw,40px)] font-medium leading-[1.08] tracking-[-0.025em] text-[var(--ink)]">
-                    <Link
-                      href={`/work/${magiq.slug}`}
-                      scroll={false}
-                      className="project-title-link text-inherit"
-                    >
-                      {magiq.title}
-                    </Link>
-                  </h2>
-                  <span className="font-mono text-[11px] tracking-[0.08em] text-[var(--muted)]">
-                    {magiq.period}
-                  </span>
+                  <AnimatedLines
+                    as="p"
+                    text={magiq.summary}
+                    noTextTransform
+                    className="mt-8 max-w-lg text-[length:var(--paragraph-text)] leading-[1.35] text-[var(--ink-soft)] lg:mt-12"
+                  />
                 </div>
-                <p className="mt-2 text-[15px] text-[var(--muted)]">
-                  {magiq.subtitle}
-                </p>
-              </div>
 
-              <div className="col-span-6 lg:col-start-8 lg:col-span-5">
-                <AnimatedLines
-                  as="p"
-                  text={magiq.summary}
-                  noTextTransform
-                  className="text-[16px] leading-[1.45] text-[var(--ink-soft)]"
-                />
-                {magiq.deepDives && (
-                  <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2">
-                    {magiq.deepDives.map((dive) => (
-                      <UnderlinedLink
-                        key={dive.slug}
-                        href={`/work/magiq-ai/${dive.slug}`}
-                        scroll={false}
-                        className="font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--ink)]"
-                      >
-                        {dive.code} {dive.title}
-                      </UnderlinedLink>
-                    ))}
-                  </div>
-                )}
-              </div>
-            </div>
-          </article>
-
-          {/* Asymmetric 2-Up Staggered Row */}
-          <div className="editorial-grid mt-16 items-start gap-y-16 lg:mt-28">
-            {/* Left Card: ScryptSync (Non-destructive 4:3 inset inside 638/1080 portrait field) */}
-            <article className="col-span-6 lg:col-span-6">
-              <Link
-                href={`/work/${scryptsync.slug}`}
-                scroll={false}
-                data-area-cursor="See more"
-                className="group block text-inherit no-underline"
-              >
-                <div
-                  style={{ backgroundColor: scryptsync.surfaceColor }}
-                  className="project-cover-surface flex aspect-[4/3] w-full flex-col justify-between p-5 text-white sm:p-8 lg:aspect-[638/1080] lg:p-10"
-                >
-                  <div className="flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.14em] text-white/75">
-                    <span>02 / Real-Time IDE</span>
-                    <span>{scryptsync.period}</span>
-                  </div>
-
-                  <div className="my-auto w-full py-4">
-                    <RevealMedia
-                      parallax={false}
-                      className="aspect-[4/3] w-full bg-[#1e2220]"
+                <div className="col-span-6 lg:col-start-7 lg:col-span-6">
+                  <Link
+                    href={`/work/${magiq.slug}`}
+                    scroll={false}
+                    data-area-cursor="See more"
+                    aria-label="Open MagiQ AI interactive case study"
+                    className="group relative block text-inherit no-underline"
+                  >
+                    <div
+                      style={{ backgroundColor: magiq.surfaceColor }}
+                      className="project-cover-surface aspect-[16/10] w-full"
                     >
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src={
-                          scryptsync.heroAsset?.src ??
-                          "/assets/live-code-interviewer/SCRYPTSYNC_TEAM_POSTER_PRESENTATION_2025-04.png"
-                        }
-                        alt={
-                          scryptsync.heroAsset?.alt ??
-                          "ScryptSync engineering presentation poster"
-                        }
-                        width={2048}
-                        height={1535}
-                        loading="lazy"
-                        decoding="async"
-                        className="h-full w-full object-contain"
-                      />
-                    </RevealMedia>
-                  </div>
-
-                  <div className="hidden justify-between border-t border-white/20 pt-3 font-mono text-[11px] uppercase tracking-[0.14em] text-white/75 lg:flex">
-                    <span>Monaco · Yjs CRDT · WebRTC</span>
-                    <span>JETIR 2025</span>
-                  </div>
+                      <RevealMedia parallax={false} className="h-full w-full">
+                        <MagiQPlate />
+                      </RevealMedia>
+                    </div>
+                    <span className="mobile-see-more-badge" aria-hidden="true">
+                      See more
+                    </span>
+                  </Link>
                 </div>
-              </Link>
-
-              <div className="mt-5">
-                <div className="flex items-baseline justify-between gap-4">
-                  <h3 className="text-[clamp(24px,2.2vw,32px)] font-medium leading-[1.1] tracking-[-0.02em] text-[var(--ink)]">
-                    <Link
-                      href={`/work/${scryptsync.slug}`}
-                      scroll={false}
-                      className="project-title-link text-inherit"
-                    >
-                      {scryptsync.shortTitle ?? scryptsync.title}
-                    </Link>
-                  </h3>
-                  <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--muted)]">
-                    {scryptsync.period}
-                  </span>
-                </div>
-                <p className="mt-2 text-[15px] leading-[1.45] text-[var(--ink-soft)]">
-                  {scryptsync.summary}
-                </p>
               </div>
             </article>
 
-            {/* Right Card: Sansthaein & Samvidhan (Native 3:4 portrait banner, staggered down) */}
-            <article className="col-span-6 lg:col-span-6 lg:mt-24">
-              <Link
-                href={`/work/${sansthaein.slug}`}
-                scroll={false}
-                data-area-cursor="See more"
-                className="group block text-inherit no-underline"
-              >
-                <div
-                  style={{ backgroundColor: sansthaein.surfaceColor }}
-                  className="project-cover-surface aspect-[3/4] w-full lg:aspect-[638/1080]"
-                >
-                  <RevealMedia parallax className="h-full w-full">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src="/assets/sansthaein-samvidhan/SIH2024_TEAM_BANNER_GRANDFINALE_2024-12.jpg"
-                      alt={
-                        sansthaein.secondaryAsset?.alt ??
-                        "Team Byte_Benders beside their Smart India Hackathon 2024 Grand Finale banner"
-                      }
-                      width={1536}
-                      height={2048}
-                      loading="lazy"
-                      decoding="async"
-                      className="h-full w-full object-cover object-top"
-                    />
-                  </RevealMedia>
-                </div>
-              </Link>
+            {/* Project 2: ScryptSync */}
+            <article className="py-12 lg:py-20">
+              <div className="editorial-grid items-center gap-y-8">
+                <div className="col-span-6 flex flex-col justify-between lg:col-span-6 lg:pr-8">
+                  <BigActionLink
+                    href={`/work/${scryptsync.slug}`}
+                    scroll={false}
+                    areaCursor="See more"
+                    lines={["SCRYPTSYNC"]}
+                    className="section-display-title text-[var(--ink)]"
+                  />
 
-              <div className="mt-5">
-                <div className="flex items-baseline justify-between gap-4">
-                  <h3 className="text-[clamp(24px,2.2vw,32px)] font-medium leading-[1.1] tracking-[-0.02em] text-[var(--ink)]">
-                    <Link
-                      href={`/work/${sansthaein.slug}`}
-                      scroll={false}
-                      className="project-title-link text-inherit"
-                    >
-                      {sansthaein.title}
-                    </Link>
-                  </h3>
-                  <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--muted)]">
-                    Dec 2024
-                  </span>
+                  <AnimatedLines
+                    as="p"
+                    text={scryptsync.summary}
+                    noTextTransform
+                    className="mt-8 max-w-lg text-[length:var(--paragraph-text)] leading-[1.35] text-[var(--ink-soft)] lg:mt-12"
+                  />
                 </div>
-                <p className="mt-2 text-[15px] leading-[1.45] text-[var(--ink-soft)]">
-                  {sansthaein.summary}
-                </p>
+
+                <div className="col-span-6 lg:col-start-7 lg:col-span-6">
+                  <Link
+                    href={`/work/${scryptsync.slug}`}
+                    scroll={false}
+                    data-area-cursor="See more"
+                    aria-label="Open ScryptSync case study"
+                    className="group relative block text-inherit no-underline"
+                  >
+                    <div
+                      style={{ backgroundColor: scryptsync.surfaceColor }}
+                      className="project-cover-surface flex aspect-[4/3] w-full items-center justify-center p-4 sm:p-6 lg:p-8"
+                    >
+                      <RevealMedia parallax={false} className="h-full w-full">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src={
+                            scryptsync.heroAsset?.src ??
+                            "/assets/live-code-interviewer/SCRYPTSYNC_TEAM_POSTER_PRESENTATION_2025-04.png"
+                          }
+                          alt={
+                            scryptsync.heroAsset?.alt ??
+                            "ScryptSync engineering presentation poster"
+                          }
+                          width={2048}
+                          height={1535}
+                          loading="lazy"
+                          decoding="async"
+                          className="h-full w-full object-contain"
+                        />
+                      </RevealMedia>
+                    </div>
+                    <span className="mobile-see-more-badge" aria-hidden="true">
+                      See more
+                    </span>
+                  </Link>
+                </div>
+              </div>
+            </article>
+
+            {/* Project 3: Sansthaein & Samvidhan */}
+            <article className="py-12 lg:py-20">
+              <div className="editorial-grid items-center gap-y-8">
+                <div className="col-span-6 flex flex-col justify-between lg:col-span-6 lg:pr-8">
+                  <BigActionLink
+                    href={`/work/${sansthaein.slug}`}
+                    scroll={false}
+                    areaCursor="See more"
+                    lines={["SANSTHAEIN", "& SAMVIDHAN"]}
+                    className="section-display-title text-[var(--ink)]"
+                  />
+
+                  <AnimatedLines
+                    as="p"
+                    text={sansthaein.summary}
+                    noTextTransform
+                    className="mt-8 max-w-lg text-[length:var(--paragraph-text)] leading-[1.35] text-[var(--ink-soft)] lg:mt-12"
+                  />
+                </div>
+
+                <div className="col-span-6 lg:col-start-7 lg:col-span-6">
+                  <Link
+                    href={`/work/${sansthaein.slug}`}
+                    scroll={false}
+                    data-area-cursor="See more"
+                    aria-label="Open Sansthaein and Samvidhan case study"
+                    className="group relative block text-inherit no-underline"
+                  >
+                    <div
+                      style={{ backgroundColor: sansthaein.surfaceColor }}
+                      className="project-cover-surface aspect-[3/4] w-full max-h-[680px]"
+                    >
+                      <RevealMedia parallax className="h-full w-full">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src="/assets/sansthaein-samvidhan/SIH2024_TEAM_BANNER_GRANDFINALE_2024-12.jpg"
+                          alt={
+                            sansthaein.secondaryAsset?.alt ??
+                            "Team Byte_Benders beside their Smart India Hackathon 2024 Grand Finale banner"
+                          }
+                          width={1536}
+                          height={2048}
+                          loading="lazy"
+                          decoding="async"
+                          className="h-full w-full object-cover object-top"
+                        />
+                      </RevealMedia>
+                    </div>
+                    <span className="mobile-see-more-badge" aria-hidden="true">
+                      See more
+                    </span>
+                  </Link>
+                </div>
               </div>
             </article>
           </div>
 
-          <div className="mt-16 border-t border-[var(--rule)] pt-10 lg:mt-24">
+          <div className="border-t border-[var(--rule)] pt-10 lg:pt-14">
             <BigActionLink
               href="/work"
               lines={[`See all projects (${PROJECTS.length})`]}
-              className="text-[clamp(26px,3.2vw,44px)] font-medium tracking-[-0.025em] text-[var(--ink)]"
+              className="text-[clamp(28px,3.2vw,48px)] tracking-[-0.02em] text-[var(--ink)]"
             />
           </div>
         </div>
       </section>
 
-      {/* 3. Studio Portrait & Engineering Approach Bridge */}
-      <section
-        aria-label="Engineering philosophy"
-        className="border-t border-[var(--rule)] py-[var(--section-vertical-padding)]"
-      >
-        <div className="editorial-container">
-          <div className="editorial-grid items-start gap-y-12">
-            <div className="col-span-6 lg:col-span-4">
-              <Reveal>
-                <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[var(--muted)]">
-                  03 / Practice &amp; Profile
-                </p>
-              </Reveal>
-              <div className="mt-6 aspect-[3/4] w-full overflow-hidden bg-[#1e2226]">
-                <RevealMedia parallax className="h-full w-full">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src="/assets/portrait/PORTRAIT_HEADSHOT_STUDIO_2026-12.png"
-                    alt="Vishank Mishra studio portrait"
-                    width={1086}
-                    height={1448}
-                    loading="lazy"
-                    decoding="async"
-                    className="h-full w-full object-cover object-[50%_18%]"
-                  />
-                </RevealMedia>
-              </div>
-            </div>
-
-            <div className="col-span-6 lg:col-start-6 lg:col-span-7">
-              <AnimatedLines
-                as="h2"
-                text="Software built with clear ownership, resilient state machines, and zero inflated claims."
-                noTextTransform
-                className="text-[var(--lg-description-text)] font-normal leading-[1.12] tracking-[-0.025em] text-[var(--ink)]"
-              />
-
-              <div className="mt-10 grid gap-6 border-t border-[var(--rule)] pt-8 sm:grid-cols-3">
-                {PROFILE.engineeringApproach.map((principle, idx) => (
-                  <Reveal key={principle.title} delayMs={idx * 70}>
-                    <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--muted)]">
-                      0{idx + 1}
-                    </span>
-                    <h3 className="mt-2 text-[16px] font-medium leading-snug text-[var(--ink)]">
-                      {principle.title}
-                    </h3>
-                    <p className="mt-2 text-[14px] leading-relaxed text-[var(--ink-soft)]">
-                      {principle.body}
-                    </p>
-                  </Reveal>
-                ))}
-              </div>
-
-              <div className="mt-12">
-                <BigActionLink
-                  href="/about"
-                  lines={["Read more about me"]}
-                  className="text-[clamp(24px,2.6vw,36px)] font-medium tracking-[-0.02em] text-[var(--ink)]"
-                />
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 4. Recognition & Community Leadership */}
+      {/* 03/ Beyond Engineering: Technology, Philosophy, Art */}
       <BeyondEngineeringSection />
     </div>
   );

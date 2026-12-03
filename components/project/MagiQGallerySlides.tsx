@@ -5,8 +5,8 @@ export type GallerySlide = {
   id: string;
   eyebrow: string;
   title: string;
-  kind: "plate" | "image" | "diagram" | "narrative" | "attribution";
-  caption?: string;
+  kind: "diagram" | "image" | "narrative" | "attribution" | "plate";
+  diagramId?: "overview" | "product-engineering" | "billing" | "research-scraper";
   image?: {
     src: string;
     alt: string;
@@ -14,61 +14,63 @@ export type GallerySlide = {
     height: number;
     fit?: "contain" | "cover";
   };
-  diagramId?: "overview" | "product-engineering" | "billing" | "research-scraper";
-  bullets?: string[];
   body?: string[];
-  blocks?: { label: string; items: string[] }[];
-  workflowSteps?: { code: string; label: string; detail: string }[];
+  bullets?: string[];
+  blocks?: Array<{ label: string; items: string[] }>;
+  workflowSteps?: Array<{ code: string; label: string; detail: string }>;
+  caption?: string;
 };
 
 export function buildProjectSlides(project: ProjectContent): GallerySlide[] {
   if (project.slug === "magiq-ai") {
     return [
       {
-        id: "magiq-workflow-spine",
-        eyebrow: "01 / Architecture Plate",
-        title: "End-to-End B2B Sales Intelligence Flow",
+        id: "magiq-overview-architecture",
+        eyebrow: "01 / Platform Topology",
+        title: "Sanitized Multi-Surface & GTM Workflow",
         kind: "diagram",
         diagramId: "overview",
         caption:
-          "Sanitized platform workflow: ICP setup, multi-filter discovery, asynchronous company research, buying-committee context, and credit-metered actions.",
+          "Verified public-safe architecture spanning MagiQ AI web, onboarding, admin, search, and team backend services.",
       },
       {
-        id: "magiq-product-ux",
-        eyebrow: "01A / Product & Frontend UX",
-        title: "Async Enrichment State Machine & Credit Clarity",
+        id: "magiq-product-flow",
+        eyebrow: "02 / Deep Dive 01A",
+        title: "Product & UX — Onboarding, Tours & Async Polling",
         kind: "diagram",
         diagramId: "product-engineering",
         caption:
-          "Explicit per-record status transitions (queued → processing → completed/partial) paired with guided onboarding and pre-action credit cost clarity.",
+          "How React prospecting, 10s enrichment polling, driver.js tours, and 402/403 quota dialogs coordinate.",
       },
       {
-        id: "magiq-billing-webhooks",
-        eyebrow: "01B / Billing & Credit Pools",
-        title: "Verified Stripe Webhooks & Dual Credit Accounting",
+        id: "magiq-billing-flow",
+        eyebrow: "03 / Deep Dive 01B",
+        title: "Billing & Credits — Webhooks, Idempotency & Waterfall",
         kind: "diagram",
         diagramId: "billing",
         caption:
-          "Collaborative backend architecture separating recurring cycle allowances from persistent add-on credits with webhook idempotency.",
+          "Dual credit pools and idempotency safeguards (core backend CTO-owned; UI/admin/PRD contributed by Vishank).",
       },
       {
-        id: "magiq-python-scraper",
-        eyebrow: "01C / Primary Ownership",
-        title: "Hybrid HTTPX → Playwright AI Research Scraper",
+        id: "magiq-scraper-flow",
+        eyebrow: "04 / Deep Dive 01C",
+        title: "AI Research Scraper — Static HTTP vs. Playwright",
         kind: "diagram",
         diagramId: "research-scraper",
         caption:
-          "Static probe first, Playwright fallback on JS-heavy or empty responses, HTML signal distillation, and strict JSON extraction.",
+          "Specification-sourced extraction routing for messy company websites into structured schemas.",
       },
       {
-        id: "magiq-role-boundaries",
-        eyebrow: "05 / Engineering Attribution",
-        title: "Verified Ownership & Collaboration Boundaries",
+        id: "magiq-attribution",
+        eyebrow: "05 / Contribution Matrix",
+        title: "Primary Ownership vs. Shared & Team Infrastructure",
         kind: "attribution",
-        blocks: (project.attribution ?? []).map((group) => ({
-          label: group.label,
-          items: group.items,
+        blocks: (project.attribution ?? []).map((g) => ({
+          label: g.label,
+          items: g.items,
         })),
+        caption:
+          "Attribution boundaries audited directly against repository history and engineering specs.",
       },
     ];
   }
@@ -78,7 +80,7 @@ export function buildProjectSlides(project: ProjectContent): GallerySlide[] {
       {
         id: "scryptsync-poster",
         eyebrow: "01 / Engineering Presentation",
-        title: "ScryptSync — Real-Time Collaborative Technical Interview Platform",
+        title: "ScryptSync — Collaborative Coding Interview Platform",
         kind: "image",
         image: {
           src: "/assets/live-code-interviewer/SCRYPTSYNC_TEAM_POSTER_PRESENTATION_2025-04.png",
@@ -93,35 +95,39 @@ export function buildProjectSlides(project: ProjectContent): GallerySlide[] {
       },
       {
         id: "scryptsync-architecture",
-        eyebrow: "02 / System Architecture Plate",
-        title: "CRDT Code Synchronization, Execution & Peer Video",
+        eyebrow: "02 / Documented System Stack",
+        title: "Synchronized Editor, Piston Execution & Session State",
         kind: "plate",
         workflowSteps: [
           {
             code: "UI / IDE",
-            label: "React + Monaco Editor",
-            detail: "Shared editor buffer, language selection, interview timer, and evaluator notes.",
+            label: "React + TypeScript + Monaco",
+            detail:
+              "Collaborative browser code editor with syntax highlighting and interview room state.",
           },
           {
             code: "SYNC",
-            label: "Yjs CRDT + WebSockets",
-            detail: "Conflict-free concurrent keystrokes without brittle central diff locks.",
+            label: "Yjs CRDT Shared State",
+            detail:
+              "Concurrent multi-cursor editing state documented in the presentation poster and JETIR record.",
           },
           {
-            code: "A/V",
-            label: "WebRTC Peer Session",
-            detail: "Live candidate-interviewer voice/video synchronized inside the same workspace.",
+            code: "SANDBOX",
+            label: "Piston API Multi-Language Run",
+            detail:
+              "Sandboxed execution across JavaScript, Python, Java, C#, and PHP.",
           },
           {
-            code: "RUN",
-            label: "Sandboxed Multi-Language Exec",
-            detail: "Isolated server-side code execution + persisted session logs for JETIR-documented evaluation.",
+            code: "STORE",
+            label: "Firebase / Firestore + JETIR",
+            detail:
+              "Private room persistence and co-authored publication in JETIR (Vol. 12, Issue 4, April 2025).",
           },
         ],
       },
       ...project.sections.slice(0, 2).map((sec, idx) => ({
         id: `scryptsync-${sec.id}`,
-        eyebrow: `0${idx + 3} / Engineering Decision`,
+        eyebrow: `0${idx + 3} / Engineering Context`,
         title: sec.heading,
         kind: "narrative" as const,
         body: sec.body,
@@ -129,8 +135,8 @@ export function buildProjectSlides(project: ProjectContent): GallerySlide[] {
       })),
       {
         id: "scryptsync-attribution",
-        eyebrow: "05 / Team Context",
-        title: "Collaborators & Individual Contribution",
+        eyebrow: "05 / Collaboration & Scope",
+        title: "Verified Co-Authors & Evidence Boundaries",
         kind: "attribution",
         blocks: (project.attribution ?? []).map((g) => ({
           label: g.label,
@@ -176,36 +182,40 @@ export function buildProjectSlides(project: ProjectContent): GallerySlide[] {
     },
     {
       id: "sih-architecture",
-      eyebrow: "03 / Learning System Design",
-      title: "Scenario-Driven Constitutional Gameplay & Progress",
+      eyebrow: "03 / System Design & Game Stack",
+      title: "Constitutional Quests Built With Godot, Flask & MongoDB",
       kind: "plate",
       workflowSteps: [
         {
-          code: "WORLD",
-          label: "Interactive Civic Scenarios",
-          detail: "Translates Legislature, Executive, and Judiciary duties into guided RPG encounters.",
+          code: "ENGINE",
+          label: "Godot + GDScript",
+          detail:
+            "Interactive 2D/RPG exploration translating Legislature, Executive, and Judiciary duties into guided encounters.",
         },
         {
-          code: "LOOP",
-          label: "Bite-Sized Constitutional Quizzes",
-          detail: "Short scenario checkpoints designed for younger learners to earn progression.",
+          code: "QUESTS",
+          label: "Civic Decision Scenarios",
+          detail:
+            "Scenario checkpoints making constitutional literacy approachable for young learners.",
         },
         {
-          code: "STACK",
-          label: "React · Node.js · MongoDB",
-          detail: "Persistent learner state and module progression built collaboratively under finale sprints.",
+          code: "BACKEND",
+          label: "Python · Flask · MongoDB",
+          detail:
+            "REST endpoints and MongoDB learner progression storage paired with Godot scene state.",
         },
         {
           code: "ROLE",
           label: "Team Lead — Byte_Benders",
-          detail: "Coordinated architecture splits, UI integration, and jury technical demos (11–12 Dec 2024).",
+          detail:
+            "Coordinated 6-member engineering splits, Figma UI flow, and Grand Finale jury delivery (11–12 Dec 2024).",
         },
       ],
     },
     {
       id: "sih-attribution",
-      eyebrow: "04 / Leadership & Verification",
-      title: "Grand Finale Attribution & Boundaries",
+      eyebrow: "04 / Verification & Role",
+      title: "Grand Finale Team & Event Record",
       kind: "attribution",
       blocks: (project.attribution ?? []).map((g) => ({
         label: g.label,
@@ -219,7 +229,7 @@ export function buildDeepDiveSlides(dive: MagiQDeepDiveContent): GallerySlide[] 
   return [
     {
       id: `${dive.slug}-diagram`,
-      eyebrow: `${dive.code} / Architecture Plate`,
+      eyebrow: `${dive.code} / Architecture Schematic`,
       title: dive.title,
       kind: "diagram",
       diagramId: dive.diagramId,
@@ -235,8 +245,8 @@ export function buildDeepDiveSlides(dive: MagiQDeepDiveContent): GallerySlide[] 
     })),
     {
       id: `${dive.slug}-attribution`,
-      eyebrow: `${dive.code} / Ownership`,
-      title: "Verified Role & Collaboration Boundaries",
+      eyebrow: `${dive.code} / Attribution`,
+      title: "Verified Ownership & Collaboration Boundaries",
       kind: "attribution",
       blocks: dive.attribution.map((g) => ({
         label: g.label,
@@ -255,16 +265,16 @@ export function GallerySlideCard({
 }) {
   const frameClass = compact
     ? "w-full min-w-0 border border-white/15 bg-black/25 p-5 sm:p-7"
-    : "flex h-[clamp(380px,60vh,560px)] w-[clamp(600px,60vw,860px)] shrink-0 flex-col justify-between border border-white/15 bg-black/25 p-7 lg:p-8";
+    : "flex h-full w-full min-w-0 flex-col justify-between border border-white/15 bg-black/25 p-6 lg:p-7";
 
   return (
     <article className={frameClass}>
-      <div className="flex items-center justify-between gap-4 border-b border-white/15 pb-3 font-mono text-[11px] uppercase tracking-[0.14em] text-white/60">
-        <span>{slide.eyebrow}</span>
+      <div className="flex items-center justify-between gap-4 border-b border-white/15 pb-3 font-mono text-[11px] uppercase tracking-[0.14em] text-white/65">
+        <span className="shrink-0">{slide.eyebrow}</span>
         <span className="truncate">{slide.title}</span>
       </div>
 
-      <div className="my-auto flex w-full min-w-0 flex-1 items-center py-4 overflow-hidden">
+      <div className="my-auto flex min-h-0 w-full min-w-0 flex-1 items-center overflow-y-auto py-4">
         {slide.kind === "diagram" && slide.diagramId && (
           <div className="w-full">
             <MagiQDiagram variant={slide.diagramId} />
@@ -272,7 +282,7 @@ export function GallerySlideCard({
         )}
 
         {slide.kind === "image" && slide.image && (
-          <div className="flex h-full w-full items-center justify-center bg-black/40 p-2">
+          <div className="flex h-full max-h-[440px] w-full items-center justify-center bg-black/40 p-2">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={slide.image.src}
@@ -295,12 +305,10 @@ export function GallerySlideCard({
                 key={step.code}
                 className="border border-white/15 bg-white/[0.04] p-4"
               >
-                <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-white/55">
+                <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-white/55">
                   {step.code}
                 </span>
-                <h4 className="mt-1.5 text-[16px] font-medium text-white">
-                  {step.label}
-                </h4>
+                <h4 className="mt-1.5 text-[16px] text-white">{step.label}</h4>
                 <p className="mt-1.5 text-[13px] leading-relaxed text-white/75">
                   {step.detail}
                 </p>
@@ -311,19 +319,16 @@ export function GallerySlideCard({
 
         {slide.kind === "narrative" && (
           <div className="w-full space-y-4 text-left">
-            <h4 className="text-[22px] font-medium leading-tight tracking-[-0.02em] text-white">
+            <h4 className="text-[24px] leading-tight tracking-[-0.02em] text-white">
               {slide.title}
             </h4>
             {slide.body?.map((p) => (
-              <p
-                key={p}
-                className="text-[15px] leading-[1.55] text-white/85"
-              >
+              <p key={p} className="text-[16px] leading-[1.52] text-white/85">
                 {p}
               </p>
             ))}
             {slide.bullets && (
-              <ul className="list-disc space-y-1.5 pl-5 text-[14px] text-white/80">
+              <ul className="list-disc space-y-1.5 pl-5 text-[15px] text-white/80">
                 {slide.bullets.map((b) => (
                   <li key={b}>{b}</li>
                 ))}
@@ -339,7 +344,7 @@ export function GallerySlideCard({
                 key={block.label}
                 className="border border-white/15 bg-white/[0.04] p-4"
               >
-                <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-white/60">
+                <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-white/60">
                   {block.label}
                 </p>
                 <ul className="mt-2.5 list-disc space-y-1.5 pl-4 text-[13px] leading-relaxed text-white/85">

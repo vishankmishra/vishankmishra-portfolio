@@ -15,8 +15,13 @@ export function buildPageMetadata({
   type = "website",
 }: BuildMetadataOptions): Metadata {
   const canonicalUrl = `${PROFILE.siteUrl}${path === "/" ? "" : path}`;
+  const suffix = ` — ${PROFILE.name}`;
   const fullTitle =
-    path === "/" ? `${PROFILE.name} — ${PROFILE.role}` : `${title} — ${PROFILE.name}`;
+    path === "/"
+      ? `${PROFILE.name} — ${PROFILE.role}`
+      : title.endsWith(suffix)
+        ? title
+        : `${title}${suffix}`;
 
   return {
     title: fullTitle,

@@ -24,7 +24,7 @@ export function BigText({
   className = "",
   trigger = "scroll",
   waitForIntro = false,
-  staggerMs = 45,
+  staggerMs = 24,
   baseDelayMs = 0,
 }: BigTextProps) {
   const rootRef = useRef<HTMLElement>(null);
@@ -61,7 +61,7 @@ export function BigText({
       };
 
       window.addEventListener("vm:intro-done", releaseFromIntro, { once: true });
-      const fallbackTimer = window.setTimeout(releaseFromIntro, 3200);
+      const fallbackTimer = window.setTimeout(releaseFromIntro, 5200);
 
       return () => {
         window.removeEventListener("vm:intro-done", releaseFromIntro);
@@ -70,7 +70,7 @@ export function BigText({
     }
 
     const rect = el.getBoundingClientRect();
-    const inViewport = rect.top < window.innerHeight * 0.92 && rect.bottom > 0;
+    const inViewport = rect.top < window.innerHeight * 0.96 && rect.bottom > 0;
     if (inViewport) {
       el.setAttribute("data-revealed", "true");
       return;
@@ -91,7 +91,7 @@ export function BigText({
           }
         }
       },
-      { threshold: 0.15 }
+      { threshold: 0.02, rootMargin: "0px 0px -12px 0px" }
     );
 
     observer.observe(el);
@@ -104,6 +104,7 @@ export function BigText({
   return (
     <Tag
       ref={rootRef}
+      aria-label={lines.join(" ")}
       data-revealed="true"
       data-wait-for-intro={waitForIntro ? "true" : undefined}
       data-animate-mount={animateMount ? "true" : undefined}
@@ -120,8 +121,8 @@ export function BigText({
           return (
             <span key={`${line}-${lineIdx}`} className="bigtext-line">
               {chars.map((char, charIdx) => {
-                const delay =
-                  baseDelayMs + (lineStartOffset + charIdx) * staggerMs;
+                const rawDelay = (lineStartOffset + charIdx) * staggerMs;
+                const delay = baseDelayMs + Math.min(540, rawDelay);
                 const charStyle: CSSProperties = {
                   transitionDelay: `${delay}ms`,
                   ["--char-delay" as string]: `${delay}ms`,

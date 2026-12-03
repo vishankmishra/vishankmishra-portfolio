@@ -8,8 +8,8 @@ const LEGACY_CURSOR_MAP: Record<string, string> = {
   VIEW: "See more",
   EXPLORE: "See more",
   OPEN: "See more",
-  EMAIL: "Click to copy",
-  DRAG: "Drag me",
+  EMAIL: "Send a message",
+  DRAG: "DRAG\nME",
 };
 
 function resolveCursorLabel(el: Element | null): string | null {
@@ -170,7 +170,6 @@ export function AreaCursor() {
     rootRef.current.style.transform = `translate3d(${x}px, ${y}px, 0)`;
   }, [label]);
 
-  // Re-evaluate hover target under pointer on route/modal navigation
   useEffect(() => {
     if (typeof window === "undefined" || !lastPointerRef.current) return;
     const rafId = window.requestAnimationFrame(() => {
@@ -206,7 +205,7 @@ export function AreaCursor() {
     >
       <div className="area-cursor-wrapper">
         <div className="area-cursor-ring">
-          <span>{label}</span>
+          <span className="area-cursor-label">{label}</span>
         </div>
       </div>
     </div>

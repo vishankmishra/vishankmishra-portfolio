@@ -1,7 +1,9 @@
 export const PROFILE = {
   name: "Vishank Mishra",
   role: "Full-Stack Software Engineer",
-  headline: "FULL-STACK SOFTWARE ENGINEER.",
+  headerRoleLines: ["Founding-Stage Engineer", "at MagiQ AI"] as const,
+  headerLocationLines: ["Based in Mumbai", "India"] as const,
+  headline: "FULL-STACK ENGINEER.",
   subheadline:
     "I build web products across the interface, the systems behind it, and the decisions that make the product useful.",
   stackSummary: "React · TypeScript · Next.js · Node.js · Python · B2B SaaS",
@@ -14,41 +16,44 @@ export const PROFILE = {
     width: 1086,
     height: 1448,
   },
-  introLead:
-    "I'm a full-stack software engineer based in Mumbai, India. My work spans React and TypeScript interfaces, Node.js services, data workflows, and AI-enabled product features.",
-  introSecondary:
-    "I've contributed to a B2B SaaS product in an early-stage startup environment, and I enjoy understanding the product problem as well as the engineering behind it.",
-  engineeringApproach: [
-    {
-      title: "Interfaces grounded in product context",
-      body: "I care about how a user moves from intent to outcome—whether that means simplifying multi-filter prospecting, clarifying credit usage before an action fires, or fixing layout friction on smaller viewports.",
-    },
-    {
-      title: "Clear boundaries between owned and shared systems",
-      body: "Modern products are collaborative. I aim to write maintainable TypeScript and Python modules with explicit contracts, predictable state transitions, and honest error handling.",
-    },
-    {
-      title: "Evidence over guesswork",
-      body: "When debugging async enrichment, webhook idempotency, or scraper edge cases, I prefer reproducing the failure path end-to-end rather than patching symptoms.",
-    },
-  ],
+  homeIntroStatement:
+    "I build full-stack web products with equal care for crisp interfaces, reliable backend contracts, and the real user workflow holding them together.",
+  homeIntroColumns: [
+    "Over the past year in an early-stage B2B SaaS team, I have moved fluidly between frontend architecture, internal operational dashboards, data ingestion services, and product UX.",
+    "Outside daily implementation, I explore technology as a wider human frontier alongside philosophy and art—looking closely at how clarity, structure, and taste shape software people actually enjoy using.",
+  ] as const,
+  aboutLead:
+    "I'm a full-stack engineer based in Mumbai who enjoys working closely with both the product problem and the engineering systems beneath it.",
+  aboutNarrativeColumns: [
+    "My strongest work happens when ambiguity is high: turning an unstructured user goal—prospecting accounts, verifying lead data, navigating usage limits, or onboarding onto a complex workspace—into software that feels calm and predictable.",
+    "Rather than treating frontend and backend as disconnected silos, I focus on end-to-end ownership: responsive React and Next.js interfaces, explicit TypeScript API contracts, automated Python pipelines, and empirical reproduction when edge cases appear.",
+  ] as const,
   personalDimensions: [
     {
       title: "Technology",
+      eyebrow: "01 / Frontier & Discovery",
+      subtitle: "Expanding Toolchains & Human Possibility",
       description:
-        "Following how AI tooling, developer workflows, and web architecture evolve from prototypes into dependable software.",
+        "Beyond everyday web stacks, I follow computing as a space odyssey of human curiosity—how AI interfaces, developer tooling, and open software change what small teams can build.",
+      accent: "#1e2226",
     },
     {
       title: "Philosophy",
+      eyebrow: "02 / First Principles",
+      subtitle: "Reasoning, Perspective & Clarity",
       description:
-        "A quiet curiosity about existence, identity, meaning, and how people reason about complex systems and choices.",
+        "An enduring interest in how we frame problems, test assumptions against reality, and reason deliberately through trade-offs in both software systems and human judgment.",
+      accent: "#464c47",
     },
     {
-      title: "Photography",
+      title: "Art",
+      eyebrow: "03 / Light & Composition",
+      subtitle: "Visual Form, Cinema & Framing",
       description:
-        "Film photography and visual storytelling—paying attention to light, framing, and unhurried observation.",
+        "An appreciation for visual storytelling, typography, photography, and cinematic framing—paying attention to rhythm, negative space, contrast, and emotional tone.",
+      accent: "#5c5151",
     },
-  ],
+  ] as const,
   technologies: [
     {
       group: "Frontend",
@@ -67,9 +72,9 @@ export const PROFILE = {
         "Node.js",
         "Express",
         "Python",
+        "Elasticsearch",
         "MongoDB",
         "Firebase / Firestore",
-        "REST APIs",
       ],
     },
     {
@@ -78,6 +83,7 @@ export const PROFILE = {
         "Playwright",
         "Scrapy",
         "BeautifulSoup",
+        "HTTPX",
         "Stripe SDK",
         "Monaco Editor",
         "Yjs",
@@ -85,7 +91,7 @@ export const PROFILE = {
     },
     {
       group: "Workflow & Tooling",
-      items: ["Git", "GitHub", "Docker", "Postman", "Figma"],
+      items: ["Git", "GitHub", "Docker", "Sanity CMS", "Postman", "Figma"],
     },
   ],
   socialLinks: [
@@ -100,4 +106,6 @@ export const PROFILE = {
       handle: "linkedin.com/in/vishankmishra",
     },
   ],
+  beyondHomeNote:
+    "Outside production shipping, I stay curious about how computing evolves as a broader creative frontier, how philosophy sharpens systems thinking, and how art and visual framing inform restraint on screen.",
 } as const;
