@@ -18,6 +18,7 @@ export type AnimatedLinesProps = {
   threshold?: number;
   lineDelayMs?: number;
   noTextTransform?: boolean;
+  waitForIntro?: boolean;
 };
 
 type MeasuredLine = {
@@ -34,6 +35,7 @@ export function AnimatedLines({
   threshold = 0.15,
   lineDelayMs = 70,
   noTextTransform = false,
+  waitForIntro = false,
 }: AnimatedLinesProps) {
   const rootRef = useRef<HTMLElement>(null);
   const passiveRef = useRef<HTMLSpanElement>(null);
@@ -138,11 +140,32 @@ export function AnimatedLines({
     resizeObserver?.observe(rootEl);
 
     if (trigger === "mount") {
-      rootEl.setAttribute("data-revealed", "true");
+      const introPending =
+        waitForIntro && document.documentElement.dataset.intro === "pending";
+
+      if (!introPending) {
+        rootEl.setAttribute("data-revealed", "true");
+        return () => {
+          canceled = true;
+          resizeObserver?.disconnect();
+          if (rafId) window.cancelAnimationFrame(rafId);
+        };
+      }
+
+      rootEl.setAttribute("data-revealed", "false");
+      const releaseFromIntro = () => {
+        if (!canceled) {
+          rootEl.setAttribute("data-revealed", "true");
+        }
+      };
+      window.addEventListener("vm:intro-done", releaseFromIntro, { once: true });
+      const introFallback = window.setTimeout(releaseFromIntro, 3200);
       return () => {
         canceled = true;
         resizeObserver?.disconnect();
         if (rafId) window.cancelAnimationFrame(rafId);
+        window.removeEventListener("vm:intro-done", releaseFromIntro);
+        window.clearTimeout(introFallback);
       };
     }
 
@@ -178,7 +201,7 @@ export function AnimatedLines({
       io.disconnect();
       if (rafId) window.cancelAnimationFrame(rafId);
     };
-  }, [measure, text, threshold, trigger]);
+  }, [measure, text, threshold, trigger, waitForIntro]);
 
   const isMeasured = measuredLines.length > 0;
 

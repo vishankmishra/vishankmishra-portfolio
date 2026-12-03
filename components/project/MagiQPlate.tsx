@@ -1,74 +1,62 @@
-import { ArrowUpRight } from "lucide-react";
-import Link from "next/link";
-import { RevealMedia } from "@/components/motion/RevealMedia";
-
-const STAGES = [
-  { code: "01", title: "ICP Definition", sub: "Target segments & signals" },
-  { code: "02", title: "Account Discovery", sub: "Multi-filter prospecting" },
-  { code: "03", title: "Company Research", sub: "Async enrichment & scraper" },
-  { code: "04", title: "Buying Committee", sub: "Decision-maker mapping" },
-  { code: "05", title: "Engagement", sub: "Credit-governed outreach" },
-];
-
 export function MagiQPlate() {
   return (
-    <RevealMedia parallax={false} className="w-full">
-      <div
-        data-cursor="EXPLORE"
-        className="dark-surface flex min-h-[440px] flex-col justify-between bg-[#111110] p-7 text-[#E1DFDD] md:min-h-[560px] md:p-10"
-      >
-        <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-white/15 pb-5">
-          <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#A9A5A0]">
-            Sanitized Architecture Plate
-          </span>
-          <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#E1DFDD]">
-            B2B AI Sales Intelligence
-          </span>
+    <div className="relative flex h-full w-full flex-col justify-between bg-[#1e2226] p-6 text-white sm:p-8 lg:p-10">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/15 pb-4 font-mono text-[11px] uppercase tracking-[0.14em] text-white/60">
+        <span>01 / MagiQ AI — Sales Intelligence Platform</span>
+        <span>SaaS · Production Architecture</span>
+      </div>
+
+      <div className="my-auto grid gap-4 py-6 lg:grid-cols-12 lg:items-end lg:gap-6">
+        <div className="lg:col-span-5">
+          <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-white/55">
+            Workspace Surface
+          </p>
+          <p className="mt-2 text-[clamp(22px,2.2vw,30px)] font-medium leading-[1.1] tracking-[-0.025em] text-white">
+            ICP discovery, async company enrichment & credit-metered workflows.
+          </p>
         </div>
 
-        <div className="my-8 space-y-0 divide-y divide-white/12 border-y border-white/12">
-          {STAGES.map((stage) => (
-            <div
-              key={stage.code}
-              className="grid grid-cols-12 items-baseline gap-3 py-3.5 transition-colors hover:bg-white/[0.03]"
-            >
-              <span className="col-span-2 font-mono text-xs text-[#A9A5A0]">
-                {stage.code}
-              </span>
-              <span className="col-span-5 text-base font-medium uppercase tracking-[-0.01em] text-white md:text-lg">
-                {stage.title}
-              </span>
-              <span className="col-span-5 text-right text-xs text-[#A9A5A0]">
-                {stage.sub}
-              </span>
-            </div>
-          ))}
-        </div>
-
-        <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
-          <Link
-            href="/work/magiq-ai/product-engineering"
-            className="group flex items-center justify-between border border-white/20 px-3.5 py-2.5 text-xs uppercase tracking-[0.08em] text-[#E1DFDD] transition hover:border-white hover:bg-white hover:text-black"
-          >
-            <span>01A · Product UX</span>
-            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-          </Link>
-          <Link
-            href="/work/magiq-ai/billing"
-            className="group flex items-center justify-between border border-white/20 px-3.5 py-2.5 text-xs uppercase tracking-[0.08em] text-[#E1DFDD] transition hover:border-white hover:bg-white hover:text-black"
-          >
-            <span>01B · Billing</span>
-            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-          </Link>
-          <Link
-            href="/work/magiq-ai/research-scraper"
-            className="group flex items-center justify-between border border-white/20 px-3.5 py-2.5 text-xs uppercase tracking-[0.08em] text-[#E1DFDD] transition hover:border-white hover:bg-white hover:text-black"
-          >
-            <span>01C · Scraper</span>
-            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-          </Link>
+        <div className="grid grid-cols-3 gap-2 border-t border-white/15 pt-4 lg:col-span-7 lg:border-l lg:border-t-0 lg:pl-6 lg:pt-0">
+          <div className="border border-white/15 bg-white/[0.03] p-3 lg:p-4">
+            <span className="block font-mono text-[10px] uppercase tracking-[0.14em] text-white/50">
+              01A
+            </span>
+            <span className="mt-2 block text-[14px] font-medium leading-tight text-white">
+              Product & UX
+            </span>
+            <span className="mt-1 block text-[12px] leading-snug text-white/60">
+              React + Polling UI
+            </span>
+          </div>
+          <div className="border border-white/15 bg-white/[0.03] p-3 lg:p-4">
+            <span className="block font-mono text-[10px] uppercase tracking-[0.14em] text-white/50">
+              01B
+            </span>
+            <span className="mt-2 block text-[14px] font-medium leading-tight text-white">
+              Stripe Credits
+            </span>
+            <span className="mt-1 block text-[12px] leading-snug text-white/60">
+              Webhook Ledger
+            </span>
+          </div>
+          <div className="border border-white/15 bg-white/[0.03] p-3 lg:p-4">
+            <span className="block font-mono text-[10px] uppercase tracking-[0.14em] text-white/50">
+              01C
+            </span>
+            <span className="mt-2 block text-[14px] font-medium leading-tight text-white">
+              AI Scraper
+            </span>
+            <span className="mt-1 block text-[12px] leading-snug text-white/60">
+              Python + Playwright
+            </span>
+          </div>
         </div>
       </div>
-    </RevealMedia>
+
+      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/15 pt-3 font-mono text-[11px] uppercase tracking-[0.12em] text-white/55">
+        <span>React · Node.js · MongoDB · Python · Stripe</span>
+        <span>July 2025 – Present</span>
+      </div>
+    </div>
   );
 }

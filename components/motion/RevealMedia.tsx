@@ -63,7 +63,7 @@ export function RevealMedia({
         clipEl.setAttribute("data-revealed", "false");
         listeningForIntro = true;
         window.addEventListener("vm:intro-done", triggerReveal, { once: true });
-        introFallback = window.setTimeout(triggerReveal, 2400);
+        introFallback = window.setTimeout(triggerReveal, 3200);
       }
     } else {
       const initialRect = container.getBoundingClientRect();

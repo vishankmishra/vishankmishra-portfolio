@@ -7,6 +7,7 @@ export type RevealProps = {
   className?: string;
   delayMs?: number;
   threshold?: number;
+  waitForIntro?: boolean;
 };
 
 /** FadeIn / Reveal primitive: pure 1000ms var(--primary-curve) opacity transition. */
@@ -15,6 +16,7 @@ export function Reveal({
   className = "",
   delayMs = 0,
   threshold = 0.15,
+  waitForIntro = false,
 }: RevealProps) {
   const ref = useRef<HTMLDivElement>(null);
 
@@ -28,6 +30,25 @@ export function Reveal({
     if (prefersReduced) {
       el.setAttribute("data-state", "visible");
       return;
+    }
+
+    if (waitForIntro) {
+      const introPending =
+        document.documentElement.dataset.intro === "pending";
+      if (!introPending) {
+        el.setAttribute("data-state", "visible");
+        return;
+      }
+      el.setAttribute("data-state", "hidden");
+      const release = () => {
+        el.setAttribute("data-state", "visible");
+      };
+      window.addEventListener("vm:intro-done", release, { once: true });
+      const fallback = window.setTimeout(release, 3200);
+      return () => {
+        window.removeEventListener("vm:intro-done", release);
+        window.clearTimeout(fallback);
+      };
     }
 
     const rect = el.getBoundingClientRect();
@@ -54,7 +75,7 @@ export function Reveal({
 
     observer.observe(el);
     return () => observer.disconnect();
-  }, [threshold]);
+  }, [threshold, waitForIntro]);
 
   return (
     <div

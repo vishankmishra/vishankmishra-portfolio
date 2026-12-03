@@ -10,8 +10,9 @@ export const PROJECTS: ProjectContent[] = [
       "End-to-end product engineering, Python research scraping, and subscription/credit architecture for a lean B2B sales-intelligence platform.",
     category: "professional",
     categoryLabel: "Professional · Associate Software Engineer",
-    period: "July 2025 – Present (Full-time through Aug 2026)",
+    period: "July 2025 – Present",
     role: "Associate Software Engineer — Primary & shared contributions across frontend, Python scraping, billing, and product UX",
+    surfaceColor: "#1e2226",
     teamContext:
       "Early-stage startup engineering team at MagiQ AI Pte. Ltd. Worked alongside founders and fellow engineers across frontend, backend services, and AI pipelines.",
     stack: [
@@ -121,6 +122,7 @@ export const PROJECTS: ProjectContent[] = [
     categoryLabel: "Academic · Final-Year Project & JETIR Publication",
     period: "2024 – 2025",
     role: "Co-Creator & Lead Contributor (with Neel Doshi, Deep Jethwa, and Vedant Vankhede; guided by Dr. Jitendra Saturwar)",
+    surfaceColor: "#535e5a",
     teamContext:
       "Final-year Computer Engineering project at Universal College of Engineering, published as a co-authored paper in JETIR (Vol. 12, Issue 4, April 2025). The GitHub repository uses the name pct-live-code-interviewer while the academic poster and paper title the system ScryptSync.",
     stack: [
@@ -219,6 +221,7 @@ export const PROJECTS: ProjectContent[] = [
     categoryLabel: "Competition · Smart India Hackathon 2024 National Finalist",
     period: "December 2024 (Grand Finale: 11–12 Dec 2024)",
     role: "Team Lead — Six-member Team Byte_Benders",
+    surfaceColor: "#5c5151",
     teamContext:
       "Led Team Byte_Benders (Vishank Mishra, Lee Henriques, Yash Ganar, Priti Singh, Sudheesh Shetty, Harish Nadar) representing Universal College of Engineering at the Smart India Hackathon 2024 Software Edition Grand Finale.",
     stack: ["Godot", "GDScript", "Python", "Flask", "MongoDB", "Figma"],
@@ -289,6 +292,7 @@ export const MAGIQ_DEEP_DIVES: MagiQDeepDiveContent[] = [
       "Multi-filter B2B prospecting, company intelligence views, asynchronous enrichment UX, and guided onboarding.",
     period: "2025 – 2026",
     role: "Substantial shared frontend contribution; primary ownership of onboarding & product UX improvements",
+    surfaceColor: "#2e3538",
     stack: [
       "React",
       "TypeScript",
@@ -359,6 +363,7 @@ export const MAGIQ_DEEP_DIVES: MagiQDeepDiveContent[] = [
       "Stripe checkout lifecycle, verified webhook processing, idempotency, and dual credit-pool accounting.",
     period: "2025 – 2026",
     role: "Substantial shared contribution alongside the backend engineering team",
+    surfaceColor: "#3b3734",
     stack: ["Node.js", "TypeScript", "Express", "MongoDB", "Mongoose", "Stripe SDK"],
     diagramId: "billing",
     attribution: [
@@ -414,6 +419,7 @@ export const MAGIQ_DEEP_DIVES: MagiQDeepDiveContent[] = [
       "Domain detection, static vs. dynamic scraping fallback, concurrent batching, and structured LLM extraction.",
     period: "2025 – 2026",
     role: "Primary ownership of the Python AI research scraper",
+    surfaceColor: "#283630",
     stack: ["Python", "Playwright", "Scrapy", "BeautifulSoup", "HTTPX"],
     diagramId: "research-scraper",
     attribution: [

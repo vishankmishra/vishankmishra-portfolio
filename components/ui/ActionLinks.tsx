@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode } from "react";
+import { TransitionLink } from "@/components/navigation/TransitionLink";
 
 type BigActionBaseProps = {
   lines: string[];
@@ -74,12 +75,12 @@ export function BigActionLink({
     </span>
   ));
 
-  if (external) {
+  if (external || !href.startsWith("/") || href.startsWith("//")) {
     return (
       <a
         href={href}
-        target="_blank"
-        rel="noopener noreferrer"
+        target={external ? "_blank" : undefined}
+        rel={external ? "noopener noreferrer" : undefined}
         data-area-cursor={areaCursor}
         className={classes}
         {...rest}
@@ -89,16 +90,29 @@ export function BigActionLink({
     );
   }
 
+  if (scroll === false) {
+    return (
+      <Link
+        href={href}
+        scroll={false}
+        data-area-cursor={areaCursor}
+        className={classes}
+        {...rest}
+      >
+        {content}
+      </Link>
+    );
+  }
+
   return (
-    <Link
+    <TransitionLink
       href={href}
-      scroll={scroll}
       data-area-cursor={areaCursor}
       className={classes}
       {...rest}
     >
       {content}
-    </Link>
+    </TransitionLink>
   );
 }
 
@@ -124,12 +138,12 @@ export function UnderlinedLink({
     inverse ? "underlined-link-inverse" : ""
   } ${className}`;
 
-  if (external) {
+  if (external || !href.startsWith("/") || href.startsWith("//")) {
     return (
       <a
         href={href}
-        target="_blank"
-        rel="noopener noreferrer"
+        target={external ? "_blank" : undefined}
+        rel={external ? "noopener noreferrer" : undefined}
         className={classes}
         {...rest}
       >
@@ -138,9 +152,17 @@ export function UnderlinedLink({
     );
   }
 
+  if (scroll === false) {
+    return (
+      <Link href={href} scroll={false} className={classes} {...rest}>
+        {children}
+      </Link>
+    );
+  }
+
   return (
-    <Link href={href} scroll={scroll} className={classes} {...rest}>
+    <TransitionLink href={href} className={classes} {...rest}>
       {children}
-    </Link>
+    </TransitionLink>
   );
 }
