@@ -65,7 +65,7 @@ export default function HomePage() {
                 lines={["VISHANK", "MISHRA"]}
                 trigger="mount"
                 waitForIntro
-                className="text-[clamp(44px,6.4vw,96px)] leading-[0.875] uppercase text-[var(--ink)]"
+                className="text-[clamp(44px,6.4vw,96px)] leading-[0.94] uppercase text-[var(--ink)]"
               />
             </div>
           </div>
