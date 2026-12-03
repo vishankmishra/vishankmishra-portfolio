@@ -141,6 +141,37 @@ test.describe("Vishank Mishra Portfolio — Final Consolidated Verification", ()
       return p ? Number.parseFloat(getComputedStyle(p).fontSize) : 0;
     });
     expect(aboutMobileLeadPx).toBe(32);
+
+    // Ensure display headlines don't clip bottom glyph strokes at 390x844
+    await page.goto("/", { waitUntil: "networkidle" });
+    await page.waitForTimeout(4500);
+    const heroMetrics = await page.evaluate(() => {
+      const h1 = document.querySelector("h1.hero-display-title");
+      const h1Line = h1?.querySelector(".bigtext-line");
+      const vishankEl = Array.from(document.querySelectorAll("p.bigtext-root")).find(
+        (el) => el.textContent?.includes("VISHANK")
+      );
+      const h1Cs = h1 ? getComputedStyle(h1) : null;
+      const lineCs = h1Line ? getComputedStyle(h1Line) : null;
+      const vishankCs = vishankEl ? getComputedStyle(vishankEl) : null;
+      return {
+        h1Ratio: h1Cs
+          ? Number.parseFloat(h1Cs.lineHeight) / Number.parseFloat(h1Cs.fontSize)
+          : 0,
+        vishankRatio: vishankCs
+          ? Number.parseFloat(vishankCs.lineHeight) /
+            Number.parseFloat(vishankCs.fontSize)
+          : 0,
+        linePaddingBottom: lineCs ? Number.parseFloat(lineCs.paddingBottom) : 0,
+        lineClipPath: lineCs?.clipPath ?? "",
+        overflowX: document.documentElement.scrollWidth - window.innerWidth,
+      };
+    });
+    expect(heroMetrics.overflowX).toBe(0);
+    expect(heroMetrics.h1Ratio).toBeGreaterThanOrEqual(0.92);
+    expect(heroMetrics.vishankRatio).toBeGreaterThanOrEqual(0.92);
+    expect(heroMetrics.linePaddingBottom).toBeGreaterThan(2);
+    expect(heroMetrics.lineClipPath).not.toContain("0.12em");
   });
 
   test("intro loader shows top-left credit, plays on cold / & reload, skipped on SPA return", async ({
