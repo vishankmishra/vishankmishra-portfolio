@@ -56,8 +56,10 @@ const INTRO_BOOTSTRAP_SCRIPT = `(function(){try{if(window.location.pathname==="/
 
 export default function RootLayout({
   children,
+  modal,
 }: Readonly<{
   children: React.ReactNode;
+  modal?: React.ReactNode;
 }>) {
   const showWriting = getPublishedPosts().length > 0;
   const personJsonLd = getPersonJsonLd();
@@ -91,6 +93,7 @@ export default function RootLayout({
             <main id="main-content" className="min-w-0 flex-1">
               {children}
             </main>
+            {modal}
             <SiteFooter showWriting={showWriting} />
           </LayoutWipeProvider>
         </SmoothScrollProvider>

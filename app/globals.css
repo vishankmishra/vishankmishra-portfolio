@@ -1131,6 +1131,132 @@ html[data-intro="pending"][data-intro-mounted="true"] body::before {
   transition: transform 0.65s var(--primary-curve);
 }
 
+/* ==========================================================================
+   Stage 4 ProjectModal (@modal Intercepted Case Study Drawer)
+   ========================================================================== */
+
+.project-modal-root {
+  position: fixed;
+  inset: 0;
+  z-index: 98;
+  color: var(--white);
+  clip-path: inset(100% 0 0 0);
+  opacity: 1;
+  transition:
+    clip-path 0.7s var(--primary-curve),
+    opacity 0.7s var(--primary-curve);
+  will-change: clip-path, opacity;
+}
+
+.project-modal-root[data-state="open"] {
+  clip-path: inset(0 0 0 0);
+}
+
+.project-modal-root[data-state="closing"] {
+  clip-path: inset(0 0 0 0);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.project-modal-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 102;
+  height: var(--modal-header-height);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  background: inherit;
+}
+
+.project-modal-scroll {
+  width: 100%;
+  height: 100vh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.project-modal-viewport {
+  padding-top: calc(var(--modal-header-height) + 28px);
+  padding-bottom: 48px;
+}
+
+.project-modal-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+}
+
+.project-modal-info,
+.project-modal-stage {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  transition:
+    opacity 0.65s var(--primary-curve) 0.4s,
+    transform 0.65s var(--primary-curve) 0.4s;
+}
+
+.project-modal-root[data-state="open"] .project-modal-info,
+.project-modal-root[data-state="open"] .project-modal-stage {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.project-modal-track {
+  display: none;
+}
+
+.project-modal-mobile-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+@media screen and (min-width: 992px) {
+  .project-modal-viewport {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    padding-top: var(--modal-header-height);
+    padding-bottom: 0;
+    overflow: hidden;
+  }
+
+  .project-modal-grid {
+    height: calc(100vh - var(--modal-header-height));
+    grid-template-columns: minmax(320px, 38%) minmax(0, 1fr);
+    align-items: center;
+    gap: 48px;
+  }
+
+  .project-modal-info {
+    max-height: calc(100vh - var(--modal-header-height) - 48px);
+    overflow-y: auto;
+    padding-right: 8px;
+  }
+
+  .project-modal-stage {
+    overflow: hidden;
+    height: 100%;
+    display: flex;
+    align-items: center;
+  }
+
+  .project-modal-track {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    padding-right: 8vw;
+    will-change: transform;
+  }
+
+  .project-modal-mobile-list {
+    display: none;
+  }
+}
+
 @keyframes slowMarquee {
   0% {
     transform: translate3d(0, 0, 0);
@@ -1183,6 +1309,10 @@ html[data-intro="pending"][data-intro-mounted="true"] body::before {
   .mobile-menu,
   .draggable-mask-media,
   .draggable-mask-hotspot,
+  .project-modal-root,
+  .project-modal-info,
+  .project-modal-stage,
+  .project-modal-track,
   .editorial-link::after,
   .editorial-link-hover::after,
   .project-title-link::after {
@@ -1204,5 +1334,25 @@ html[data-intro="pending"][data-intro-mounted="true"] body::before {
 
   .editorial-marquee-track {
     animation: none !important;
+  }
+
+  .project-modal-viewport {
+    position: static !important;
+    height: auto !important;
+    overflow: visible !important;
+    padding-top: calc(var(--modal-header-height) + 28px) !important;
+    padding-bottom: 48px !important;
+  }
+
+  .project-modal-grid {
+    height: auto !important;
+  }
+
+  .project-modal-track {
+    display: none !important;
+  }
+
+  .project-modal-mobile-list {
+    display: flex !important;
   }
 }

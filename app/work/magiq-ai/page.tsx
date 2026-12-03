@@ -1,185 +1,164 @@
-import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
-import Link from "next/link";
-import { notFound } from "next/navigation";
+import { AnimatedLines } from "@/components/motion/AnimatedLines";
 import { BigText } from "@/components/motion/BigText";
 import { Reveal } from "@/components/motion/Reveal";
-import { MagiQDiagram } from "@/components/project/MagiQDiagram";
-import { getProjectBySlug } from "@/data/projects";
+import { TransitionLink } from "@/components/navigation/TransitionLink";
+import {
+  GallerySlideCard,
+  buildProjectSlides,
+} from "@/components/project/MagiQGallerySlides";
+import { UnderlinedLink } from "@/components/ui/ActionLinks";
+import { MAGIQ_DEEP_DIVES, getProjectBySlug } from "@/data/projects";
 import { buildPageMetadata } from "@/lib/metadata";
 
 export const metadata = buildPageMetadata({
-  title: "MagiQ AI Case Study",
+  title: "MagiQ AI — Engineering Case Study",
   description:
-    "Product engineering, Python AI research scraping, and billing/credit architecture at MagiQ AI Pte. Ltd.",
+    "Product engineering, Python AI research scraping, and Stripe billing & credit architecture at MagiQ AI (sanitized client architecture overview).",
   path: "/work/magiq-ai",
 });
 
 export default function MagiQOverviewPage() {
-  const project = getProjectBySlug("magiq-ai");
-  if (!project) notFound();
+  const project = getProjectBySlug("magiq-ai")!;
+  const slides = buildProjectSlides(project);
 
   return (
-    <article className="editorial-container py-12 md:py-20">
-      <Link
-        href="/work"
-        className="editorial-link-hover inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.12em] text-[var(--muted)] hover:text-[var(--ink)]"
+    <article className="pb-20">
+      <header
+        style={{ backgroundColor: project.surfaceColor }}
+        className="page-hero-pad pb-16 text-white lg:pb-24"
       >
-        <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-        <span>Back to selected work</span>
-      </Link>
+        <div className="editorial-container">
+          <div className="pt-6 lg:pt-2">
+            <TransitionLink
+              href="/work"
+              className="inline-flex min-h-[44px] items-center font-mono text-[11px] uppercase tracking-[0.16em] text-white/75 underline decoration-white/30 underline-offset-4 transition hover:text-white"
+            >
+              ← Back to Work
+            </TransitionLink>
 
-      <header className="mt-8 border-b border-[var(--rule)]/60 pb-12">
-        <p className="font-mono text-xs uppercase tracking-[0.14em] text-[var(--muted)]">
-          {project.number} · {project.categoryLabel}
-        </p>
-        <BigText
-          as="h1"
-          lines={["MAGIQ AI."]}
-          trigger="mount"
-          staggerMs={22}
-          className="mt-4 text-[clamp(2.85rem,7.2vw,6.25rem)] font-medium uppercase leading-[0.88] tracking-[-0.035em] text-[var(--ink)]"
-        />
-        <p className="mt-6 max-w-2xl text-lg leading-relaxed text-[var(--ink-soft)]">
-          {project.summary}
-        </p>
+            <div className="mt-6 flex flex-wrap items-center justify-between gap-4 font-mono text-[11px] tracking-[0.12em] text-white/70">
+              <span className="uppercase">{project.categoryLabel}</span>
+              <span>{project.period}</span>
+            </div>
 
-        <dl className="mt-8 grid grid-cols-1 gap-6 border-t border-[var(--rule)]/45 pt-6 text-sm md:grid-cols-3">
-          <div>
-            <dt className="font-mono text-xs uppercase tracking-[0.12em] text-[var(--muted)]">
-              Official Title
-            </dt>
-            <dd className="mt-1.5 text-[var(--ink)]">
-              Associate Software Engineer
-            </dd>
+            <BigText
+              as="h1"
+              lines={["MAGIQ AI"]}
+              trigger="mount"
+              className="mt-4 hero-display-title text-white"
+            />
+
+            <AnimatedLines
+              as="p"
+              trigger="mount"
+              text={project.summary}
+              noTextTransform
+              className="mt-6 max-w-3xl text-[clamp(20px,2vw,28px)] font-normal leading-[1.24] tracking-[-0.02em] text-white/90"
+            />
+
+            <div className="mt-8 grid gap-6 border-t border-white/20 pt-6 lg:grid-cols-12">
+              <div className="lg:col-span-6">
+                <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-white/55">
+                  Role &amp; Team Context
+                </p>
+                <p className="mt-2 text-[15px] leading-relaxed text-white/85">
+                  {project.role} — {project.teamContext}
+                </p>
+              </div>
+              <div className="lg:col-start-8 lg:col-span-5">
+                <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-white/55">
+                  Stack
+                </p>
+                <div className="mt-2 flex flex-wrap gap-2">
+                  {project.stack.map((tech) => (
+                    <span
+                      key={tech}
+                      className="border border-white/25 px-2.5 py-1 font-mono text-[11px] text-white/85"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </div>
           </div>
-          <div>
-            <dt className="font-mono text-xs uppercase tracking-[0.12em] text-[var(--muted)]">
-              Period
-            </dt>
-            <dd className="mt-1.5 text-[var(--ink)]">{project.period}</dd>
-          </div>
-          <div>
-            <dt className="font-mono text-xs uppercase tracking-[0.12em] text-[var(--muted)]">
-              Public Website
-            </dt>
-            <dd className="mt-1.5">
-              <a
-                href="https://magiqai.io/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="editorial-link inline-flex items-center gap-1 text-[var(--ink)]"
-              >
-                <span>magiqai.io</span>
-                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-              </a>
-            </dd>
-          </div>
-        </dl>
+        </div>
       </header>
 
-      <section className="py-12">
-        <Reveal>
-          <MagiQDiagram variant="overview" />
-        </Reveal>
+      {/* Modular Deep Dives Directory */}
+      <section className="border-b border-[var(--rule)] bg-[var(--paper-soft)] py-12">
+        <div className="editorial-container">
+          <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[var(--muted)]">
+            Modular Engineering Deep Dives
+          </p>
+          <div className="mt-6 grid gap-4 md:grid-cols-3">
+            {MAGIQ_DEEP_DIVES.map((dive) => (
+              <div
+                key={dive.slug}
+                className="flex flex-col justify-between border border-[var(--rule)] bg-[var(--paper)] p-6"
+              >
+                <div>
+                  <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--muted)]">
+                    {dive.code} · {dive.period}
+                  </span>
+                  <h2 className="mt-2 text-[20px] font-medium leading-snug tracking-[-0.015em] text-[var(--ink)]">
+                    {dive.title}
+                  </h2>
+                  <p className="mt-2 text-[14px] leading-relaxed text-[var(--ink-soft)]">
+                    {dive.subtitle}
+                  </p>
+                </div>
+                <div className="mt-5">
+                  <UnderlinedLink
+                    href={`/work/magiq-ai/${dive.slug}`}
+                    className="font-mono text-[11px] uppercase tracking-[0.14em]"
+                  >
+                    Read {dive.code} Deep Dive →
+                  </UnderlinedLink>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
       </section>
 
-      {/* Deep Dives */}
-      <section className="border-t border-[var(--rule)]/60 py-14">
-        <h2 className="font-mono text-xs uppercase tracking-[0.14em] text-[var(--muted)]">
-          Technical Deep Dives
-        </h2>
-        <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-3">
-          {project.deepDives?.map((dive) => (
-            <Link
-              key={dive.slug}
-              href={`/work/magiq-ai/${dive.slug}`}
-              data-cursor="OPEN"
-              className="group flex flex-col justify-between border border-[var(--rule)] bg-[var(--paper-soft)] p-6 transition-colors hover:border-[var(--ink)] hover:bg-[var(--ink)] hover:text-[var(--paper)]"
-            >
-              <div>
-                <span className="font-mono text-xs uppercase tracking-[0.12em] text-[var(--muted)] group-hover:text-[#A9A5A0]">
-                  {dive.code}
-                </span>
-                <h3 className="mt-3 text-xl font-medium leading-snug">
-                  {dive.title}
-                </h3>
-                <p className="mt-3 text-sm leading-relaxed text-[var(--ink-soft)] group-hover:text-[#D4D0CB]">
-                  {dive.summary}
-                </p>
-                <p className="mt-4 font-mono text-[11px] text-[var(--muted)] group-hover:text-[#A9A5A0]">
-                  Role: {dive.role}
-                </p>
-              </div>
-              <div className="mt-6 flex items-center gap-2 border-t border-[var(--rule)]/50 pt-4 text-xs font-medium uppercase tracking-[0.12em] group-hover:border-white/20">
-                <span>Read deep dive</span>
-                <ArrowRight
-                  className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1"
-                  aria-hidden="true"
-                />
-              </div>
-            </Link>
+      {/* Architecture Plates */}
+      <section
+        style={{ backgroundColor: project.surfaceColor }}
+        className="py-12 text-white lg:py-16"
+      >
+        <div className="editorial-container grid gap-6 lg:grid-cols-2">
+          {slides.map((slide) => (
+            <GallerySlideCard key={slide.id} slide={slide} compact />
           ))}
         </div>
       </section>
 
-      {/* Attribution */}
-      {project.attribution && (
-        <section className="border-t border-[var(--rule)]/60 py-14">
-          <Reveal>
-            <div className="grid grid-cols-1 gap-8 md:grid-cols-12">
-              <div className="md:col-span-4">
-                <h2 className="font-mono text-xs uppercase tracking-[0.14em] text-[var(--muted)]">
-                  Contribution Boundaries
-                </h2>
-                <p className="mt-3 text-sm leading-relaxed text-[var(--ink-soft)]">
-                  {project.teamContext}
-                </p>
+      {/* Narrative Sections */}
+      <section className="py-16 lg:py-24">
+        <div className="editorial-container space-y-12">
+          {project.sections.map((section) => (
+            <Reveal key={section.id}>
+              <div className="editorial-grid gap-y-4 border-t border-[var(--rule)] pt-8">
+                <div className="col-span-6 lg:col-span-4">
+                  <h2 className="text-[22px] font-medium leading-tight tracking-[-0.02em] text-[var(--ink)]">
+                    {section.heading}
+                  </h2>
+                </div>
+                <div className="col-span-6 space-y-4 lg:col-start-6 lg:col-span-7">
+                  {section.body.map((paragraph) => (
+                    <p
+                      key={paragraph}
+                      className="text-[16px] leading-[1.6] text-[var(--ink-soft)]"
+                    >
+                      {paragraph}
+                    </p>
+                  ))}
+                </div>
               </div>
-              <div className="space-y-8 md:col-span-8">
-                {project.attribution.map((group) => (
-                  <div
-                    key={group.label}
-                    className="border-t border-[var(--rule)]/45 pt-4"
-                  >
-                    <h3 className="text-sm font-medium uppercase tracking-[0.08em] text-[var(--ink)]">
-                      {group.label}
-                    </h3>
-                    <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-[var(--ink-soft)]">
-                      {group.items.map((item) => (
-                        <li key={item}>{item}</li>
-                      ))}
-                    </ul>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </Reveal>
-        </section>
-      )}
-
-      {/* Sections */}
-      <section className="space-y-10 border-t border-[var(--rule)]/60 py-14">
-        {project.sections.map((section) => (
-          <Reveal key={section.id}>
-            <div className="grid grid-cols-1 gap-6 md:grid-cols-12">
-              <div className="md:col-span-4">
-                <h2 className="text-lg font-medium text-[var(--ink)]">
-                  {section.heading}
-                </h2>
-              </div>
-              <div className="space-y-4 md:col-span-8">
-                {section.body.map((paragraph) => (
-                  <p
-                    key={paragraph}
-                    className="max-w-2xl text-base leading-relaxed text-[var(--ink-soft)]"
-                  >
-                    {paragraph}
-                  </p>
-                ))}
-              </div>
-            </div>
-          </Reveal>
-        ))}
+            </Reveal>
+          ))}
+        </div>
       </section>
     </article>
   );
