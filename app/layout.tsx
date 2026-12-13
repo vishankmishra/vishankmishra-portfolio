@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { GeistMono } from "geist/font/mono";
 import { SiteFooter } from "@/components/layout/SiteFooter";
@@ -24,6 +24,10 @@ const ppNeueMontreal = localFont({
   display: "swap",
   fallback: ["ui-sans-serif", "system-ui", "-apple-system", "sans-serif"],
 });
+
+export const viewport: Viewport = {
+  themeColor: "#e1dfdd",
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(PROFILE.siteUrl),

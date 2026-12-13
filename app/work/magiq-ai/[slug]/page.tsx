@@ -32,7 +32,7 @@ export async function generateMetadata({
     });
   }
   return buildPageMetadata({
-    title: `${dive.title} — MagiQ AI`,
+    title: `${dive.title} (MagiQ AI)`,
     description: dive.subtitle,
     path: `/work/magiq-ai/${dive.slug}`,
   });

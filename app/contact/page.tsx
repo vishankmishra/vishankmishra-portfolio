@@ -7,7 +7,7 @@ import { buildPageMetadata } from "@/lib/metadata";
 export const metadata = buildPageMetadata({
   title: "Contact",
   description:
-    "Send a direct email or connect via GitHub and LinkedIn with Vishank Mishra — Full-Stack Software Engineer in Mumbai, India.",
+    "Reach out by email or connect via GitHub and LinkedIn with Vishank Mishra, Full-Stack Software Engineer in Mumbai.",
   path: "/contact",
 });
 

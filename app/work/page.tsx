@@ -8,7 +8,7 @@ import { buildPageMetadata } from "@/lib/metadata";
 export const metadata = buildPageMetadata({
   title: "Work",
   description:
-    "Selected production SaaS work at MagiQ AI alongside academic, hackathon, and collaborative software projects by Vishank Mishra.",
+    "Production B2B SaaS engineering at MagiQ AI alongside collaborative and hackathon software builds.",
   path: "/work",
 });
 

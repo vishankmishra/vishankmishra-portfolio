@@ -11,9 +11,9 @@ import { MAGIQ_DEEP_DIVES, getProjectBySlug } from "@/data/projects";
 import { buildPageMetadata } from "@/lib/metadata";
 
 export const metadata = buildPageMetadata({
-  title: "MagiQ AI Case Study",
+  title: "MagiQ AI",
   description:
-    "Founding-stage product engineering, Next.js internal/growth apps, Elasticsearch contacts discovery, billing UX, and Python scraping at MagiQ AI.",
+    "Product and full-stack engineering at MagiQ AI across Next.js apps, BFF APIs, Elasticsearch discovery, billing UX, and Python pipelines.",
   path: "/work/magiq-ai",
 });
 

@@ -9,7 +9,7 @@ export const PROFILE = {
   stackSummary: "React · TypeScript · Next.js · Node.js · Python · B2B SaaS",
   location: "Mumbai, India",
   email: "iamvishankmishra@gmail.com",
-  siteUrl: "https://vishankmishra.com",
+  siteUrl: "https://www.vishankmishra.com",
   portrait: {
     src: "/assets/portrait/PORTRAIT_HEADSHOT_STUDIO_2026-12.png",
     alt: "Studio portrait of Vishank Mishra in a navy blazer and white collared shirt.",

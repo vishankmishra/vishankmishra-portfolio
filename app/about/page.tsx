@@ -17,7 +17,7 @@ import { buildPageMetadata } from "@/lib/metadata";
 export const metadata = buildPageMetadata({
   title: "About",
   description:
-    "Engineering capabilities, founding-stage MagiQ AI experience, Computer Engineering background, verified IIT Bombay credentials, recognition, and interests.",
+    "Full-stack engineer in Mumbai—capabilities, MagiQ AI engineering experience, Computer Engineering background, and recognition.",
   path: "/about",
 });
 
