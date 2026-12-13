@@ -16,21 +16,34 @@ export function dispatchIntroDone() {
   }
 }
 
-function buildOrganicSteps(): [number, number, number, number, number] {
+function buildOrganicSteps(): [number, number, number, number] {
   const step1 = 18 + Math.floor(Math.random() * 14); // 18..31
-  const step2 = 46 + Math.floor(Math.random() * 18); // 46..63
-  const step3 = 76 + Math.floor(Math.random() * 16); // 76..91
-  return [0, step1, step2, step3, 100];
+  const step2 = 54 + Math.floor(Math.random() * 18); // 54..71
+  return [0, step1, step2, 100];
 }
+
+function splitThreeDigits(value: number): [string, string, string] {
+  const padded = String(value).padStart(3, " ");
+  return [padded[0] ?? " ", padded[1] ?? " ", padded[2] ?? "0"];
+}
+
+type ReelState = {
+  from: number;
+  to: number;
+  flipping: boolean;
+};
 
 export function IntroCurtain() {
   const pathname = usePathname();
   const [phase, setPhase] = useState<"idle" | "counting" | "wiping" | "done">(
     "idle"
   );
-  const [steps, setSteps] = useState<number[]>([0, 24, 58, 86, 100]);
-  const [stepIdx, setStepIdx] = useState(0);
-  const progressValue = steps[stepIdx] ?? 100;
+  const [reel, setReel] = useState<ReelState>({
+    from: 0,
+    to: 0,
+    flipping: false,
+  });
+  const [progressValue, setProgressValue] = useState(0);
   const completedRef = useRef(false);
 
   useEffect(() => {
@@ -58,6 +71,7 @@ export function IntroCurtain() {
     let canceled = false;
     let introDoneDispatched = false;
     const timers: number[] = [];
+    const rafs: number[] = [];
 
     const emitIntroDoneOnce = () => {
       if (introDoneDispatched) return;
@@ -77,11 +91,29 @@ export function IntroCurtain() {
       if (canceled || completedRef.current) return;
       completedRef.current = true;
       for (const id of timers) window.clearTimeout(id);
+      for (const id of rafs) window.cancelAnimationFrame(id);
       window.__vmIntroDone = true;
       delete document.documentElement.dataset.intro;
       delete document.documentElement.dataset.introMounted;
       emitIntroDoneOnce();
       setPhase("done");
+    };
+
+    const triggerSlotStep = (fromVal: number, toVal: number) => {
+      if (canceled || completedRef.current) return;
+      setReel({ from: fromVal, to: toVal, flipping: false });
+      setProgressValue(toVal);
+
+      // Commit resting row state before engaging 1.25s dual-row slot flip
+      const r1 = window.requestAnimationFrame(() => {
+        if (canceled || completedRef.current) return;
+        const r2 = window.requestAnimationFrame(() => {
+          if (canceled || completedRef.current) return;
+          setReel({ from: fromVal, to: toVal, flipping: true });
+        });
+        rafs.push(r2);
+      });
+      rafs.push(r1);
     };
 
     const startWipe = () => {
@@ -93,17 +125,18 @@ export function IntroCurtain() {
         if (completedRef.current) return;
         delete document.documentElement.dataset.intro;
         emitIntroDoneOnce();
-      }, 720);
+      }, 780);
 
-      schedule(completeIntro, 1120);
+      schedule(completeIntro, 1280);
     };
 
-    const rafId = window.requestAnimationFrame(() => {
+    const initRaf = window.requestAnimationFrame(() => {
       if (canceled) return;
       document.documentElement.dataset.introMounted = "true";
-      setSteps(buildOrganicSteps());
+      const steps = buildOrganicSteps();
+      setReel({ from: steps[0], to: steps[0], flipping: false });
+      setProgressValue(steps[0]);
       setPhase("counting");
-      setStepIdx(0);
 
       const waitWithCap = (promise: Promise<unknown>, capMs: number) =>
         Promise.race([
@@ -138,27 +171,28 @@ export function IntroCurtain() {
         new Promise<void>((res) => schedule(res, ms));
 
       (async () => {
-        // ~2.2s smooth variable climb -> ~0.8s intentional hold at 100 -> ~1.1s wipe = ~4.1s total (D2)
-        await minStep(440);
+        // ~600ms beat at 0 -> 3x 1.35s smooth slot climbs -> 700ms hold at 100 -> 1.28s wipe
+        await minStep(600);
         if (canceled || completedRef.current) return;
-        setStepIdx(1);
+        triggerSlotStep(steps[0], steps[1]);
 
-        await Promise.all([minStep(620), waitFonts]);
+        await Promise.all([minStep(1350), waitFonts]);
         if (canceled || completedRef.current) return;
-        setStepIdx(2);
+        triggerSlotStep(steps[1], steps[2]);
 
-        await Promise.all([minStep(640), waitHeroImage()]);
+        await Promise.all([minStep(1350), waitHeroImage()]);
         if (canceled || completedRef.current) return;
-        setStepIdx(3);
+        triggerSlotStep(steps[2], steps[3]);
 
-        await minStep(500);
+        await minStep(1350);
         if (canceled || completedRef.current) return;
-        setStepIdx(4); // docked cleanly at 100
+        setReel({ from: steps[3], to: steps[3], flipping: false });
 
-        await minStep(800); // intentional pause at 100 before exit wipe
+        await minStep(700); // intentional pause at 100 before exit wipe
         startWipe();
       })();
     });
+    rafs.push(initRaf);
 
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
@@ -169,16 +203,19 @@ export function IntroCurtain() {
 
     return () => {
       canceled = true;
-      window.cancelAnimationFrame(rafId);
       for (const id of timers) window.clearTimeout(id);
+      for (const id of rafs) window.cancelAnimationFrame(id);
       window.removeEventListener("keydown", onKeyDown);
     };
   }, [pathname]);
 
   if (phase === "idle" || phase === "done") return null;
 
-  const digits = String(progressValue).padStart(2, "0");
   const progressFraction = progressValue / 100;
+  const remaining = 1 - progressFraction;
+  const fromDigits = splitThreeDigits(reel.from);
+  const toDigits = splitThreeDigits(reel.to);
+  const isFinalTarget = reel.to === 100;
 
   return (
     <div
@@ -203,7 +240,7 @@ export function IntroCurtain() {
             dispatchIntroDone();
             setPhase("done");
           }}
-          className="inline-flex min-h-[44px] min-w-[44px] items-center border border-white/25 px-4 py-2 font-mono text-[11px] uppercase tracking-[0.14em] text-white transition hover:border-white hover:bg-white hover:text-black cursor-pointer"
+          className="inline-flex min-h-[44px] min-w-[44px] items-center border border-white/20 px-4 py-2 font-mono text-[11px] uppercase tracking-[0.14em] text-white/70 transition hover:border-white hover:bg-white hover:text-black cursor-pointer"
         >
           Skip intro
         </button>
@@ -211,28 +248,48 @@ export function IntroCurtain() {
 
       <div className="intro-loader-progress">
         <div
-          className="intro-loader-progress-block"
+          className="intro-loader-progress-track"
           style={{
-            transform: `translate3d(0, calc(${-progressFraction} * (100vh - 168px - 1em)), 0)`,
+            transform: `translate3d(0, ${(remaining * 100).toFixed(4)}%, 0)`,
           }}
         >
-          <span
-            className="intro-loader-progress-value"
-            aria-hidden="true"
-            key={digits}
+          <div
+            className="intro-loader-progress-block"
+            style={{
+              transform: `translate3d(0, ${(-remaining * 100).toFixed(4)}%, 0)`,
+            }}
           >
-            {Array.from(digits).map((ch, idx) => (
-              <span
-                key={`${digits}-${idx}`}
-                className={`intro-loader-digit intro-loader-digit-${Math.min(
-                  idx,
-                  2
-                )}`}
-              >
-                {ch}
-              </span>
-            ))}
-          </span>
+            <div
+              className={`intro-loader-progress-value${
+                reel.flipping ? " is-flipping" : ""
+              }${isFinalTarget ? " is-final" : ""}`}
+              aria-hidden="true"
+            >
+              {fromDigits.map((ch, idx) => (
+                <span
+                  key={`from-${idx}`}
+                  className={`intro-loader-digit intro-loader-digit-${idx}`}
+                >
+                  {ch === " " ? "\u00A0" : ch}
+                </span>
+              ))}
+            </div>
+            <div
+              className={`intro-loader-progress-value${
+                reel.flipping ? " is-flipping" : ""
+              }${isFinalTarget ? " is-final" : ""}`}
+              aria-hidden="true"
+            >
+              {toDigits.map((ch, idx) => (
+                <span
+                  key={`to-${idx}`}
+                  className={`intro-loader-digit intro-loader-digit-${idx}`}
+                >
+                  {ch === " " ? "\u00A0" : ch}
+                </span>
+              ))}
+            </div>
+          </div>
         </div>
       </div>
     </div>

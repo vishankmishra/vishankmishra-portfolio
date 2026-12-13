@@ -46,7 +46,7 @@ export function SiteHeader({ showWriting }: SiteHeaderProps) {
     }
     const onDone = () => setIntroEntered(true);
     window.addEventListener("vm:intro-done", onDone, { once: true });
-    const t = window.setTimeout(onDone, 5200);
+    const t = window.setTimeout(onDone, 7800);
     return () => {
       window.removeEventListener("vm:intro-done", onDone);
       window.clearTimeout(t);

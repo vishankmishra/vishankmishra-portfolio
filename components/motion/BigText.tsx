@@ -61,7 +61,7 @@ export function BigText({
       };
 
       window.addEventListener("vm:intro-done", releaseFromIntro, { once: true });
-      const fallbackTimer = window.setTimeout(releaseFromIntro, 5200);
+      const fallbackTimer = window.setTimeout(releaseFromIntro, 7800);
 
       return () => {
         window.removeEventListener("vm:intro-done", releaseFromIntro);

@@ -44,7 +44,7 @@ export function Reveal({
         el.setAttribute("data-state", "visible");
       };
       window.addEventListener("vm:intro-done", release, { once: true });
-      const fallback = window.setTimeout(release, 5200);
+      const fallback = window.setTimeout(release, 7800);
       return () => {
         window.removeEventListener("vm:intro-done", release);
         window.clearTimeout(fallback);

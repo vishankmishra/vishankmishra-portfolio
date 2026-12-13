@@ -159,7 +159,7 @@ export function AnimatedLines({
         }
       };
       window.addEventListener("vm:intro-done", releaseFromIntro, { once: true });
-      const introFallback = window.setTimeout(releaseFromIntro, 5200);
+      const introFallback = window.setTimeout(releaseFromIntro, 7800);
       return () => {
         canceled = true;
         resizeObserver?.disconnect();
