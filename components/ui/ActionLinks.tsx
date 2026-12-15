@@ -6,6 +6,7 @@ import { TransitionLink } from "@/components/navigation/TransitionLink";
 
 type BigActionBaseProps = {
   lines: string[];
+  srTitle?: string;
   inverse?: boolean;
   passive?: boolean;
   areaCursor?: string;
@@ -18,6 +19,7 @@ export type BigActionButtonProps = BigActionBaseProps &
 
 export function BigActionButton({
   lines,
+  srTitle,
   inverse = false,
   passive = false,
   areaCursor,
@@ -35,9 +37,11 @@ export function BigActionButton({
       } ${className}`}
       {...rest}
     >
+      {srTitle ? <span className="sr-only">{srTitle}</span> : null}
       {lines.map((line, idx) => (
         <span
           key={`${idx}-${line}`}
+          aria-hidden={srTitle ? true : undefined}
           className={`big-action-line ${lineClassName}`}
         >
           {line}
@@ -56,6 +60,7 @@ export type BigActionLinkProps = BigActionBaseProps & {
 export function BigActionLink({
   href,
   lines,
+  srTitle,
   inverse = false,
   passive = false,
   external = false,
@@ -69,11 +74,20 @@ export function BigActionLink({
     passive ? "big-action-passive" : ""
   } ${className}`;
 
-  const content = lines.map((line, idx) => (
-    <span key={`${idx}-${line}`} className={`big-action-line ${lineClassName}`}>
-      {line}
-    </span>
-  ));
+  const content = (
+    <>
+      {srTitle ? <span className="sr-only">{srTitle}</span> : null}
+      {lines.map((line, idx) => (
+        <span
+          key={`${idx}-${line}`}
+          aria-hidden={srTitle ? true : undefined}
+          className={`big-action-line ${lineClassName}`}
+        >
+          {line}
+        </span>
+      ))}
+    </>
+  );
 
   if (external || !href.startsWith("/") || href.startsWith("//")) {
     return (

@@ -24,6 +24,8 @@ export type ProjectContent = {
   number: string;
   title: string;
   shortTitle?: string;
+  homeDisplayLines?: [string, string];
+  homeSummary?: string;
   subtitle: string;
   summary: string;
   category: "professional" | "academic" | "independent";

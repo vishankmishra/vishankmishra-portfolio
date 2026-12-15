@@ -28,6 +28,7 @@ export function AreaCursor() {
   const { subscribe } = useSmoothScroll();
   const rootRef = useRef<HTMLDivElement>(null);
   const [label, setLabel] = useState<string | null>(null);
+  const [renderPos, setRenderPos] = useState<{ x: number; y: number } | null>(null);
   const [dragging, setDragging] = useState(false);
   const [clicked, setClicked] = useState(false);
   const [fading, setFading] = useState(false);
@@ -47,11 +48,36 @@ export function AreaCursor() {
 
     if (!desktopFineQuery.matches || reducedQuery.matches) return;
 
+    const isValidPointer = (
+      p: { x: number; y: number } | null
+    ): p is { x: number; y: number } =>
+      Boolean(
+        p &&
+          Number.isFinite(p.x) &&
+          Number.isFinite(p.y) &&
+          p.x > 0 &&
+          p.y > 0 &&
+          p.x < window.innerWidth &&
+          p.y < window.innerHeight
+      );
+
+    const clearImmediate = () => {
+      window.clearTimeout(fadeTimerRef.current);
+      activeLabelRef.current = null;
+      fadingRef.current = false;
+      setFading(false);
+      setDragging(false);
+      setLabel(null);
+    };
+
     const showLabel = (next: string) => {
+      const p = lastPointerRef.current;
+      if (!isValidPointer(p)) return;
       if (activeLabelRef.current === next && !fadingRef.current) return;
       window.clearTimeout(fadeTimerRef.current);
       fadingRef.current = false;
       activeLabelRef.current = next;
+      setRenderPos(p);
       setFading(false);
       setLabel(next);
     };
@@ -70,14 +96,18 @@ export function AreaCursor() {
       }, 460);
     };
 
-    const evaluateTargetAt = (x: number, y: number) => {
-      if (x < 0 || y < 0 || x > window.innerWidth || y > window.innerHeight) {
+    const evaluateTargetAt = (x: number, y: number, immediateClear = false) => {
+      const p = { x, y };
+      if (!isValidPointer(p)) {
+        clearImmediate();
         return;
       }
       const hit = document.elementFromPoint(x, y);
       const next = resolveCursorLabel(hit);
       if (next) {
         showLabel(next);
+      } else if (immediateClear) {
+        clearImmediate();
       } else {
         hideWithFade();
       }
@@ -86,7 +116,15 @@ export function AreaCursor() {
     const onMouseMove = (event: MouseEvent) => {
       const x = event.clientX;
       const y = event.clientY;
-      lastPointerRef.current = { x, y };
+      const p = { x, y };
+      if (!isValidPointer(p)) {
+        lastPointerRef.current = null;
+        setRenderPos(null);
+        clearImmediate();
+        return;
+      }
+
+      lastPointerRef.current = p;
 
       if (rootRef.current) {
         rootRef.current.style.transform = `translate3d(${x}px, ${y}px, 0)`;
@@ -101,11 +139,9 @@ export function AreaCursor() {
     };
 
     const onMouseDown = () => {
-      if (!lastPointerRef.current) return;
-      const hit = document.elementFromPoint(
-        lastPointerRef.current.x,
-        lastPointerRef.current.y
-      );
+      const p = lastPointerRef.current;
+      if (!isValidPointer(p)) return;
+      const hit = document.elementFromPoint(p.x, p.y);
       if (resolveCursorLabel(hit)) {
         setDragging(true);
       }
@@ -113,11 +149,9 @@ export function AreaCursor() {
 
     const onMouseUp = () => {
       setDragging(false);
-      if (!lastPointerRef.current) return;
-      const hit = document.elementFromPoint(
-        lastPointerRef.current.x,
-        lastPointerRef.current.y
-      );
+      const p = lastPointerRef.current;
+      if (!isValidPointer(p)) return;
+      const hit = document.elementFromPoint(p.x, p.y);
       if (resolveCursorLabel(hit)) {
         setClicked(true);
         window.clearTimeout(clickTimerRef.current);
@@ -127,7 +161,8 @@ export function AreaCursor() {
 
     const onDocLeave = () => {
       lastPointerRef.current = null;
-      hideWithFade();
+      setRenderPos(null);
+      clearImmediate();
     };
 
     const onLabelEvent = (event: Event) => {
@@ -139,8 +174,11 @@ export function AreaCursor() {
 
     const onScrollSync = () => {
       const p = lastPointerRef.current;
-      if (!p) return;
-      evaluateTargetAt(p.x, p.y);
+      if (!isValidPointer(p)) {
+        clearImmediate();
+        return;
+      }
+      evaluateTargetAt(p.x, p.y, true);
     };
 
     const unsubLenis = subscribe(onScrollSync);
@@ -148,8 +186,9 @@ export function AreaCursor() {
     window.addEventListener("mousedown", onMouseDown, { passive: true });
     window.addEventListener("mouseup", onMouseUp, { passive: true });
     window.addEventListener("scroll", onScrollSync, { passive: true });
+    window.addEventListener("blur", onDocLeave);
     window.addEventListener("vm:cursor-label", onLabelEvent);
-    window.addEventListener("vm:wipe-start", hideWithFade);
+    window.addEventListener("vm:wipe-start", onDocLeave);
     document.addEventListener("mouseleave", onDocLeave);
 
     return () => {
@@ -160,8 +199,9 @@ export function AreaCursor() {
       window.removeEventListener("mousedown", onMouseDown);
       window.removeEventListener("mouseup", onMouseUp);
       window.removeEventListener("scroll", onScrollSync);
+      window.removeEventListener("blur", onDocLeave);
       window.removeEventListener("vm:cursor-label", onLabelEvent);
-      window.removeEventListener("vm:wipe-start", hideWithFade);
+      window.removeEventListener("vm:wipe-start", onDocLeave);
       document.removeEventListener("mouseleave", onDocLeave);
     };
   }, [subscribe]);
@@ -169,6 +209,7 @@ export function AreaCursor() {
   useLayoutEffect(() => {
     if (!label || !rootRef.current || !lastPointerRef.current) return;
     const { x, y } = lastPointerRef.current;
+    if (x <= 0 || y <= 0) return;
     rootRef.current.style.transform = `translate3d(${x}px, ${y}px, 0)`;
   }, [label]);
 
@@ -176,31 +217,35 @@ export function AreaCursor() {
     if (typeof window === "undefined" || !lastPointerRef.current) return;
     const rafId = window.requestAnimationFrame(() => {
       const p = lastPointerRef.current;
-      if (!p) return;
+      if (!p || p.x <= 0 || p.y <= 0) {
+        setLabel(null);
+        return;
+      }
       const hit = document.elementFromPoint(p.x, p.y);
       const next = resolveCursorLabel(hit);
       if (!next && activeLabelRef.current) {
-        fadingRef.current = true;
-        setFading(true);
         window.clearTimeout(fadeTimerRef.current);
-        fadeTimerRef.current = window.setTimeout(() => {
-          activeLabelRef.current = null;
-          fadingRef.current = false;
-          setLabel(null);
-          setFading(false);
-          setDragging(false);
-        }, 280);
+        activeLabelRef.current = null;
+        fadingRef.current = false;
+        setLabel(null);
+        setFading(false);
+        setDragging(false);
       }
     });
     return () => window.cancelAnimationFrame(rafId);
   }, [pathname]);
 
-  if (!label) return null;
+  if (!label || !renderPos || renderPos.x <= 0 || renderPos.y <= 0) {
+    return null;
+  }
 
   return (
     <div
       ref={rootRef}
       aria-hidden="true"
+      style={{
+        transform: `translate3d(${renderPos.x}px, ${renderPos.y}px, 0)`,
+      }}
       className={`area-cursor ${dragging ? "area-cursor-dragging" : ""} ${
         clicked ? "area-cursor-clicked" : ""
       } ${fading ? "area-cursor-fading" : ""}`}

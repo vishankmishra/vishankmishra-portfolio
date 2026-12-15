@@ -4,14 +4,12 @@ import { AnimatedLines } from "@/components/motion/AnimatedLines";
 import { BigText } from "@/components/motion/BigText";
 import { Reveal } from "@/components/motion/Reveal";
 import { RevealMedia } from "@/components/motion/RevealMedia";
-import { MagiQPlate } from "@/components/project/MagiQPlate";
 import { BigActionLink, UnderlinedLink } from "@/components/ui/ActionLinks";
 import { PROFILE } from "@/data/profile";
 import { PROJECTS } from "@/data/projects";
 import Link from "next/link";
 
 export default function HomePage() {
-  const [magiq, scryptsync, sansthaein] = PROJECTS;
 
   return (
     <div className="pb-4">
@@ -113,196 +111,105 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 02/ Recent Projects — Vertical Alternating Editorial Sequence */}
-      <section
-        aria-label="Recent projects"
-        className="py-[var(--section-vertical-padding)]"
-      >
+      {/* 02/ Recent Projects (HomeProjects & Projects reference grid) */}
+      <section aria-label="Recent projects" className="home-projects-section">
         <div className="editorial-container">
-          <div className="editorial-grid items-baseline gap-y-4">
-            <div className="col-span-4 lg:col-span-2">
+          <div className="home-projects-grid">
+            <div className="home-projects-index">
               <Reveal>
-                <p className="font-mono text-[12px] uppercase tracking-[0.14em] text-[var(--muted)]">
-                  02/
-                </p>
+                <h4>02/</h4>
               </Reveal>
             </div>
-            <div className="col-span-6 lg:col-start-3 lg:col-span-8">
-              <Reveal>
-                <p className="font-mono text-[12px] uppercase tracking-[0.14em] text-[var(--muted)]">
-                  Recent Projects ({String(PROJECTS.length).padStart(2, "0")})
-                </p>
-              </Reveal>
+            <div className="home-projects-title-two">
+              <AnimatedLines as="h4" text="Recent projects" />
             </div>
-          </div>
+            <div className="home-projects-title-three">
+              <AnimatedLines as="h4" text="Product engineering" />
+            </div>
 
-          <div className="mt-10 space-y-6 lg:mt-14 lg:space-y-8">
-            {/* Project 1: MagiQ AI */}
-            <article className="py-12 lg:py-20">
-              <div className="editorial-grid items-center gap-y-8">
-                <div className="col-span-6 flex flex-col justify-between lg:col-span-6 lg:pr-8">
-                  <BigActionLink
-                    href={`/work/${magiq.slug}`}
-                    scroll={false}
-                    areaCursor="See more"
-                    lines={["MAGIQ AI"]}
-                    className="section-display-title text-[var(--ink)]"
-                  />
+            {PROJECTS.map((project) => {
+              const displayLines = project.homeDisplayLines ?? [
+                project.title.toUpperCase(),
+              ];
+              const isMagiq = project.slug === "magiq-ai";
+              const isScrypt = project.slug === "live-code-interviewer";
+              const coverSrc = isScrypt
+                ? project.heroAsset?.src ??
+                  "/assets/live-code-interviewer/SCRYPTSYNC_TEAM_POSTER_PRESENTATION_2025-04.png"
+                : "/assets/sansthaein-samvidhan/SIH2024_TEAM_BANNER_GRANDFINALE_2024-12.jpg";
+              const coverAlt = isScrypt
+                ? project.heroAsset?.alt ??
+                  "ScryptSync engineering presentation poster"
+                : project.secondaryAsset?.alt ??
+                  "Team Byte_Benders beside their Smart India Hackathon 2024 Grand Finale banner";
 
-                  <AnimatedLines
-                    as="p"
-                    text={magiq.summary}
-                    noTextTransform
-                    className="mt-8 max-w-lg text-[length:var(--paragraph-text)] leading-[1.35] text-[var(--ink-soft)] lg:mt-12"
-                  />
-                </div>
+              return (
+                <article key={project.slug} className="home-projects-row">
+                  <div className="home-project-details">
+                    <h2 className="home-project-heading">
+                      <BigActionLink
+                        href={`/work/${project.slug}`}
+                        scroll={false}
+                        areaCursor="See more"
+                        srTitle={project.title}
+                        lines={displayLines}
+                        className="home-project-title"
+                      />
+                    </h2>
 
-                <div className="col-span-6 lg:col-start-7 lg:col-span-6">
-                  <Link
-                    href={`/work/${magiq.slug}`}
-                    scroll={false}
-                    data-area-cursor="See more"
-                    aria-label="Open MagiQ AI interactive case study"
-                    className="group relative block text-inherit no-underline"
-                  >
-                    <div
-                      style={{ backgroundColor: magiq.surfaceColor }}
-                      className="project-cover-surface aspect-[16/10] w-full"
-                    >
-                      <RevealMedia parallax={false} className="h-full w-full">
-                        <MagiQPlate />
-                      </RevealMedia>
+                    <div className="home-project-short-description">
+                      <AnimatedLines
+                        as="p"
+                        text={project.homeSummary ?? project.summary}
+                      />
                     </div>
-                    <span className="mobile-see-more-badge" aria-hidden="true">
-                      See more
-                    </span>
-                  </Link>
-                </div>
-              </div>
-            </article>
+                  </div>
 
-            {/* Project 2: ScryptSync */}
-            <article className="py-12 lg:py-20">
-              <div className="editorial-grid items-center gap-y-8">
-                <div className="col-span-6 flex flex-col justify-between lg:col-span-6 lg:pr-8">
-                  <BigActionLink
-                    href={`/work/${scryptsync.slug}`}
-                    scroll={false}
-                    areaCursor="See more"
-                    lines={["SCRYPTSYNC"]}
-                    className="section-display-title text-[var(--ink)]"
-                  />
-
-                  <AnimatedLines
-                    as="p"
-                    text={scryptsync.summary}
-                    noTextTransform
-                    className="mt-8 max-w-lg text-[length:var(--paragraph-text)] leading-[1.35] text-[var(--ink-soft)] lg:mt-12"
-                  />
-                </div>
-
-                <div className="col-span-6 lg:col-start-7 lg:col-span-6">
-                  <Link
-                    href={`/work/${scryptsync.slug}`}
-                    scroll={false}
-                    data-area-cursor="See more"
-                    aria-label="Open ScryptSync case study"
-                    className="group relative block text-inherit no-underline"
-                  >
-                    <div
-                      style={{ backgroundColor: scryptsync.surfaceColor }}
-                      className="project-cover-surface flex aspect-[4/3] w-full items-center justify-center p-4 sm:p-6 lg:p-8"
+                  <div className="home-project-cover">
+                    <Link
+                      href={`/work/${project.slug}`}
+                      scroll={false}
+                      data-area-cursor="See more"
+                      aria-label={`Open ${project.title} case study`}
+                      className="home-project-cover-link"
                     >
-                      <RevealMedia parallax={false} className="h-full w-full">
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img
-                          src={
-                            scryptsync.heroAsset?.src ??
-                            "/assets/live-code-interviewer/SCRYPTSYNC_TEAM_POSTER_PRESENTATION_2025-04.png"
-                          }
-                          alt={
-                            scryptsync.heroAsset?.alt ??
-                            "ScryptSync engineering presentation poster"
-                          }
-                          width={2048}
-                          height={1535}
-                          loading="lazy"
-                          decoding="async"
-                          className="h-full w-full object-contain"
-                        />
-                      </RevealMedia>
-                    </div>
-                    <span className="mobile-see-more-badge" aria-hidden="true">
-                      See more
-                    </span>
-                  </Link>
-                </div>
-              </div>
-            </article>
-
-            {/* Project 3: Sansthaein & Samvidhan */}
-            <article className="py-12 lg:py-20">
-              <div className="editorial-grid items-center gap-y-8">
-                <div className="col-span-6 flex flex-col justify-between lg:col-span-6 lg:pr-8">
-                  <BigActionLink
-                    href={`/work/${sansthaein.slug}`}
-                    scroll={false}
-                    areaCursor="See more"
-                    lines={["SANSTHAEIN", "& SAMVIDHAN"]}
-                    className="section-display-title text-[var(--ink)]"
-                  />
-
-                  <AnimatedLines
-                    as="p"
-                    text={sansthaein.summary}
-                    noTextTransform
-                    className="mt-8 max-w-lg text-[length:var(--paragraph-text)] leading-[1.35] text-[var(--ink-soft)] lg:mt-12"
-                  />
-                </div>
-
-                <div className="col-span-6 lg:col-start-7 lg:col-span-6">
-                  <Link
-                    href={`/work/${sansthaein.slug}`}
-                    scroll={false}
-                    data-area-cursor="See more"
-                    aria-label="Open Sansthaein and Samvidhan case study"
-                    className="group relative block text-inherit no-underline"
-                  >
-                    <div
-                      style={{ backgroundColor: sansthaein.surfaceColor }}
-                      className="project-cover-surface aspect-[3/4] w-full max-h-[680px]"
-                    >
-                      <RevealMedia parallax className="h-full w-full">
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img
-                          src="/assets/sansthaein-samvidhan/SIH2024_TEAM_BANNER_GRANDFINALE_2024-12.jpg"
-                          alt={
-                            sansthaein.secondaryAsset?.alt ??
-                            "Team Byte_Benders beside their Smart India Hackathon 2024 Grand Finale banner"
-                          }
-                          width={1536}
-                          height={2048}
-                          loading="lazy"
-                          decoding="async"
-                          className="h-full w-full object-cover object-top"
-                        />
-                      </RevealMedia>
-                    </div>
-                    <span className="mobile-see-more-badge" aria-hidden="true">
-                      See more
-                    </span>
-                  </Link>
-                </div>
-              </div>
-            </article>
-          </div>
-
-          <div className="pt-10 lg:pt-14">
-            <BigActionLink
-              href="/work"
-              lines={[`See all projects (${PROJECTS.length})`]}
-              className="text-[clamp(28px,3.2vw,48px)] tracking-[-0.02em] text-[var(--ink)]"
-            />
+                      <div className="home-project-cover-container">
+                        <RevealMedia parallax className="home-project-cover-reveal">
+                          {isMagiq ? (
+                            <div
+                              role="img"
+                              aria-label="MagiQ AI minimalist editorial architectural frame"
+                              className="home-project-cover-media home-project-magiq-frame"
+                            />
+                          ) : (
+                            /* eslint-disable-next-line @next/next/no-img-element */
+                            <img
+                              src={coverSrc}
+                              alt={coverAlt}
+                              width={isScrypt ? 2048 : 1536}
+                              height={isScrypt ? 1535 : 2048}
+                              loading="lazy"
+                              decoding="async"
+                              className={`home-project-cover-media object-cover ${
+                                isScrypt
+                                  ? "object-[48%_28%]"
+                                  : "object-[50%_20%]"
+                              }`}
+                            />
+                          )}
+                        </RevealMedia>
+                      </div>
+                      <span
+                        className="mobile-see-more-badge"
+                        aria-hidden="true"
+                      >
+                        <span>See more</span>
+                      </span>
+                    </Link>
+                  </div>
+                </article>
+              );
+            })}
           </div>
         </div>
       </section>

@@ -5,6 +5,9 @@ export const PROJECTS: ProjectContent[] = [
     slug: "magiq-ai",
     number: "01",
     title: "MagiQ AI",
+    homeDisplayLines: ["MAGIQ", "AI"],
+    homeSummary:
+      "B2B sales-intelligence workspace spanning React workflows and Elasticsearch.",
     subtitle: "B2B AI Sales-Intelligence SaaS Platform",
     summary:
       "Founding-stage engineering across customer-facing React workflows, internal admin and growth dashboards, email verification tooling, and Elasticsearch contacts discovery.",
@@ -124,6 +127,9 @@ export const PROJECTS: ProjectContent[] = [
     number: "02",
     title: "ScryptSync",
     shortTitle: "ScryptSync",
+    homeDisplayLines: ["SCRYPT", "SYNC"],
+    homeSummary:
+      "Collaborative coding interviews with synced editing and live execution.",
     subtitle: "Real-Time Collaborative Technical Interview Platform",
     summary:
       "Academic final-year collaborative platform pairing synchronized browser editing, sandboxed multi-language execution, and session persistence.",
@@ -222,6 +228,9 @@ export const PROJECTS: ProjectContent[] = [
     slug: "sansthaein-samvidhan",
     number: "03",
     title: "Sansthaein & Samvidhan",
+    homeDisplayLines: ["SANSTH", "AEIN"],
+    homeSummary:
+      "Constitutional literacy RPG led for the SIH 2024 national finale.",
     subtitle: "Educational RPG for Constitutional Literacy — SIH 2024 Grand Finale",
     summary:
       "Educational role-playing game built as Team Lead of Team Byte_Benders for Smart India Hackathon 2024 (SIH1699, Ministry of Law & Justice).",
