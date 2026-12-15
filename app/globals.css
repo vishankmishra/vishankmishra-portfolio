@@ -1219,6 +1219,109 @@ html[data-intro="pending"][data-intro-mounted="true"] body::before {
   }
 }
 
+/* Home 01/ Introduction (HomeProfile reference grid & typography) */
+.home-profile-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  column-gap: 10px;
+  padding: var(--section-vertical-padding) 0;
+}
+
+.home-profile-index {
+  grid-column: 1 / 7;
+}
+
+.home-profile-index h4 {
+  margin: 0;
+  font-size: var(--title-4);
+  font-weight: 500;
+  line-height: 1.18;
+  color: var(--black);
+}
+
+.home-profile-bio {
+  grid-column: 1 / 7;
+  margin: 25px 0 45px;
+}
+
+.home-profile-bio-text {
+  font-size: var(--lg-paragraph-text);
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--black);
+}
+
+.home-profile-bio-personal {
+  margin-top: 1.2em;
+}
+
+.home-profile-advantage-title {
+  grid-column: 1 / 7;
+  max-width: 230px;
+  margin-bottom: 35px;
+}
+
+.home-profile-advantage-title h4 {
+  margin: 0;
+  font-size: var(--title-4);
+  font-weight: 500;
+  line-height: 1.32;
+  color: var(--black);
+}
+
+.home-profile-advantage {
+  grid-column: 1 / 7;
+  margin-bottom: 45px;
+}
+
+.home-profile-advantage p {
+  margin: 0;
+  font-size: var(--paragraph-text);
+  line-height: 1.32;
+  color: var(--black);
+}
+
+.home-profile-advantage p + p {
+  margin-top: 1.32em;
+}
+
+.home-profile-about-link {
+  grid-column: 1 / 7;
+}
+
+@media screen and (min-width: 992px) {
+  .home-profile-grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 25px;
+  }
+
+  .home-profile-index {
+    grid-column: 1 / 4;
+  }
+
+  .home-profile-bio {
+    grid-column: 4 / 13;
+    margin: 0 0 135px;
+    padding-right: calc(11.1111% - 22.2222px);
+  }
+
+  .home-profile-advantage-title {
+    grid-column: 4 / 7;
+    max-width: 280px;
+    margin-bottom: 0;
+    padding-right: calc(16.6667% - 8.33333px);
+  }
+
+  .home-profile-advantage {
+    grid-column: 7 / 11;
+    margin-bottom: 65px;
+  }
+
+  .home-profile-about-link {
+    grid-column: 7 / 11;
+  }
+}
+
 /* Header clearance without extra cream strip above dark canonical headers (T2 fixed) */
 .page-hero-pad {
   padding-top: 84px;

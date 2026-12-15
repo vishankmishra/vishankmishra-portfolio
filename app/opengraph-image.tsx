@@ -1,7 +1,7 @@
+import { PROFILE } from "@/data/profile";
+import { ImageResponse } from "next/og";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
-import { ImageResponse } from "next/og";
-import { PROFILE } from "@/data/profile";
 
 export const runtime = "nodejs";
 export const alt = `${PROFILE.name} — ${PROFILE.role}`;
@@ -62,7 +62,7 @@ export default async function OpenGraphImage() {
               color: "#090909",
             }}
           >
-            <span>FULL-STACK</span>
+            <span>FULL STACK</span>
             <span>ENGINEER.</span>
           </div>
 

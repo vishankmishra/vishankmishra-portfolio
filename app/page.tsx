@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { BeyondEngineeringSection } from "@/components/home/BeyondEngineeringSection";
 import { DraggableMaskCover } from "@/components/home/DraggableMaskCover";
 import { AnimatedLines } from "@/components/motion/AnimatedLines";
@@ -9,6 +8,7 @@ import { MagiQPlate } from "@/components/project/MagiQPlate";
 import { BigActionLink, UnderlinedLink } from "@/components/ui/ActionLinks";
 import { PROFILE } from "@/data/profile";
 import { PROJECTS } from "@/data/projects";
+import Link from "next/link";
 
 export default function HomePage() {
   const [magiq, scryptsync, sansthaein] = PROJECTS;
@@ -22,7 +22,7 @@ export default function HomePage() {
             <div className="home-hero-title">
               <BigText
                 as="h1"
-                lines={["FULL-STACK", "ENGINEER."]}
+                lines={["FULL STACK", "ENGINEER"]}
                 trigger="mount"
                 waitForIntro
                 className="hero-display-title text-[var(--ink)]"
@@ -66,52 +66,48 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 01/ Personal Introduction (Immediately After Hero) */}
-      <section
-        aria-label="Introduction"
-        className="py-[var(--section-vertical-padding)]"
-      >
+      {/* 01/ Personal Introduction (HomeProfile Reference Grid) */}
+      <section aria-label="Introduction">
         <div className="editorial-container">
-          <div className="editorial-grid gap-y-8">
-            <div className="col-span-6 lg:col-span-2">
+          <div className="home-profile-grid">
+            <div className="home-profile-index">
               <Reveal>
-                <p className="font-mono text-[12px] uppercase tracking-[0.14em] text-[var(--muted)]">
-                  01/
-                </p>
+                <h4>01/</h4>
               </Reveal>
             </div>
 
-            <div className="col-span-6 lg:col-start-3 lg:col-span-10">
+            <div className="home-profile-bio">
               <AnimatedLines
-                as="h2"
+                as="p"
                 text={PROFILE.homeIntroStatement}
-                noTextTransform
-                className="text-[length:var(--lg-description-text)] leading-[1.12] tracking-[-0.02em] text-[var(--ink)]"
+                className="home-profile-bio-text"
               />
+              <AnimatedLines
+                as="p"
+                text={PROFILE.homeIntroPersonal}
+                className="home-profile-bio-text home-profile-bio-personal"
+              />
+            </div>
 
-              <div className="editorial-grid mt-12 gap-y-8 lg:mt-16">
-                <div className="col-span-6 lg:col-span-5">
-                  <Reveal>
-                    <p className="text-[length:var(--paragraph-text)] leading-[1.35] text-[var(--ink-soft)]">
-                      {PROFILE.homeIntroColumns[0]}
-                    </p>
-                  </Reveal>
-                </div>
+            <div className="home-profile-advantage-title">
+              <Reveal>
+                <h4>{PROFILE.homeIntroAdvantageTitle}</h4>
+              </Reveal>
+            </div>
 
-                <div className="col-span-6 lg:col-start-7 lg:col-span-5">
-                  <Reveal delayMs={90}>
-                    <p className="text-[length:var(--paragraph-text)] leading-[1.35] text-[var(--ink-soft)]">
-                      {PROFILE.homeIntroColumns[1]}
-                    </p>
-                  </Reveal>
+            <div className="home-profile-advantage">
+              <Reveal>
+                <p>{PROFILE.homeIntroColumns[0]}</p>
+                <p>{PROFILE.homeIntroColumns[1]}</p>
+              </Reveal>
+            </div>
 
-                  <div className="mt-8">
-                    <UnderlinedLink href="/about" className="text-[20px]">
-                      More about me and capabilities
-                    </UnderlinedLink>
-                  </div>
-                </div>
-              </div>
+            <div className="home-profile-about-link">
+              <Reveal>
+                <UnderlinedLink href="/about">
+                  More about me and capabilities
+                </UnderlinedLink>
+              </Reveal>
             </div>
           </div>
         </div>

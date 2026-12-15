@@ -32,7 +32,7 @@ export default function AboutPage() {
           <div className="pt-4 lg:pt-2">
             <BigText
               as="h1"
-              lines={["FULL-STACK", "ENGINEER", "IN MUMBAI."]}
+              lines={["FULLSTACK", "ENGINEER", "IN MUMBAI."]}
               trigger="mount"
               className="hero-display-title text-[var(--ink)]"
             />

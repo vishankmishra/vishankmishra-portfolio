@@ -3,7 +3,7 @@ export const PROFILE = {
   role: "Full-Stack Software Engineer",
   headerRoleLines: ["Currently Founding", "Engineer at MagiQ AI"] as const,
   headerLocationLines: ["Based in Mumbai", "India"] as const,
-  headline: "FULL-STACK ENGINEER.",
+  headline: "FULL STACK ENGINEER.",
   subheadline: "I build end-to-end web products, from interface to backend.",
   stackSummary: "React · TypeScript · Next.js · Node.js · Python · B2B SaaS",
   location: "Mumbai, India",
@@ -16,10 +16,16 @@ export const PROFILE = {
     height: 1448,
   },
   homeIntroStatement:
-    "I build full-stack web products with equal care for crisp interfaces, reliable backend contracts, and the real user workflow holding them together.",
+    // "Passionate about web engineering. I love working at the intersection of sharp interfaces and reliable backend systems. I build products that feel effortless to use.",
+    "Passionate about web and product engineering. I bring together thoughtful interface design, reliable backend systems, and product thinking to build experiences that feel effortless to use.",
+  // homeIntroPersonal:
+  //   "When I'm not building or exploring new technology, I'm probably reading philosophy, studying art, or outside touching grass.",
+      homeIntroPersonal:
+      "Beyond tech, I enjoy exploring philosophy, appreciating art, exchanging ideas with friends, and wandering outdoors.",
+  homeIntroAdvantageTitle: "A blend of product UX and full-stack systems.",
   homeIntroColumns: [
-    "Over the past year in an early-stage B2B SaaS team, I have moved fluidly between frontend architecture, internal operational dashboards, data ingestion services, and product UX.",
-    "Outside daily implementation, I explore technology as a wider human frontier alongside philosophy and art—looking closely at how clarity, structure, and taste shape software people actually enjoy using.",
+    "Working in an early-stage B2B SaaS team, I move fluidly across React interfaces, internal operational dashboards, Node.js APIs, and data pipelines, owning features end to end from product intent to production.",
+    "With a focus on both interface craft and backend reliability, I turn complex product workflows into fast, clear, and dependable web software.",
   ] as const,
   aboutLead:
     "I'm a full-stack engineer based in Mumbai who enjoys working closely with both the product problem and the engineering systems beneath it.",
