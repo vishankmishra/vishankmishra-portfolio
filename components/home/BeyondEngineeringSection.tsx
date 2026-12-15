@@ -11,7 +11,7 @@ export function BeyondEngineeringSection() {
   return (
     <section
       aria-label="Beyond engineering and personal curiosity"
-      className="border-t border-[var(--rule)] py-[var(--section-vertical-padding)]"
+      className="py-[var(--section-vertical-padding)]"
     >
       <div className="editorial-container">
         <div className="editorial-grid items-start gap-y-10">

@@ -39,6 +39,7 @@ export function MobileMenu({ showWriting }: MobileMenuProps) {
       setOpen(false);
       start();
       if (restoreFocus) {
+        triggerRef.current?.focus();
         window.requestAnimationFrame(() => {
           triggerRef.current?.focus();
         });
@@ -50,13 +51,11 @@ export function MobileMenu({ showWriting }: MobileMenuProps) {
   const openMenu = useCallback(() => {
     setOpen(true);
     stop();
-    window.requestAnimationFrame(() => {
-      closeBtnRef.current?.focus();
-    });
   }, [stop]);
 
   useEffect(() => {
     if (!open) return;
+    closeBtnRef.current?.focus();
 
     const prevHtmlOverflow = document.documentElement.style.overflow;
     document.documentElement.style.overflow = "hidden";
@@ -139,8 +138,8 @@ export function MobileMenu({ showWriting }: MobileMenuProps) {
                 </button>
               </div>
 
-              <nav aria-label="Mobile navigation" className="my-auto py-8">
-                <ul className="m-0 flex list-none flex-col gap-4 p-0">
+              <nav aria-label="Mobile navigation" className="mt-auto pb-8">
+                <ul className="m-0 flex list-none flex-col gap-2 p-0">
                   {navItems.map((item) => {
                     const isActive =
                       item.href === "/"
@@ -163,10 +162,16 @@ export function MobileMenu({ showWriting }: MobileMenuProps) {
                 </ul>
               </nav>
 
-              <div className="space-y-2 border-t border-white/25 pt-5 text-[15px] leading-[1.35] text-white/90">
-                <p className="m-0">{PROFILE.headerRoleLines.join(" ")}</p>
-                <p className="m-0 text-white/75">
-                  {PROFILE.headerLocationLines.join(", ")}
+              <div className="space-y-4 pb-2 text-[20px] leading-[1.22] text-white">
+                <p className="m-0">
+                  {PROFILE.headerRoleLines[0]}{" "}
+                  <br />
+                  {PROFILE.headerRoleLines[1]}
+                </p>
+                <p className="m-0">
+                  {PROFILE.headerLocationLines[0]}{" "}
+                  <br />
+                  {PROFILE.headerLocationLines[1]}
                 </p>
               </div>
             </div>

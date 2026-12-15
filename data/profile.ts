@@ -1,11 +1,10 @@
 export const PROFILE = {
   name: "Vishank Mishra",
   role: "Full-Stack Software Engineer",
-  headerRoleLines: ["Founding-Stage Engineer", "at MagiQ AI"] as const,
+  headerRoleLines: ["Currently Founding", "Engineer at MagiQ AI"] as const,
   headerLocationLines: ["Based in Mumbai", "India"] as const,
   headline: "FULL-STACK ENGINEER.",
-  subheadline:
-    "I build web products across the interface, the systems behind it, and the decisions that make the product useful.",
+  subheadline: "I build end-to-end web products, from interface to backend.",
   stackSummary: "React · TypeScript · Next.js · Node.js · Python · B2B SaaS",
   location: "Mumbai, India",
   email: "iamvishankmishra@gmail.com",

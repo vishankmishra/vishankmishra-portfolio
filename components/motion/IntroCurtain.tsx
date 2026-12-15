@@ -132,7 +132,6 @@ export function IntroCurtain() {
 
     const initRaf = window.requestAnimationFrame(() => {
       if (canceled) return;
-      document.documentElement.dataset.introMounted = "true";
       const steps = buildOrganicSteps();
       setReel({ from: steps[0], to: steps[0], flipping: false });
       setProgressValue(steps[0]);
@@ -208,6 +207,12 @@ export function IntroCurtain() {
       window.removeEventListener("keydown", onKeyDown);
     };
   }, [pathname]);
+
+  useEffect(() => {
+    if (phase === "counting") {
+      document.documentElement.dataset.introMounted = "true";
+    }
+  }, [phase]);
 
   if (phase === "idle" || phase === "done") return null;
 

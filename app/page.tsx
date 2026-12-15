@@ -15,57 +15,51 @@ export default function HomePage() {
 
   return (
     <div className="pb-4">
-      {/* Reference-Aligned Hero: 2-line Role Title + Color Visual Aperture + Arrow + Prominent Creator Name */}
-      <section className="page-hero-pad pb-12 lg:pb-16">
+      {/* Reference-Aligned Hero: Unified 3-Row Grid (Title -> Portrait -> Arrow + Statement + Same-Scale Name) */}
+      <section className="hero-section-pad pb-16 lg:pb-[150px] xl:pb-[170px]">
         <div className="editorial-container">
-          <BigText
-            as="h1"
-            lines={["FULL-STACK", "ENGINEER."]}
-            trigger="mount"
-            waitForIntro
-            className="hero-display-title text-[var(--ink)]"
-          />
-
-          <div className="mt-5 lg:mt-6">
-            <RevealMedia waitForIntro parallax={false}>
-              <DraggableMaskCover
-                portraitSrc={PROFILE.portrait.src}
-                portraitAlt={PROFILE.portrait.alt}
-              />
-            </RevealMedia>
-          </div>
-
-          <div className="editorial-grid mt-6 items-end gap-y-6 lg:mt-8">
-            <div className="col-span-6 flex items-end gap-5 lg:col-span-6">
-              <Reveal waitForIntro className="shrink-0">
-                <svg
-                  aria-hidden="true"
-                  viewBox="0 0 44 44"
-                  className="h-10 w-10 text-[var(--ink)] lg:h-12 lg:w-12"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2.5"
-                >
-                  <path d="M22 4v34M9 26l13 13 13-13" />
-                </svg>
-              </Reveal>
-
-              <AnimatedLines
-                as="p"
-                text={PROFILE.subheadline}
+          <div className="home-hero-grid">
+            <div className="home-hero-title">
+              <BigText
+                as="h1"
+                lines={["FULL-STACK", "ENGINEER."]}
                 trigger="mount"
                 waitForIntro
-                className="max-w-[34ch] text-[15px] leading-[1.22] tracking-[0.02em] text-[var(--ink)] lg:text-[16px]"
+                className="hero-display-title text-[var(--ink)]"
               />
             </div>
 
-            <div className="col-span-6 lg:col-start-7 lg:col-span-6 lg:text-right">
+            <div className="home-hero-cover">
+              <RevealMedia waitForIntro parallax={false}>
+                <DraggableMaskCover
+                  portraitSrc={PROFILE.portrait.src}
+                  portraitAlt={PROFILE.portrait.alt}
+                />
+              </RevealMedia>
+            </div>
+
+            <div className="home-hero-arrow">
+              <Reveal className="hero-arrow">
+                <span aria-hidden="true">↓</span>
+              </Reveal>
+            </div>
+
+            <div className="home-hero-description">
+              <AnimatedLines
+                as="p"
+                text={PROFILE.subheadline}
+                trigger="scroll"
+                className="max-w-[280px] text-[length:var(--paragraph-text)] leading-[1.18] tracking-[-0.01em] text-[var(--ink)]"
+              />
+            </div>
+
+            <div className="home-hero-name">
               <BigText
                 as="p"
                 lines={["VISHANK", "MISHRA"]}
                 trigger="mount"
                 waitForIntro
-                className="text-[clamp(44px,6.4vw,96px)] leading-[0.94] uppercase text-[var(--ink)]"
+                className="hero-display-title text-[var(--ink)]"
               />
             </div>
           </div>
@@ -75,7 +69,7 @@ export default function HomePage() {
       {/* 01/ Personal Introduction (Immediately After Hero) */}
       <section
         aria-label="Introduction"
-        className="border-t border-[var(--rule)] py-[var(--section-vertical-padding)]"
+        className="py-[var(--section-vertical-padding)]"
       >
         <div className="editorial-container">
           <div className="editorial-grid gap-y-8">
@@ -126,7 +120,7 @@ export default function HomePage() {
       {/* 02/ Recent Projects — Vertical Alternating Editorial Sequence */}
       <section
         aria-label="Recent projects"
-        className="border-t border-[var(--rule)] py-[var(--section-vertical-padding)]"
+        className="py-[var(--section-vertical-padding)]"
       >
         <div className="editorial-container">
           <div className="editorial-grid items-baseline gap-y-4">
@@ -146,7 +140,7 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="mt-10 divide-y divide-[var(--rule)] border-t border-[var(--rule)] lg:mt-14">
+          <div className="mt-10 space-y-6 lg:mt-14 lg:space-y-8">
             {/* Project 1: MagiQ AI */}
             <article className="py-12 lg:py-20">
               <div className="editorial-grid items-center gap-y-8">
@@ -307,7 +301,7 @@ export default function HomePage() {
             </article>
           </div>
 
-          <div className="border-t border-[var(--rule)] pt-10 lg:pt-14">
+          <div className="pt-10 lg:pt-14">
             <BigActionLink
               href="/work"
               lines={[`See all projects (${PROJECTS.length})`]}

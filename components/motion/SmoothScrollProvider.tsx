@@ -15,12 +15,14 @@ type ScrollListener = (scrollY: number) => void;
 type SmoothScrollContextValue = {
   stop: () => void;
   start: () => void;
+  scrollToTopImmediate: () => void;
   subscribe: (fn: ScrollListener) => () => void;
 };
 
 const SmoothScrollContext = createContext<SmoothScrollContextValue>({
   stop: () => {},
   start: () => {},
+  scrollToTopImmediate: () => {},
   subscribe: () => () => {},
 });
 
@@ -38,6 +40,14 @@ export function SmoothScrollProvider({ children }: { children: ReactNode }) {
 
   const start = useCallback(() => {
     lenisRef.current?.start();
+  }, []);
+
+  const scrollToTopImmediate = useCallback(() => {
+    if (lenisRef.current) {
+      lenisRef.current.scrollTo(0, { immediate: true, force: true });
+    } else if (typeof window !== "undefined") {
+      window.scrollTo(0, 0);
+    }
   }, []);
 
   const subscribe = useCallback((fn: ScrollListener) => {
@@ -68,7 +78,7 @@ export function SmoothScrollProvider({ children }: { children: ReactNode }) {
     }
 
     const lenis = new Lenis({
-      lerp: 0.11,
+      lerp: 0.15,
       smoothWheel: true,
       syncTouch: false,
       anchors: true,
@@ -101,7 +111,9 @@ export function SmoothScrollProvider({ children }: { children: ReactNode }) {
   }, []);
 
   return (
-    <SmoothScrollContext.Provider value={{ stop, start, subscribe }}>
+    <SmoothScrollContext.Provider
+      value={{ stop, start, scrollToTopImmediate, subscribe }}
+    >
       {children}
     </SmoothScrollContext.Provider>
   );

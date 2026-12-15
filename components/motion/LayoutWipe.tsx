@@ -10,6 +10,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
+import { useSmoothScroll } from "@/components/motion/SmoothScrollProvider";
 
 type WipePhase = "idle" | "covering" | "revealing";
 
@@ -30,6 +31,7 @@ export function useTransitionNavigation() {
 export function LayoutWipeProvider({ children }: { children: ReactNode }) {
   const router = useRouter();
   const pathname = usePathname();
+  const { scrollToTopImmediate } = useSmoothScroll();
   const [phase, setPhase] = useState<WipePhase>("idle");
   const pendingHrefRef = useRef<string | null>(null);
   const originPathRef = useRef<string | null>(null);
@@ -73,6 +75,7 @@ export function LayoutWipeProvider({ children }: { children: ReactNode }) {
       originPathRef.current = pathname;
       pendingHrefRef.current = targetPath;
       setPhase("covering");
+      window.dispatchEvent(new CustomEvent("vm:wipe-start"));
 
       // Execute router.push once bottom-up black wipe covers 100% of viewport (~580ms = 40% of 1450ms)
       schedule(() => {
@@ -99,6 +102,7 @@ export function LayoutWipeProvider({ children }: { children: ReactNode }) {
 
     clearAllTimers();
     const rafId = window.requestAnimationFrame(() => {
+      scrollToTopImmediate();
       setPhase("revealing");
       window.dispatchEvent(new CustomEvent("vm:wipe-reveal"));
       schedule(() => {
@@ -109,7 +113,7 @@ export function LayoutWipeProvider({ children }: { children: ReactNode }) {
     return () => {
       window.cancelAnimationFrame(rafId);
     };
-  }, [clearAllTimers, pathname, phase, resetWipe, schedule]);
+  }, [clearAllTimers, pathname, phase, resetWipe, schedule, scrollToTopImmediate]);
 
   useEffect(() => clearAllTimers, [clearAllTimers]);
 

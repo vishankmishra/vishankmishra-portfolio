@@ -28,9 +28,7 @@ export function SiteFooter({ showWriting }: SiteFooterProps) {
       {!isContactPage && (
         <section
           aria-label="Contact call to action"
-          className={`border-t py-[var(--send-message-padding)] ${
-            isDarkSurface ? "border-white/15" : "border-[var(--rule)]"
-          }`}
+          className="py-[var(--send-message-padding)]"
         >
           <div className="editorial-container">
             <div className="editorial-grid gap-y-6">

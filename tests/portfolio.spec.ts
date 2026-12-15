@@ -210,25 +210,29 @@ test.describe("Vishank Mishra Portfolio — Final Consolidated Verification", ()
     expect(navLabels).toEqual(["Work", "About", "Contact", "Blog"]);
 
     await expect(page.locator(".site-header-role-cell")).toContainText(
-      "Founding-Stage Engineer"
+      "Currently Founding Engineer at MagiQ AI"
     );
     await expect(page.locator(".site-header-location-cell")).toContainText(
-      "Based in Mumbai"
+      "Based in Mumbai India"
     );
 
-    // Scroll fades Role/Location away while Brand stays pinned
+    // Role/Location scroll out naturally 1:1 while Brand stays pinned
     await page.evaluate(() => window.scrollTo(0, 400));
     await page.waitForTimeout(200);
     const scrollState = await page.evaluate(() => ({
       fixedTop: Math.round(
         document.querySelector(".site-header-fixed")?.getBoundingClientRect().top ?? 999
       ),
+      roleBottom: Math.round(
+        document.querySelector(".site-header-role-cell")?.getBoundingClientRect().bottom ?? 999
+      ),
       metaOpacity: Number.parseFloat(
         getComputedStyle(document.querySelector(".site-header-meta-layer")!).opacity
       ),
     }));
     expect(scrollState.fixedTop).toBe(0);
-    expect(scrollState.metaOpacity).toBe(0);
+    expect(scrollState.roleBottom).toBeLessThanOrEqual(0);
+    expect(scrollState.metaOpacity).toBe(1);
 
     // Mobile opaque portal drawer
     await page.setViewportSize({ width: 390, height: 844 });
@@ -248,8 +252,8 @@ test.describe("Vishank Mishra Portfolio — Final Consolidated Verification", ()
     expect(drawerStyles.parentTag).toBe("BODY");
     expect(drawerStyles.bg).toBe("rgb(70, 76, 71)");
     expect(drawerStyles.blend).toBe("normal");
-    await expect(drawer).toContainText("Founding-Stage Engineer at MagiQ AI");
-    await expect(drawer).toContainText("Based in Mumbai, India");
+    await expect(drawer).toContainText("Currently Founding Engineer at MagiQ AI");
+    await expect(drawer).toContainText("Based in Mumbai India");
     await expect(drawer.locator("a", { hasText: "Vishank Mishra" })).toHaveAttribute(
       "href",
       "/"

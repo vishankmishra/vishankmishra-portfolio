@@ -149,6 +149,7 @@ export function AreaCursor() {
     window.addEventListener("mouseup", onMouseUp, { passive: true });
     window.addEventListener("scroll", onScrollSync, { passive: true });
     window.addEventListener("vm:cursor-label", onLabelEvent);
+    window.addEventListener("vm:wipe-start", hideWithFade);
     document.addEventListener("mouseleave", onDocLeave);
 
     return () => {
@@ -160,6 +161,7 @@ export function AreaCursor() {
       window.removeEventListener("mouseup", onMouseUp);
       window.removeEventListener("scroll", onScrollSync);
       window.removeEventListener("vm:cursor-label", onLabelEvent);
+      window.removeEventListener("vm:wipe-start", hideWithFade);
       document.removeEventListener("mouseleave", onDocLeave);
     };
   }, [subscribe]);
