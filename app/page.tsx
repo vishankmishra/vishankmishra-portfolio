@@ -9,6 +9,33 @@ import { PROFILE } from "@/data/profile";
 import { PROJECTS } from "@/data/projects";
 import Link from "next/link";
 
+const HOME_PROJECT_COVERS: Record<
+  string,
+  { src: string; alt: string; width: number; height: number; position: string }
+> = {
+  "magiq-ai": {
+    src: "/assets/magiq-ai/cover-editorial.jpg",
+    alt: "Minimalist obsidian monolith, brushed steel, and frosted prism architectural still life representing MagiQ AI",
+    width: 832,
+    height: 1248,
+    position: "object-center",
+  },
+  "live-code-interviewer": {
+    src: "/assets/live-code-interviewer/cover-editorial.jpg",
+    alt: "Minimalist dark-slate anodized hardware workstation representing ScryptSync collaborative coding workspace",
+    width: 832,
+    height: 1248,
+    position: "object-center",
+  },
+  "sansthaein-samvidhan": {
+    src: "/assets/sansthaein-samvidhan/SIH2024_TEAM_BANNER_GRANDFINALE_2024-12.jpg",
+    alt: "Official Smart India Hackathon 2024 Grand Finale banner for Team Byte_Benders and Problem Statement SIH1699",
+    width: 1536,
+    height: 2048,
+    position: "object-[50%_20%]",
+  },
+};
+
 export default function HomePage() {
 
   return (
@@ -131,17 +158,7 @@ export default function HomePage() {
               const displayLines = project.homeDisplayLines ?? [
                 project.title.toUpperCase(),
               ];
-              const isMagiq = project.slug === "magiq-ai";
-              const isScrypt = project.slug === "live-code-interviewer";
-              const coverSrc = isScrypt
-                ? project.heroAsset?.src ??
-                  "/assets/live-code-interviewer/SCRYPTSYNC_TEAM_POSTER_PRESENTATION_2025-04.png"
-                : "/assets/sansthaein-samvidhan/SIH2024_TEAM_BANNER_GRANDFINALE_2024-12.jpg";
-              const coverAlt = isScrypt
-                ? project.heroAsset?.alt ??
-                  "ScryptSync engineering presentation poster"
-                : project.secondaryAsset?.alt ??
-                  "Team Byte_Benders beside their Smart India Hackathon 2024 Grand Finale banner";
+              const cover = HOME_PROJECT_COVERS[project.slug];
 
               return (
                 <article key={project.slug} className="home-projects-row">
@@ -175,28 +192,18 @@ export default function HomePage() {
                     >
                       <div className="home-project-cover-container">
                         <RevealMedia parallax className="home-project-cover-reveal">
-                          {isMagiq ? (
-                            <div
-                              role="img"
-                              aria-label="MagiQ AI minimalist editorial architectural frame"
-                              className="home-project-cover-media home-project-magiq-frame"
-                            />
-                          ) : (
+                          {cover ? (
                             /* eslint-disable-next-line @next/next/no-img-element */
                             <img
-                              src={coverSrc}
-                              alt={coverAlt}
-                              width={isScrypt ? 2048 : 1536}
-                              height={isScrypt ? 1535 : 2048}
+                              src={cover.src}
+                              alt={cover.alt}
+                              width={cover.width}
+                              height={cover.height}
                               loading="lazy"
                               decoding="async"
-                              className={`home-project-cover-media object-cover ${
-                                isScrypt
-                                  ? "object-[48%_28%]"
-                                  : "object-[50%_20%]"
-                              }`}
+                              className={`home-project-cover-media object-cover ${cover.position}`}
                             />
-                          )}
+                          ) : null}
                         </RevealMedia>
                       </div>
                       <span

@@ -101,16 +101,16 @@ export const PROFILE = {
   ],
   socialLinks: [
     {
-      label: "GitHub",
-      href: "https://github.com/vishankmishra",
-      handle: "github.com/vishankmishra",
-    },
-    {
       label: "LinkedIn",
       href: "https://www.linkedin.com/in/vishankmishra/",
       handle: "linkedin.com/in/vishankmishra",
     },
+    {
+      label: "GitHub",
+      href: "https://github.com/vishankmishra",
+      handle: "github.com/vishankmishra",
+    },
   ],
   beyondHomeNote:
-    "Outside production shipping, I stay curious about how computing evolves as a broader creative frontier, how philosophy sharpens systems thinking, and how art and visual framing inform restraint on screen.",
+    "Outside production shipping, I stay curious about how computing evolves, how philosophy sharpens first-principles thinking, and how visual art shapes clarity on screen.",
 } as const;

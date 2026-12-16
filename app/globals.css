@@ -1512,6 +1512,331 @@ html[data-intro="pending"][data-intro-mounted="true"] body::before {
   }
 }
 
+/* Home 03/ About Me (HomeAbout reference grid & interleaved parallax photo) */
+.home-about-section {
+  position: relative;
+}
+
+.home-about-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  column-gap: 10px;
+  padding: var(--section-vertical-padding) 0;
+}
+
+.home-about-index {
+  grid-column: 1 / 3;
+}
+
+.home-about-title {
+  grid-column: 3 / 7;
+}
+
+.home-about-index h4,
+.home-about-title h4 {
+  margin: 0;
+  font-size: var(--title-4);
+  font-weight: 500;
+  line-height: 1.18;
+  color: var(--black);
+}
+
+.home-about-hobbies {
+  grid-column: 1 / 6;
+  grid-row-start: 2;
+  margin-top: 65px;
+}
+
+.home-about-hobbies h2 {
+  margin: 0 0 0.05em;
+}
+
+.home-about-hobby-title {
+  font-size: clamp(32px, 8.8vw, 48px);
+  font-weight: 500;
+  line-height: 0.875;
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
+  color: var(--black);
+}
+
+.home-about-cover-container {
+  margin: 12px 0 20px;
+  width: 100%;
+  height: 290px;
+  overflow: hidden;
+  background-color: #2b312f;
+}
+
+.home-about-cover-reveal {
+  width: 100%;
+  height: 100%;
+}
+
+.home-about-cover-reveal .reveal-media-parallax {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+.home-about-cover-media {
+  width: 100%;
+  height: 356px;
+  flex-shrink: 0;
+  object-fit: cover;
+  object-position: center 22%;
+}
+
+.home-about-description {
+  margin-top: 38px;
+  grid-column: 1 / 7;
+  padding-right: calc(16.6667% - 8.33333px);
+}
+
+.home-about-description p {
+  margin: 0;
+  font-size: var(--paragraph-text);
+  line-height: 1.18;
+  color: var(--black);
+}
+
+.home-about-about-link {
+  grid-column: 1 / 7;
+  margin-top: 45px;
+}
+
+@media screen and (min-width: 992px) {
+  .home-about-grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 25px;
+  }
+
+  .home-about-title {
+    grid-column: 11 / 13;
+  }
+
+  .home-about-hobbies {
+    grid-column: 3 / 10;
+    grid-row-start: 1;
+    margin-top: 0;
+  }
+
+  .home-about-hobby-title {
+    font-size: min(var(--title-1), 7.3vw);
+  }
+
+  .home-about-cover-container {
+    margin: 40px 0 35px;
+    width: calc(71.4286% - 7.14286px);
+    height: calc((100vw - var(--full-screen-gutters)) / 2.4 * 0.65);
+  }
+
+  .home-about-cover-media {
+    height: calc((100vw - var(--full-screen-gutters)) / 2.4 * 0.8);
+    object-position: center 22%;
+  }
+
+  .home-about-description {
+    margin-top: 72px;
+    grid-column: 3 / 7;
+    padding-right: calc(16.6667% - 12.5px);
+  }
+
+  .home-about-about-link {
+    grid-column: 7 / 10;
+    margin-top: 0;
+    align-self: end;
+  }
+}
+
+/* Home 04/ SendMessage (reference 3-col prompt + full-width mailto BigAction) */
+.send-message-section {
+  position: relative;
+}
+
+.send-message-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  column-gap: 10px;
+  padding: var(--send-message-padding);
+}
+
+.send-message-index {
+  grid-column: 1 / 3;
+}
+
+.send-message-title-two {
+  grid-column: 3 / 7;
+  max-width: 155px;
+}
+
+.send-message-title-three {
+  display: none;
+}
+
+.send-message-index h4,
+.send-message-title-two h4,
+.send-message-title-three h4 {
+  margin: 0;
+  font-size: var(--title-4);
+  font-weight: 500;
+  line-height: 1.18;
+  color: var(--black);
+}
+
+.send-message-email-address {
+  margin-top: 70px;
+  grid-column: 1 / 7;
+}
+
+.send-message-email-cta {
+  font-size: var(--title-1);
+  font-weight: 500;
+  line-height: 0.92;
+  letter-spacing: -0.025em;
+}
+
+.only-desktop-email {
+  display: none !important;
+}
+
+.only-mobile-email {
+  display: inline-flex !important;
+}
+
+@media screen and (min-width: 992px) {
+  .send-message-grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 25px;
+  }
+
+  .send-message-title-two {
+    grid-column: 3 / 5;
+    max-width: 195px;
+  }
+
+  .send-message-title-three {
+    display: initial;
+    grid-column: 9 / 12;
+    max-width: 190px;
+  }
+
+  .send-message-email-address {
+    grid-column: 1 / 13;
+    margin-top: 120px;
+  }
+
+  .send-message-email-cta {
+    font-size: min(var(--title-1), 8.2vw);
+  }
+
+  .only-desktop-email {
+    display: inline-flex !important;
+  }
+
+  .only-mobile-email {
+    display: none !important;
+  }
+}
+
+/* Global Reference Footer (3-column seamless grid, hover-only underlines) */
+.site-footer {
+  position: relative;
+  border-top: none;
+}
+
+.site-footer-light {
+  background-color: var(--light-grey);
+  color: var(--black);
+  --main-color: var(--black);
+}
+
+.site-footer-dark {
+  background-color: var(--black);
+  color: var(--white);
+  --main-color: var(--white);
+}
+
+.site-footer-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  column-gap: 10px;
+  align-items: end;
+  padding-bottom: 44px;
+  font-size: var(--title-4);
+  line-height: 1.15;
+}
+
+.site-footer-grid p {
+  margin: 0;
+  font-size: inherit;
+  line-height: 1.15;
+}
+
+.site-footer-title {
+  grid-column: 1 / 7;
+}
+
+.site-footer-social {
+  margin: 20px 0 45px;
+  grid-column: 1 / 7;
+}
+
+.site-footer-social a {
+  position: relative;
+  color: var(--main-color);
+  text-decoration: none;
+}
+
+.site-footer-social a::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: -5px;
+  left: 0;
+  display: inline-block;
+  height: 1px;
+  background: var(--main-color);
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.65s var(--primary-curve);
+}
+
+.site-footer-meta {
+  grid-column: 1 / 7;
+}
+
+@media screen and (min-width: 992px) {
+  .site-footer-grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 25px;
+    padding-bottom: 72px;
+  }
+
+  .site-footer-title {
+    grid-column: 1 / 4;
+  }
+
+  .site-footer-social {
+    margin: 0;
+    grid-column: 5 / 9;
+  }
+
+  .site-footer-social a:hover::after,
+  .site-footer-social a:focus-visible::after {
+    transform: var(--base-scale3d);
+    transform-origin: left center;
+  }
+
+  .site-footer-meta {
+    grid-column: 9 / 13;
+    justify-self: end;
+    text-align: right;
+  }
+}
+
 /* Header clearance without extra cream strip above dark canonical headers (T2 fixed) */
 .page-hero-pad {
   padding-top: 84px;
